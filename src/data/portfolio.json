@@ -132,6 +132,19 @@
       "featured": true,
       "status": "completed",
       "category": "tool"
+    },
+    {
+      "id": "bitgamer-io",
+      "title": "BitGamer.io",
+      "description": "A fully simulated eSports and token business: tournaments, Proof of Gaming mining, a gamer social network and a BTK marketplace, all with mock data.",
+      "longDescription": "Turns the BitGamer pitch deck, platform overview, community plan and collegiate event plan into a working product demo. A pure TypeScript engine models the deck's 3% service fee, Elo ranking, seeded brackets, mining and an explainable anti-bullying filter, and its revenue model reproduces the deck's six annual totals to the dollar. Includes host, wallet, shop, pets, Discord bitbot and admin views, a brand kit, 54 unit tests, 54 end-to-end checks and zero axe-core WCAG violations.",
+      "image": "/assets/images/bitgamer-io-preview.jpg",
+      "technologies": ["React", "TypeScript", "Vite", "Vitest", "Playwright"],
+      "liveUrl": "https://vaporjawn.dev/bitgamer-demo/",
+      "githubUrl": "https://github.com/Vaporjawn/bitgamer-demo",
+      "featured": true,
+      "status": "completed",
+      "category": "gaming"
     }
   ],
   "experience": [
