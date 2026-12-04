@@ -9,6 +9,10 @@ const base: ProjectFilters = {
   searchQuery: "",
   statusFilter: "all",
   categoryFilter: "all",
+  languageFilter: "all",
+  tags: [],
+  showOnlyDemo: false,
+  showOnlyActive: false,
   showOnlyNpm: false,
   showOnlyFeatured: false,
   showOnlyDevpost: false,
@@ -92,5 +96,92 @@ describe("sortProjects", () => {
     const sorted = sortProjects(list, "stars", "desc", neverStarred);
     expect(sorted.map((p) => p.title)).toEqual(["Yak", "Zed"]);
     expect(list.map((p) => p.title)).toEqual(["Zed", "Yak"]);
+  });
+
+  describe("language, tags, demo, activity and multi-term search", () => {
+    const now = Date.UTC(2026, 11, 4);
+    const fresh = makeProject({
+      id: "f",
+      title: "Fresh React app",
+      language: "TypeScript",
+      topics: ["react", "ui"],
+      liveUrl: "https://f.dev",
+      lastActivityAt: new Date(now - 5 * 86400000).toISOString(),
+    });
+    const old = makeProject({
+      id: "o",
+      title: "Old tool",
+      language: "Rust",
+      topics: ["cli"],
+      lastActivityAt: new Date(now - 800 * 86400000).toISOString(),
+    });
+    const list = [fresh, old];
+
+    it("filters by language case-insensitively", () => {
+      expect(
+        filterProjects(
+          list,
+          { ...base, languageFilter: "rust" },
+          neverStarred,
+          now
+        ).map((p) => p.id)
+      ).toEqual(["o"]);
+    });
+
+    it("requires every selected tag across technologies, topics and language", () => {
+      const both = { ...base, tags: ["React", "typescript"] };
+      expect(
+        filterProjects(list, both, neverStarred, now).map((p) => p.id)
+      ).toEqual(["f"]);
+      expect(
+        filterProjects(
+          list,
+          { ...base, tags: ["react", "cli"] },
+          neverStarred,
+          now
+        )
+      ).toEqual([]);
+    });
+
+    it("keeps only projects with a demo or a recent update when asked", () => {
+      expect(
+        filterProjects(
+          list,
+          { ...base, showOnlyDemo: true },
+          neverStarred,
+          now
+        ).map((p) => p.id)
+      ).toEqual(["f"]);
+      expect(
+        filterProjects(
+          list,
+          { ...base, showOnlyActive: true },
+          neverStarred,
+          now
+        ).map((p) => p.id)
+      ).toEqual(["f"]);
+    });
+
+    it("matches every search term somewhere, not one literal phrase", () => {
+      /** Ids of the projects matching a search string. */
+      const query = (searchQuery: string) =>
+        filterProjects(list, { ...base, searchQuery }, neverStarred, now).map(
+          (p) => p.id
+        );
+      expect(query("react typescript")).toEqual(["f"]);
+      expect(query("app react")).toEqual(["f"]);
+      expect(query("react rust")).toEqual([]);
+    });
+
+    it("treats regex characters in the search literally", () => {
+      const withPlus = makeProject({ id: "c", title: "c++ lab" });
+      /** How many projects match a search string. */
+      const query = (searchQuery: string) =>
+        filterProjects([withPlus], { ...base, searchQuery }, neverStarred)
+          .length;
+      expect(query("c++")).toBe(1);
+      expect(query("(")).toBe(0);
+      expect(query("[")).toBe(0);
+    });
   });
 });

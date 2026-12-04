@@ -7,6 +7,8 @@ import { sanitizeDescription } from "../../../utils/sanitizeDescription";
 import { FALLBACK_GITHUB_DESCRIPTION } from "../constants/fallbackDescription";
 import type { UnifiedProject } from "../types/UnifiedProject";
 import { canonicalRepo } from "./canonicalRepo";
+import { deriveCategory } from "./deriveCategory";
+import { getGithubPreviewImage } from "./getGithubPreviewImage";
 
 /** Sources merged into the unified list. Any of them may be missing or still loading. */
 export interface UnifiedProjectSources {
@@ -96,6 +98,11 @@ export const buildUnifiedProjects = ({
       updatedAt: repo.updatedAt,
     };
     entry.stars = repo.stargazersCount;
+    entry.forks = repo.forksCount;
+    entry.createdAt = repo.createdAt;
+    entry.archived = repo.archived;
+    entry.license = repo.licenseSpdx;
+    entry.openIssues = repo.openIssuesCount;
     entry.language = repo.language ?? undefined;
     entry.topics = repo.topics;
     bumpActivity(entry, repo.pushedAt || repo.updatedAt);
@@ -124,6 +131,9 @@ export const buildUnifiedProjects = ({
     entry.category = project.category;
     entry.technologies = project.technologies;
     entry.featured = project.featured;
+    if (project.longDescription)
+      entry.longDescription = sanitizeDescription(project.longDescription);
+    if (/^https:\/\//.test(project.image ?? "")) entry.image = project.image;
     if (project.liveUrl) entry.liveUrl = normalizeSiteUrl(project.liveUrl);
     if (project.githubUrl && (!entry.github || !entry.github.url)) {
       entry.github = { url: project.githubUrl };
@@ -183,6 +193,7 @@ export const buildUnifiedProjects = ({
   }
 
   for (const entry of map.values()) {
+    entry.image = entry.image ?? getGithubPreviewImage(entry.github?.url);
     if (!entry.lastActivityAt) {
       entry.lastActivityAt =
         entry.github?.updatedAt ||
@@ -197,6 +208,8 @@ export const buildUnifiedProjects = ({
       entry.homepage =
         entry.liveUrl || entry.github?.homepage || entry.npm?.homepage;
     }
+    // GitHub-only repos have no portfolio category; derive one so the filter works for all of them.
+    if (!entry.category) entry.category = deriveCategory(entry);
   }
 
   return Array.from(map.values());

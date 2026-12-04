@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import {
   Box,
   Button,
@@ -12,32 +12,42 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   Typography,
+  useScrollTrigger,
 } from "@mui/material";
 import {
-  ArrowDownward,
-  ArrowUpward,
   Code,
   Launch,
   PushPin,
   Search,
+  Star,
+  TrendingUp,
+  ViewAgenda,
   ViewList,
   ViewModule,
 } from "@mui/icons-material";
-import type { ProjectsViewState } from "../hooks/useProjectsViewState";
-import type { ProjectSortKey } from "../types/ProjectFilters";
+import { HIDE_ON_SCROLL_THRESHOLD } from "../../../components/header/constants/headerLayout";
+import { SORT_OPTIONS } from "../constants/sortOptions";
 import { getStatusLabel } from "../functions/getStatusLabel";
+import { hasActiveFilters } from "../functions/hasActiveFilters";
+import type { ProjectsViewState } from "../hooks/useProjectsViewState";
+import { useSlashToFocus } from "../hooks/useSlashToFocus";
+import ProjectsFiltersPopover from "./ProjectsFiltersPopover";
 
 interface ProjectsToolbarProps {
   view: ProjectsViewState;
+  languages: string[];
   statuses: string[];
   categories: string[];
   /** Matching project counts per option, computed with every other filter applied. */
+  languageCounts: Record<string, number>;
   statusCounts: Record<string, number>;
   categoryCounts: Record<string, number>;
   npmCount: number;
   featuredCount: number;
   devpostCount: number;
   resultCount: number;
+  /** How many of the results are currently rendered (the list loads in pages). */
+  renderedCount: number;
   totalCount: number;
   /** True while live data refreshes behind cached or portfolio data. */
   refreshing: boolean;
@@ -46,31 +56,41 @@ interface ProjectsToolbarProps {
 }
 
 /**
- * Search, sort, view and filter controls, plus the results line with removable
- * active-filter chips, a Clear all button and a polite live count for screen readers.
+ * Controls for the projects page. A compact bar (search with a "/" shortcut, one combined sort
+ * select, a Filters popover and the Cards/Table/Compact switch) sticks below the site header,
+ * following it up and down as it hides on scroll. Beneath it sit quick-view chips and the results
+ * line with removable active-filter chips, a Clear all button and a polite live count.
  */
 const ProjectsToolbar: React.FC<ProjectsToolbarProps> = ({
   view,
+  languages,
   statuses,
   categories,
+  languageCounts,
   statusCounts,
   categoryCounts,
   npmCount,
   featuredCount,
   devpostCount,
   resultCount,
+  renderedCount,
   totalCount,
   refreshing,
   refreshedLabel,
 }) => {
   const { filters } = view;
-  const hasActiveFilters =
-    filters.searchQuery.trim() !== "" ||
-    filters.statusFilter !== "all" ||
-    filters.categoryFilter !== "all" ||
-    filters.showOnlyNpm ||
-    filters.showOnlyFeatured ||
-    filters.showOnlyDevpost;
+  const searchRef = useRef<HTMLInputElement>(null);
+  useSlashToFocus(searchRef);
+  const headerHidden = useScrollTrigger({
+    threshold: HIDE_ON_SCROLL_THRESHOLD,
+  });
+
+  const filtersApplied = hasActiveFilters(filters);
+
+  const sortValue = `${filters.sortBy}:${filters.sortOrder}`;
+  /** True when the list is sorted by this key and direction. */
+  const isSort = (key: string, order: string) =>
+    filters.sortBy === key && filters.sortOrder === order;
 
   // 40px tall on touch-sized screens, compact on larger ones.
   const toggleChipSx = {
@@ -83,24 +103,62 @@ const ProjectsToolbar: React.FC<ProjectsToolbarProps> = ({
     "& .MuiToggleButton-root.Mui-selected": { color: "text.primary" },
   } as const;
 
+  /** A pressable quick-view chip. */
+  const renderQuickChip = (
+    label: string,
+    icon: React.ReactElement,
+    pressed: boolean,
+    onClick: () => void
+  ) => (
+    <Chip
+      clickable
+      icon={icon}
+      label={label}
+      color={pressed ? "primary" : "default"}
+      variant={pressed ? "filled" : "outlined"}
+      aria-pressed={pressed}
+      onClick={onClick}
+      sx={toggleChipSx}
+    />
+  );
+
+  // A fragment, not a wrapper: position: sticky only works while the bar's parent stays on screen,
+  // so the bar must be a direct child of the (tall) page container.
   return (
-    <Box sx={{ mb: 3 }}>
+    <>
       <Box
         sx={{
+          position: "sticky",
+          top: headerHidden ? 8 : "calc(var(--header-height, 64px) + 8px)",
+          zIndex: (theme) => theme.zIndex.appBar - 1,
+          transition: "top 225ms ease",
           display: "flex",
           flexWrap: "wrap",
-          gap: 1.5,
+          gap: 1,
           alignItems: "center",
+          p: 1,
           mb: 1.5,
+          borderRadius: 2,
+          border: "1px solid",
+          borderColor: "divider",
+          backgroundColor: (theme) => theme.palette.background.paper,
+          "@media (prefers-reduced-motion: reduce)": { transition: "none" },
         }}
       >
         <TextField
           size="small"
           label="Search projects"
           value={view.searchInput}
+          inputRef={searchRef}
           onChange={(event) => view.setSearchInput(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              view.setSearchInput("");
+              (event.target as HTMLInputElement).blur();
+            }
+          }}
           placeholder="Name, description, language, tech..."
-          sx={{ flex: "1 1 280px", minWidth: 0 }}
+          sx={{ flex: "1 1 220px", minWidth: 0 }}
           slotProps={{
             input: {
               startAdornment: (
@@ -108,63 +166,112 @@ const ProjectsToolbar: React.FC<ProjectsToolbarProps> = ({
                   <Search />
                 </InputAdornment>
               ),
+              endAdornment: view.searchInput ? undefined : (
+                <InputAdornment position="end">
+                  <Box
+                    component="kbd"
+                    aria-hidden="true"
+                    sx={{
+                      border: "1px solid",
+                      borderColor: "divider",
+                      borderRadius: 0.5,
+                      px: 0.75,
+                      fontSize: "0.75rem",
+                      color: "text.secondary",
+                    }}
+                  >
+                    /
+                  </Box>
+                </InputAdornment>
+              ),
             },
+            htmlInput: { "aria-keyshortcuts": "/" },
           }}
         />
-        <FormControl size="small" sx={{ minWidth: 170 }}>
+        <FormControl
+          size="small"
+          sx={{
+            minWidth: { xs: 0, sm: 240 },
+            flex: { xs: "1 1 160px", sm: "0 0 auto" },
+          }}
+        >
           <InputLabel id="projects-sort-label">Sort by</InputLabel>
           <Select
             labelId="projects-sort-label"
             id="projects-sort"
-            value={filters.sortBy}
+            value={sortValue}
             label="Sort by"
-            onChange={(event) =>
-              view.setSortBy(event.target.value as ProjectSortKey)
-            }
+            onChange={(event) => {
+              const option = SORT_OPTIONS.find(
+                (candidate) =>
+                  `${candidate.key}:${candidate.order}` === event.target.value
+              );
+              if (option) view.setSort(option.key, option.order);
+            }}
           >
-            <MenuItem value="activity">Last Activity</MenuItem>
-            <MenuItem value="name">Name</MenuItem>
-            <MenuItem value="stars">GitHub Stars</MenuItem>
-            <MenuItem value="downloads">NPM Downloads</MenuItem>
-            <MenuItem value="featured">Featured First</MenuItem>
+            {SORT_OPTIONS.map((option) => (
+              <MenuItem
+                key={`${option.key}:${option.order}`}
+                value={`${option.key}:${option.order}`}
+              >
+                {option.label}
+              </MenuItem>
+            ))}
           </Select>
         </FormControl>
-        <ToggleButtonGroup
-          value={filters.sortOrder}
-          exclusive
-          size="small"
-          aria-label="Sort direction"
-          sx={toggleGroupSx}
-          onChange={(_, order) => {
-            if (order !== null) view.setSortOrder(order);
-          }}
-        >
-          <ToggleButton value="desc" aria-label="Descending">
-            <ArrowDownward fontSize="small" />
-            Desc
-          </ToggleButton>
-          <ToggleButton value="asc" aria-label="Ascending">
-            <ArrowUpward fontSize="small" />
-            Asc
-          </ToggleButton>
-        </ToggleButtonGroup>
+        <ProjectsFiltersPopover
+          view={view}
+          languages={languages}
+          statuses={statuses}
+          categories={categories}
+          languageCounts={languageCounts}
+          statusCounts={statusCounts}
+          categoryCounts={categoryCounts}
+        />
         <ToggleButtonGroup
           value={view.viewMode}
           exclusive
           size="small"
           aria-label="View mode"
-          sx={toggleGroupSx}
+          sx={{ ...toggleGroupSx, ml: { sm: "auto" } }}
           onChange={(_, mode) => {
             if (mode !== null) view.setViewMode(mode);
           }}
         >
-          <ToggleButton value="cards" aria-label="Card view">
+          <ToggleButton value="cards" aria-label="Card view" title="Card view">
             <ViewModule fontSize="small" />
-            Cards
+            <Box
+              component="span"
+              sx={{ display: { xs: "none", sm: "inline" }, ml: 0.5 }}
+            >
+              Cards
+            </Box>
           </ToggleButton>
-          <ToggleButton value="table" aria-label="Table view">
+          <ToggleButton
+            value="compact"
+            aria-label="Compact view"
+            title="Compact view"
+          >
+            <ViewAgenda fontSize="small" />
+            <Box
+              component="span"
+              sx={{ display: { xs: "none", sm: "inline" }, ml: 0.5 }}
+            >
+              Compact
+            </Box>
+          </ToggleButton>
+          <ToggleButton
+            value="table"
+            aria-label="Table view"
+            title="Table view"
+          >
             <ViewList fontSize="small" />
-            Table
+            <Box
+              component="span"
+              sx={{ display: { xs: "none", sm: "inline" }, ml: 0.5 }}
+            >
+              Table
+            </Box>
           </ToggleButton>
         </ToggleButtonGroup>
       </Box>
@@ -172,85 +279,37 @@ const ProjectsToolbar: React.FC<ProjectsToolbarProps> = ({
       <Box
         sx={{ display: "flex", flexWrap: "wrap", gap: 1, alignItems: "center" }}
       >
-        <Chip
-          clickable
-          icon={<Code />}
-          label={`npm packages (${npmCount})`}
-          color={filters.showOnlyNpm ? "primary" : "default"}
-          variant={filters.showOnlyNpm ? "filled" : "outlined"}
-          aria-pressed={filters.showOnlyNpm}
-          onClick={() => view.setShowOnlyNpm(!filters.showOnlyNpm)}
-          sx={toggleChipSx}
-        />
-        <Chip
-          clickable
-          icon={<PushPin />}
-          label={`Featured (${featuredCount})`}
-          color={filters.showOnlyFeatured ? "primary" : "default"}
-          variant={filters.showOnlyFeatured ? "filled" : "outlined"}
-          aria-pressed={filters.showOnlyFeatured}
-          onClick={() => view.setShowOnlyFeatured(!filters.showOnlyFeatured)}
-          sx={toggleChipSx}
-        />
-        <Chip
-          clickable
-          icon={<Launch />}
-          label={`Devpost (${devpostCount})`}
-          color={filters.showOnlyDevpost ? "primary" : "default"}
-          variant={filters.showOnlyDevpost ? "filled" : "outlined"}
-          aria-pressed={filters.showOnlyDevpost}
-          onClick={() => view.setShowOnlyDevpost(!filters.showOnlyDevpost)}
-          sx={toggleChipSx}
-        />
-        <FormControl size="small" sx={{ minWidth: 150, ml: { sm: "auto" } }}>
-          <InputLabel id="projects-status-label">Status</InputLabel>
-          <Select
-            labelId="projects-status-label"
-            id="projects-status"
-            value={filters.statusFilter}
-            label="Status"
-            onChange={(event) => view.setStatusFilter(event.target.value)}
-          >
-            <MenuItem value="all">All</MenuItem>
-            {statuses.map((status) => (
-              <MenuItem
-                key={status}
-                value={status}
-                disabled={
-                  (statusCounts[status] ?? 0) === 0 &&
-                  filters.statusFilter !== status
-                }
-              >
-                {getStatusLabel(status)} ({statusCounts[status] ?? 0})
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-        <FormControl size="small" sx={{ minWidth: 150 }}>
-          <InputLabel id="projects-category-label">Category</InputLabel>
-          <Select
-            labelId="projects-category-label"
-            id="projects-category"
-            value={filters.categoryFilter}
-            label="Category"
-            onChange={(event) => view.setCategoryFilter(event.target.value)}
-          >
-            <MenuItem value="all">All</MenuItem>
-            {categories.map((category) => (
-              <MenuItem
-                key={category}
-                value={category}
-                disabled={
-                  (categoryCounts[category] ?? 0) === 0 &&
-                  filters.categoryFilter !== category
-                }
-              >
-                {category.charAt(0).toUpperCase() + category.slice(1)} (
-                {categoryCounts[category] ?? 0})
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
+        {renderQuickChip(
+          "Recently active",
+          <TrendingUp />,
+          isSort("activity", "desc"),
+          () => view.setSort("activity", "desc")
+        )}
+        {renderQuickChip(
+          "Most starred",
+          <Star />,
+          isSort("stars", "desc"),
+          () => view.setSort("stars", "desc")
+        )}
+        {renderQuickChip(
+          `npm packages (${npmCount})`,
+          <Code />,
+          filters.showOnlyNpm,
+          () => view.setShowOnlyNpm(!filters.showOnlyNpm)
+        )}
+        {renderQuickChip(
+          `Featured (${featuredCount})`,
+          <PushPin />,
+          filters.showOnlyFeatured,
+          () => view.setShowOnlyFeatured(!filters.showOnlyFeatured)
+        )}
+        {(devpostCount > 0 || filters.showOnlyDevpost) &&
+          renderQuickChip(
+            `Devpost (${devpostCount})`,
+            <Launch />,
+            filters.showOnlyDevpost,
+            () => view.setShowOnlyDevpost(!filters.showOnlyDevpost)
+          )}
       </Box>
 
       <Box
@@ -260,6 +319,7 @@ const ProjectsToolbar: React.FC<ProjectsToolbarProps> = ({
           gap: 1,
           alignItems: "center",
           mt: 1.5,
+          mb: 3,
           minHeight: 32,
         }}
       >
@@ -269,14 +329,20 @@ const ProjectsToolbar: React.FC<ProjectsToolbarProps> = ({
           sx={{ color: "text.secondary" }}
         >
           Showing {resultCount} of {totalCount} projects
+          {renderedCount < resultCount ? `, ${renderedCount} loaded` : ""}
         </Typography>
         {filters.searchQuery.trim() !== "" && (
           <Chip
             size="small"
             label={`Search: ${filters.searchQuery}`}
-            onDelete={() => {
-              view.setSearchInput("");
-            }}
+            onDelete={() => view.setSearchInput("")}
+          />
+        )}
+        {filters.languageFilter !== "all" && (
+          <Chip
+            size="small"
+            label={`Language: ${filters.languageFilter}`}
+            onDelete={() => view.setLanguageFilter("all")}
           />
         )}
         {filters.statusFilter !== "all" && (
@@ -293,7 +359,29 @@ const ProjectsToolbar: React.FC<ProjectsToolbarProps> = ({
             onDelete={() => view.setCategoryFilter("all")}
           />
         )}
-        {hasActiveFilters && (
+        {filters.tags.map((tag) => (
+          <Chip
+            key={tag}
+            size="small"
+            label={`Tag: ${tag}`}
+            onDelete={() => view.removeTag(tag)}
+          />
+        ))}
+        {filters.showOnlyDemo && (
+          <Chip
+            size="small"
+            label="Has demo"
+            onDelete={() => view.setShowOnlyDemo(false)}
+          />
+        )}
+        {filters.showOnlyActive && (
+          <Chip
+            size="small"
+            label="Active this year"
+            onDelete={() => view.setShowOnlyActive(false)}
+          />
+        )}
+        {filtersApplied && (
           <Button size="small" onClick={view.clearAllFilters}>
             Clear all
           </Button>
@@ -309,7 +397,7 @@ const ProjectsToolbar: React.FC<ProjectsToolbarProps> = ({
               : ""}
         </Typography>
       </Box>
-    </Box>
+    </>
   );
 };
 

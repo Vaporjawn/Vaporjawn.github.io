@@ -21,7 +21,10 @@ const renderWithUrl = (initialUrl: string) => {
 };
 
 describe("useProjectsViewState", () => {
-  beforeEach(() => vi.useFakeTimers());
+  beforeEach(() => {
+    window.localStorage.clear();
+    vi.useFakeTimers();
+  });
   afterEach(() => vi.useRealTimers());
 
   it("starts from defaults on a plain /projects URL", () => {
@@ -92,5 +95,69 @@ describe("useProjectsViewState", () => {
     act(() => result.current.state.clearAllFilters());
     expect(result.current.search).toBe("?sort=stars&view=table");
     expect(result.current.state.searchInput).toBe("");
+  });
+
+  it("reads and writes language, tag, demo, active and project parameters", () => {
+    const { result } = renderWithUrl(
+      "/projects?language=Rust&tag=a,b&demo=1&active=1&project=x"
+    );
+    expect(result.current.state.filters).toMatchObject({
+      languageFilter: "Rust",
+      tags: ["a", "b"],
+      showOnlyDemo: true,
+      showOnlyActive: true,
+    });
+    expect(result.current.state.selectedSlug).toBe("x");
+    act(() => result.current.state.toggleTag("c"));
+    expect(result.current.search).toContain("tag=a%2Cb%2Cc");
+    act(() => result.current.state.toggleTag("A"));
+    expect(result.current.state.filters.tags).toEqual(["b", "c"]);
+    act(() => result.current.state.removeTag("b"));
+    expect(result.current.state.filters.tags).toEqual(["c"]);
+    act(() => result.current.state.setSelectedSlug(undefined));
+    expect(result.current.state.selectedSlug).toBeUndefined();
+  });
+
+  it("clearAllFilters also clears language, tags, demo and active but keeps the open project", () => {
+    const { result } = renderWithUrl(
+      "/projects?language=Rust&tag=a&demo=1&active=1&project=x"
+    );
+    act(() => result.current.state.clearAllFilters());
+    expect(result.current.search).toBe("?project=x");
+  });
+
+  it("remembers the last view in localStorage and uses it only when the URL has none", () => {
+    const first = renderWithUrl("/projects");
+    act(() => first.result.current.state.setViewMode("compact"));
+    expect(window.localStorage.getItem("projects-view-mode")).toBe("compact");
+    first.unmount();
+    expect(renderWithUrl("/projects").result.current.state.viewMode).toBe(
+      "compact"
+    );
+    expect(
+      renderWithUrl("/projects?view=table").result.current.state.viewMode
+    ).toBe("table");
+  });
+
+  it("choosing cards after a remembered view clears the URL parameter and the preference", () => {
+    window.localStorage.setItem("projects-view-mode", "compact");
+    const { result } = renderWithUrl("/projects");
+    act(() => result.current.state.setViewMode("cards"));
+    expect(result.current.search).toBe("");
+    expect(window.localStorage.getItem("projects-view-mode")).toBe("cards");
+  });
+
+  it("falls back to the default view when storage holds junk or throws", () => {
+    window.localStorage.setItem("projects-view-mode", "grid");
+    expect(renderWithUrl("/projects").result.current.state.viewMode).toBe(
+      "cards"
+    );
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new DOMException("blocked", "SecurityError");
+    });
+    expect(renderWithUrl("/projects").result.current.state.viewMode).toBe(
+      "cards"
+    );
+    vi.restoreAllMocks();
   });
 });

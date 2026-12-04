@@ -54,4 +54,90 @@ describe("buildUnifiedProjects", () => {
     expect(entries[0].npm?.version).toBe("1.0.0");
     expect(entries[0].downloadsPerWeek).toBe(5);
   });
+
+  it("carries the new GitHub fields and builds the preview image from the repo URL", () => {
+    const [entry] = buildUnifiedProjects({
+      githubRepos: [
+        {
+          ...repo,
+          forksCount: 4,
+          createdAt: "2024-03-01T00:00:00Z",
+          archived: true,
+          licenseSpdx: "MIT",
+          openIssuesCount: 2,
+        },
+      ],
+    });
+    expect(entry).toMatchObject({
+      forks: 4,
+      createdAt: "2024-03-01T00:00:00Z",
+      archived: true,
+      license: "MIT",
+      openIssues: 2,
+      image: "https://opengraph.githubassets.com/1/vaporjawn/env-audit",
+    });
+  });
+
+  it("derives a category for GitHub-only repos but keeps a portfolio category", () => {
+    const entries = buildUnifiedProjects({
+      githubRepos: [
+        {
+          ...repo,
+          id: 2,
+          name: "awesome-lists",
+          htmlUrl: "https://github.com/vaporjawn/awesome-lists",
+        },
+        {
+          ...repo,
+          id: 3,
+          name: "tool",
+          language: "Rust",
+          htmlUrl: "https://github.com/vaporjawn/tool",
+        },
+      ],
+      projects: [
+        {
+          id: "p",
+          title: "Tool Pro",
+          description: "d",
+          longDescription: "Long write-up",
+          image: "/assets/images/missing.jpg",
+          technologies: [],
+          featured: true,
+          status: "completed",
+          category: "gaming",
+          githubUrl: "https://github.com/vaporjawn/tool",
+        },
+      ],
+    });
+    expect(entries.find((e) => e.title === "awesome-lists")?.category).toBe(
+      "lists"
+    );
+    const merged = entries.find((e) => e.title === "tool");
+    expect(merged?.category).toBe("gaming");
+    expect(merged?.longDescription).toBe("Long write-up");
+    // A local image path is ignored (the files do not exist); the GitHub preview is used.
+    expect(merged?.image).toBe(
+      "https://opengraph.githubassets.com/1/vaporjawn/tool"
+    );
+  });
+
+  it("uses an absolute https portfolio image when there is one", () => {
+    const [entry] = buildUnifiedProjects({
+      projects: [
+        {
+          id: "p",
+          title: "P",
+          description: "d",
+          longDescription: "",
+          image: "https://img.example/p.png",
+          technologies: [],
+          featured: false,
+          status: "planned",
+          category: "web",
+        },
+      ],
+    });
+    expect(entry.image).toBe("https://img.example/p.png");
+  });
 });

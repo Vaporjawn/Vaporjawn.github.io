@@ -16,6 +16,17 @@ export interface UnifiedProject {
   language?: string;
   /** GitHub topics. */
   topics?: string[];
+  /** Longer portfolio write-up shown in the detail drawer and spotlight. */
+  longDescription?: string;
+  /** Preview image URL (https only). */
+  image?: string;
+  /** Repository creation time (ISO). */
+  createdAt?: string;
+  archived?: boolean;
+  /** SPDX license id, e.g. "MIT". */
+  license?: string;
+  forks?: number;
+  openIssues?: number;
 
   github?: {
     url: string;

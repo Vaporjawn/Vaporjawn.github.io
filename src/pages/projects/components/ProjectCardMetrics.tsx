@@ -1,10 +1,10 @@
 import React from "react";
-import { Box, Chip, Tooltip } from "@mui/material";
+import { Box, Tooltip } from "@mui/material";
 import { Star } from "@mui/icons-material";
 import { shortNumber } from "../functions/shortNumber";
 import type { UnifiedProject } from "../types/UnifiedProject";
 
-/** Tooltip copy for each metric chip. Keep under 110 characters. */
+/** Tooltip copy for each metric. Keep under 110 characters. */
 const METRIC_TOOLTIPS = {
   stars: "GitHub stars (latest fetched count)",
   weeklyDownloads: "Approx. npm downloads in the last 7 days (npm registry)",
@@ -18,8 +18,9 @@ interface ProjectCardMetricsProps {
 }
 
 /**
- * Row of metric chips (stars, weekly downloads, Devpost likes and comments, npm
- * version) shown under a card's title. Renders nothing when a project has none.
+ * Inline metrics (stars, weekly downloads, Devpost likes and comments, npm version) for a card's
+ * meta line. Each is a small icon-and-number item with a tooltip and an aria-label. Renders
+ * nothing when a project has none.
  */
 const ProjectCardMetrics: React.FC<ProjectCardMetricsProps> = ({ project }) => {
   const hasStars = typeof project.stars === "number" && project.stars > 0;
@@ -33,60 +34,67 @@ const ProjectCardMetrics: React.FC<ProjectCardMetricsProps> = ({ project }) => {
   if (!hasStars && !hasDownloads && !hasLikes && !hasComments && !hasVersion)
     return null;
 
+  /** One metric: tooltip, accessible name and visible text. */
+  const renderMetric = (
+    tooltip: string,
+    ariaLabel: string,
+    content: React.ReactNode
+  ) => (
+    <Tooltip title={tooltip} arrow>
+      <Box
+        component="span"
+        role="img"
+        aria-label={ariaLabel}
+        sx={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 0.25,
+          fontSize: "0.8rem",
+          whiteSpace: "nowrap",
+          color: "text.secondary",
+        }}
+      >
+        {content}
+      </Box>
+    </Tooltip>
+  );
+
   return (
-    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5, mb: 1.5 }}>
-      {hasStars && (
-        <Tooltip title={METRIC_TOOLTIPS.stars} arrow>
-          <Chip
-            icon={<Star sx={{ fontSize: "0.9rem" }} />}
-            label={project.stars}
-            size="small"
-            color="warning"
-            aria-label={`${project.stars} GitHub stars`}
-          />
-        </Tooltip>
-      )}
-      {hasDownloads && (
-        <Tooltip title={METRIC_TOOLTIPS.weeklyDownloads} arrow>
-          <Chip
-            label={`${shortNumber(project.downloadsPerWeek)}/wk`}
-            size="small"
-            color="primary"
-            aria-label={`${(project.downloadsPerWeek as number).toLocaleString()} weekly npm downloads`}
-          />
-        </Tooltip>
-      )}
-      {hasLikes && (
-        <Tooltip title={METRIC_TOOLTIPS.likes} arrow>
-          <Chip
-            label={`❤ ${shortNumber(project.likes)}`}
-            size="small"
-            variant="outlined"
-            aria-label={`${project.likes} Devpost likes`}
-          />
-        </Tooltip>
-      )}
-      {hasComments && (
-        <Tooltip title={METRIC_TOOLTIPS.comments} arrow>
-          <Chip
-            label={`\u{1F4AC} ${shortNumber(project.comments)}`}
-            size="small"
-            variant="outlined"
-            aria-label={`${project.comments} Devpost comments`}
-          />
-        </Tooltip>
-      )}
-      {hasVersion && (
-        <Tooltip title={METRIC_TOOLTIPS.version} arrow>
-          <Chip
-            label={`v${project.npm?.version}`}
-            size="small"
-            variant="outlined"
-            aria-label={`npm version ${project.npm?.version}`}
-          />
-        </Tooltip>
-      )}
-    </Box>
+    <>
+      {hasStars &&
+        renderMetric(
+          METRIC_TOOLTIPS.stars,
+          `${project.stars} GitHub stars`,
+          <>
+            <Star sx={{ fontSize: "1rem", color: "warning.main" }} />
+            {project.stars}
+          </>
+        )}
+      {hasDownloads &&
+        renderMetric(
+          METRIC_TOOLTIPS.weeklyDownloads,
+          `${(project.downloadsPerWeek as number).toLocaleString()} weekly npm downloads`,
+          `${shortNumber(project.downloadsPerWeek)}/wk`
+        )}
+      {hasLikes &&
+        renderMetric(
+          METRIC_TOOLTIPS.likes,
+          `${project.likes} Devpost likes`,
+          `❤ ${shortNumber(project.likes)}`
+        )}
+      {hasComments &&
+        renderMetric(
+          METRIC_TOOLTIPS.comments,
+          `${project.comments} Devpost comments`,
+          `\u{1F4AC} ${shortNumber(project.comments)}`
+        )}
+      {hasVersion &&
+        renderMetric(
+          METRIC_TOOLTIPS.version,
+          `npm version ${project.npm?.version}`,
+          `v${project.npm?.version}`
+        )}
+    </>
   );
 };
 

@@ -3,6 +3,7 @@ import type { GithubRepo } from "./GithubRepo";
 import { readGithubReposCacheEnvelope } from "./readGithubReposCacheEnvelope";
 import type { CacheEnvelope } from "./CacheEnvelope";
 import { CACHE_VERSION } from "./CACHE_VERSION";
+import { readLicenseSpdx } from "./readLicenseSpdx";
 
 interface UseGithubReposOptions {
   username?: string;
@@ -100,6 +101,11 @@ export const useGithubRepos = (options: UseGithubReposOptions = {}): GithubRepos
         topics?: string[];
         updated_at: string;
         pushed_at?: string;
+        created_at?: string;
+        archived?: boolean;
+        license?: { spdx_id?: string | null } | null;
+        size?: number;
+        open_issues_count?: number;
         fork?: boolean;
       }
 
@@ -116,6 +122,11 @@ export const useGithubRepos = (options: UseGithubReposOptions = {}): GithubRepos
         topics: Array.isArray(r.topics) ? r.topics : undefined,
         updatedAt: r.updated_at,
         pushedAt: r.pushed_at,
+        createdAt: typeof r.created_at === "string" ? r.created_at : undefined,
+        archived: r.archived === true,
+        licenseSpdx: readLicenseSpdx(r.license),
+        sizeKb: typeof r.size === "number" ? r.size : undefined,
+        openIssuesCount: typeof r.open_issues_count === "number" ? r.open_issues_count : undefined,
       }));
 
       if (!includeForks) {

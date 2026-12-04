@@ -59,4 +59,52 @@ describe("useGithubRepos", () => {
     const { result } = renderHook(() => useGithubRepos({ username: "me" }));
     await waitFor(() => expect(result.current.error).toContain("403"));
   });
+
+  it("maps created date, archived flag, license, size and open issues, and ignores junk values", async () => {
+    const full = {
+      ...buildApiRepo(1),
+      created_at: "2024-03-01T00:00:00Z",
+      archived: true,
+      license: { spdx_id: "MIT" },
+      size: 120,
+      open_issues_count: 3,
+    };
+    const junk = {
+      ...buildApiRepo(2),
+      created_at: 5,
+      archived: "yes",
+      license: { spdx_id: "NOASSERTION" },
+      size: "big",
+      open_issues_count: null,
+    };
+    vi.stubGlobal("fetch", vi.fn(() => buildJsonResponse([full, junk])));
+    const { result } = renderHook(() => useGithubRepos({ username: "me" }));
+    await waitFor(() => expect(result.current.repos).toHaveLength(2));
+    expect(result.current.repos[0]).toMatchObject({
+      createdAt: "2024-03-01T00:00:00Z",
+      archived: true,
+      licenseSpdx: "MIT",
+      sizeKb: 120,
+      openIssuesCount: 3,
+    });
+    expect(result.current.repos[1]).toMatchObject({
+      createdAt: undefined,
+      archived: false,
+      licenseSpdx: undefined,
+      sizeKb: undefined,
+      openIssuesCount: undefined,
+    });
+  });
+
+  it("discards a cache written by an older version and refetches", async () => {
+    window.localStorage.setItem(
+      "github_repos_me",
+      JSON.stringify({ fetchedAt: Date.now(), version: 1, repos: [{ id: 99, name: "stale" }] })
+    );
+    const fetchMock = vi.fn(() => buildJsonResponse([buildApiRepo(1)]));
+    vi.stubGlobal("fetch", fetchMock);
+    const { result } = renderHook(() => useGithubRepos({ username: "me" }));
+    await waitFor(() => expect(result.current.repos.map((r) => r.id)).toEqual([1]));
+    expect(fetchMock).toHaveBeenCalled();
+  });
 });
