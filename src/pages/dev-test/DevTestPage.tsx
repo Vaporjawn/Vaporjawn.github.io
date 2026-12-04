@@ -39,8 +39,8 @@ const DevTestPage: React.FC = () => {
 
       <Alert severity={isDevelopment ? "success" : "warning"} sx={{ mb: 3 }}>
         <Typography variant="body1">
-          <strong>Current Environment:</strong> {currentMode}<br/>
-          <strong>Can Modify Stars:</strong> {isDevelopment ? "Yes" : "No"}<br/>
+          <Typography component="strong" variant="inherit" sx={{ fontWeight: 700 }}>Current Environment:</Typography> {currentMode}<br/>
+          <Typography component="strong" variant="inherit" sx={{ fontWeight: 700 }}>Can Modify Stars:</Typography> {isDevelopment ? "Yes" : "No"}<br/>
           {!isDevelopment && (
             <>Star modifications are disabled in production mode. Stars can only be toggled in development.</>
           )}
@@ -158,7 +158,7 @@ const DevTestPage: React.FC = () => {
         }}>
           1. In development mode, click the star buttons to toggle starred status<br/>
           2. Check the localStorage section above to see overrides being saved<br/>
-          3. Build and preview the app (<code>npm run build && npm run preview</code>) to test production mode<br/>
+          3. Build and preview the app (<Typography component="code" variant="inherit" sx={{ fontFamily: "monospace" }}>npm run build && npm run preview</Typography>) to test production mode<br/>
           4. In production mode, star buttons should be disabled and show console warnings
         </Typography>
       </Box>

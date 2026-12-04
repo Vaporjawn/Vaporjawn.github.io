@@ -338,7 +338,7 @@ export const AboutBioSection: React.FC<AboutBioSectionProps> = ({
               variant="body1"
               sx={{ color: "text.secondary", lineHeight: 1.9 }}
             >
-              <span aria-hidden="true">{icon}</span> {content}
+              <Typography component="span" variant="inherit" aria-hidden="true">{icon}</Typography> {content}
             </Typography>
           ))}
         </Box>

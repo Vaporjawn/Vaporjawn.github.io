@@ -5,7 +5,7 @@
  */
 
 import React, { useMemo } from "react";
-import { Box, Tooltip, useTheme } from "@mui/material";
+import { Box, Tooltip, Typography, useTheme } from "@mui/material";
 
 import type { CommitGraphProps, LaneInfo, Row } from "./types";
 
@@ -158,7 +158,7 @@ export const CommitGraph: React.FC<CommitGraphProps> = ({
               {/* Label to right of farthest node */}
               <Box sx={{ position: "absolute", left: Math.max(laneX, trunkX) + (isTrunkEvent ? RADIUS_TRUNK : RADIUS_BRANCH) + 10, top: yCenter - (isTrunkEvent ? RADIUS_TRUNK : RADIUS_BRANCH) + 2, minHeight: (isTrunkEvent ? NODE_SIZE_TRUNK : NODE_SIZE_BRANCH) - 4, display: "flex", alignItems: "center", fontSize: 12, pr: 2, maxWidth: `calc(100% - ${Math.max(laneX, trunkX) + (isTrunkEvent ? RADIUS_TRUNK : RADIUS_BRANCH) + 32}px)`, color: "text.secondary", lineHeight: 1.2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", pointerEvents: "none" }} aria-hidden="true">
                 {r.evt.message}
-                <Box component="span" sx={{ ml: 0.75, opacity: 0.55, fontSize: 11 }}>({humanKind})</Box>
+                <Typography component="span" variant="inherit" sx={{ ml: 0.75, opacity: 0.55, fontSize: 11 }}>({humanKind})</Typography>
               </Box>
             </React.Fragment>
           );
@@ -166,7 +166,7 @@ export const CommitGraph: React.FC<CommitGraphProps> = ({
         {/* Accessible offscreen list of events for screen readers */}
         <Box component="ol" aria-label="Activity chronological list" sx={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden", p: 0, m: 0 }}>
           {accessibleList.map((line, i) => (
-            <li key={i}>{line}</li>
+            <Typography key={i} component="li" variant="inherit">{line}</Typography>
           ))}
         </Box>
       </Box>

@@ -229,9 +229,9 @@ const GitHubStatsChart: React.FC<GitHubStatsChartProps> = ({
                       const percent =
                         slice && total > 0 ? Math.round((slice.value / total) * 100) : 0;
                       return (
-                        <span style={{ color: entry.color }}>
+                        <Typography component="span" variant="inherit" sx={{ color: entry.color }}>
                           {value} {percent}%
-                        </span>
+                        </Typography>
                       );
                     }}
                   />

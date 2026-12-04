@@ -33,7 +33,7 @@ export const ActivityLegend: React.FC = () => {
         Activity Graph Legend
       </Typography>
       <Typography variant="caption" component="p" sx={{ mb: 2, lineHeight: 1.4 }}>
-        The first lane is the GitHub trunk. Each GitHub repository branches horizontally from the trunk on the row of its first visible event; connectors show the relationship. The separate <strong>npm</strong> lane lists package publish events. Hover or focus bubbles for details.
+        The first lane is the GitHub trunk. Each GitHub repository branches horizontally from the trunk on the row of its first visible event; connectors show the relationship. The separate <Typography component="strong" variant="inherit" sx={{ fontWeight: 700 }}>npm</Typography> lane lists package publish events. Hover or focus bubbles for details.
       </Typography>
       <Stack direction="row" spacing={1.5} useFlexGap sx={{
         flexWrap: "wrap"
@@ -63,12 +63,12 @@ export const ActivityLegend: React.FC = () => {
             >
               {item.glyph}
             </Box>
-            <Box sx={{ fontSize: 11, lineHeight: 1.2 }}>
-              <strong>{item.label}</strong>
-              <Box component="span" sx={{ ml: 0.5, opacity: 0.65 }}>
+            <Typography variant="caption" component="div" sx={{ fontSize: 11, lineHeight: 1.2 }}>
+              <Typography component="strong" variant="inherit" sx={{ fontWeight: 700 }}>{item.label}</Typography>
+              <Typography component="span" variant="inherit" sx={{ ml: 0.5, opacity: 0.65 }}>
                 {item.description}
-              </Box>
-            </Box>
+              </Typography>
+            </Typography>
           </Stack>
         ))}
       </Stack>
