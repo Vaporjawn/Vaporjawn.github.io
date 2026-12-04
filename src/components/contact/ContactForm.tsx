@@ -527,7 +527,9 @@ const ContactForm: React.FC = () => {
           },
         }}
       >
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" sx={{
+          color: "text.secondary"
+        }}>
           Or email me directly at{" "}
           <Box
             component="a"

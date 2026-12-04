@@ -80,7 +80,9 @@ const ActivityPage: React.FC = () => {
   return (
     <PullToRefresh onRefresh={handleRefresh}>
       <Box sx={{ maxWidth: 1200, mx: "auto", px: { xs: 2, md: 3 }, py: { xs: 4, md: 6 } }}>
-        <Typography variant="h3" fontWeight={700} gutterBottom>
+        <Typography variant="h3" gutterBottom sx={{
+          fontWeight: 700
+        }}>
           Activity
         </Typography>
         <Typography variant="body1" sx={{ opacity: 0.75, mb: 4 }}>

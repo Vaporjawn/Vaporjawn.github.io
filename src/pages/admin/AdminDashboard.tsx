@@ -230,10 +230,17 @@ const AdminDashboard: React.FC = () => {
       <Container maxWidth="xl" sx={{ py: 4 }}>
         {/* Dashboard Title */}
         <Box sx={{ mb: 4 }}>
-          <Typography variant="h3" component="h1" gutterBottom fontWeight="bold">
+          <Typography variant="h3" component="h1" gutterBottom sx={{
+            fontWeight: "bold"
+          }}>
             Admin Dashboard
           </Typography>
-          <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
+          <Typography
+            variant="body1"
+            sx={{
+              color: "text.secondary",
+              mb: 2
+            }}>
             Manage analytics, blog posts, and site content
           </Typography>
         </Box>
@@ -366,11 +373,18 @@ const AdminDashboard: React.FC = () => {
                     >
                       {metric.icon}
                     </Box>
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" sx={{
+                      color: "text.secondary"
+                    }}>
                       {metric.title}
                     </Typography>
                   </Box>
-                  <Typography variant="h4" fontWeight="bold" sx={{ mb: 0.5 }}>
+                  <Typography
+                    variant="h4"
+                    sx={{
+                      fontWeight: "bold",
+                      mb: 0.5
+                    }}>
                     {metric.value}
                   </Typography>
                   <Typography
@@ -394,10 +408,17 @@ const AdminDashboard: React.FC = () => {
             {/* Page Views Over Time */}
             <Grid size={{ xs: 12, lg: 8 }}>
               <Paper elevation={0} sx={{ p: 3, border: 1, borderColor: "divider", height: "100%" }}>
-                <Typography variant="h6" gutterBottom fontWeight="bold">
+                <Typography variant="h6" gutterBottom sx={{
+                  fontWeight: "bold"
+                }}>
                   Page Views & Visitors
                 </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: "text.secondary",
+                    mb: 3
+                  }}>
                   Daily traffic trends over the selected period
                 </Typography>
                 {pageViewsData.length > 0 ? (
@@ -414,7 +435,9 @@ const AdminDashboard: React.FC = () => {
                   </ResponsiveContainer>
                 ) : (
                   <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: 300 }}>
-                    <Typography variant="body2" color="text.secondary">No data available</Typography>
+                    <Typography variant="body2" sx={{
+                      color: "text.secondary"
+                    }}>No data available</Typography>
                   </Box>
                 )}
               </Paper>
@@ -423,10 +446,17 @@ const AdminDashboard: React.FC = () => {
             {/* Traffic Sources */}
             <Grid size={{ xs: 12, lg: 4 }}>
               <Paper elevation={0} sx={{ p: 3, border: 1, borderColor: "divider", height: "100%" }}>
-                <Typography variant="h6" gutterBottom fontWeight="bold">
+                <Typography variant="h6" gutterBottom sx={{
+                  fontWeight: "bold"
+                }}>
                   Traffic Sources
                 </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: "text.secondary",
+                    mb: 3
+                  }}>
                   Where your visitors come from
                 </Typography>
                 {trafficSourcesData.length > 0 ? (
@@ -451,7 +481,9 @@ const AdminDashboard: React.FC = () => {
                   </ResponsiveContainer>
                 ) : (
                   <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: 300 }}>
-                    <Typography variant="body2" color="text.secondary">No data available</Typography>
+                    <Typography variant="body2" sx={{
+                      color: "text.secondary"
+                    }}>No data available</Typography>
                   </Box>
                 )}
               </Paper>
@@ -460,10 +492,17 @@ const AdminDashboard: React.FC = () => {
             {/* Top Pages */}
             <Grid size={{ xs: 12, lg: 6 }}>
               <Paper elevation={0} sx={{ p: 3, border: 1, borderColor: "divider", height: "100%" }}>
-                <Typography variant="h6" gutterBottom fontWeight="bold">
+                <Typography variant="h6" gutterBottom sx={{
+                  fontWeight: "bold"
+                }}>
                   Top Pages
                 </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: "text.secondary",
+                    mb: 3
+                  }}>
                   Most visited pages on your portfolio
                 </Typography>
                 {topPagesData.length > 0 ? (
@@ -478,7 +517,9 @@ const AdminDashboard: React.FC = () => {
                   </ResponsiveContainer>
                 ) : (
                   <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: 300 }}>
-                    <Typography variant="body2" color="text.secondary">No data available</Typography>
+                    <Typography variant="body2" sx={{
+                      color: "text.secondary"
+                    }}>No data available</Typography>
                   </Box>
                 )}
               </Paper>
@@ -487,10 +528,17 @@ const AdminDashboard: React.FC = () => {
             {/* Device Breakdown */}
             <Grid size={{ xs: 12, lg: 6 }}>
               <Paper elevation={0} sx={{ p: 3, border: 1, borderColor: "divider", height: "100%" }}>
-                <Typography variant="h6" gutterBottom fontWeight="bold">
+                <Typography variant="h6" gutterBottom sx={{
+                  fontWeight: "bold"
+                }}>
                   Device Breakdown
                 </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: "text.secondary",
+                    mb: 3
+                  }}>
                   Devices used to access your portfolio
                 </Typography>
                 {deviceData.length > 0 ? (
@@ -515,7 +563,9 @@ const AdminDashboard: React.FC = () => {
                   </ResponsiveContainer>
                 ) : (
                   <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: 300 }}>
-                    <Typography variant="body2" color="text.secondary">No data available</Typography>
+                    <Typography variant="body2" sx={{
+                      color: "text.secondary"
+                    }}>No data available</Typography>
                   </Box>
                 )}
               </Paper>
@@ -530,7 +580,9 @@ const AdminDashboard: React.FC = () => {
               <Paper elevation={0} sx={{ p: 3, border: 1, borderColor: "divider" }}>
                 <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, py: 8 }}>
                   <CircularProgress />
-                  <Typography variant="body2" color="text.secondary">Loading analytics data...</Typography>
+                  <Typography variant="body2" sx={{
+                    color: "text.secondary"
+                  }}>Loading analytics data...</Typography>
                 </Box>
               </Paper>
             </Grid>

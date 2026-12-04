@@ -170,7 +170,9 @@ const AdminHeader: React.FC<AdminHeaderProps> = ({ darkMode, setDarkMode }) => {
       >
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <TimerIcon sx={{ color: isSessionWarning(sessionTimeRemaining) ? VaporwavePink : VaporwaveBlueGreen }} />
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{
+            color: "text.secondary"
+          }}>
             Session: {formatTime(sessionTimeRemaining)}
           </Typography>
         </Box>
@@ -521,7 +523,7 @@ const AdminHeader: React.FC<AdminHeaderProps> = ({ darkMode, setDarkMode }) => {
       <Dialog
         open={logoutDialogOpen}
         onClose={handleLogoutCancel}
-        PaperProps={{
+        slotProps={{ paper: {
           sx: {
             background: darkMode
               ? `linear-gradient(135deg, ${VaporwaveBlue}90, ${VaporwavePurple}90)`
@@ -529,7 +531,7 @@ const AdminHeader: React.FC<AdminHeaderProps> = ({ darkMode, setDarkMode }) => {
             backdropFilter: "blur(20px)",
             border: `1px solid ${darkMode ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)"}`,
           },
-        }}
+        } }}
       >
         <DialogTitle sx={{ color: "white", fontWeight: "bold" }}>
           Confirm Logout

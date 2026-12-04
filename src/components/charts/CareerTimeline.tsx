@@ -83,7 +83,14 @@ const CareerTimeline: React.FC<CareerTimelineProps> = ({
 
   return (
     <Box>
-      <Typography variant="h5" fontWeight={700} gutterBottom textAlign="center" mb={4}>
+      <Typography
+        variant="h5"
+        gutterBottom
+        sx={{
+          fontWeight: 700,
+          textAlign: "center",
+          mb: 4
+        }}>
         {title}
       </Typography>
       <Box sx={{ position: "relative", pl: { xs: 2, md: 4 } }}>

@@ -13,7 +13,7 @@ interface UseSwipeOptions extends SwipeHandlers {
 
 export const useSwipeGesture = <T extends HTMLElement>(
   options: UseSwipeOptions
-): RefObject<T> => {
+): RefObject<T | null> => {
   const {
     onSwipeLeft,
     onSwipeRight,

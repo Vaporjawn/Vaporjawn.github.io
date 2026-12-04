@@ -99,7 +99,10 @@ describe("CTAButton", () => {
     // Mock window.location.href assignment
     const originalLocation = window.location;
     delete (window as unknown as Record<string, unknown>).location;
-    window.location = { ...originalLocation, href: "" } as unknown as Location;
+    (window as unknown as { location: Location }).location = {
+      ...originalLocation,
+      href: "",
+    } as unknown as Location;
 
     renderWithProviders(
       <CTAButton
@@ -116,7 +119,7 @@ describe("CTAButton", () => {
     });
 
     // Restore original location
-    window.location = originalLocation;
+    (window as unknown as { location: Location }).location = originalLocation;
   });
 
   it("prioritizes onClick over to prop", async () => {

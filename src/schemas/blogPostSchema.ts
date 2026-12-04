@@ -49,7 +49,8 @@ export const blogPostSchema = yup.object({
 
   tags: yup
     .array()
-    .of(yup.string())
+    .of(yup.string().required())
+    .required()
     .min(1, "At least one tag is required")
     .max(10, "Maximum 10 tags allowed"),
 

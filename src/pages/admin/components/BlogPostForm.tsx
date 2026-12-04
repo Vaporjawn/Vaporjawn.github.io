@@ -97,7 +97,6 @@ export const BlogPostForm: React.FC<BlogPostFormProps> = ({
 
   const watchTitle = watch("title");
   const watchContent = watch("content");
-  const _watchSlug = watch("slug");
 
   // Auto-generate slug from title
   useEffect(() => {
@@ -281,7 +280,7 @@ export const BlogPostForm: React.FC<BlogPostFormProps> = ({
                     }
                     sx={{ mb: 3 }}
                     disabled={loading}
-                    InputProps={{
+                    slotProps={{ input: {
                       endAdornment: (
                         <InputAdornment position="end">
                           <IconButton
@@ -298,7 +297,7 @@ export const BlogPostForm: React.FC<BlogPostFormProps> = ({
                           </IconButton>
                         </InputAdornment>
                       ),
-                    }}
+                    } }}
                   />
                 )}
               />
@@ -385,7 +384,12 @@ export const BlogPostForm: React.FC<BlogPostFormProps> = ({
                   />
 
                   {/* Read Time Display */}
-                  <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: "text.secondary",
+                      mb: 2
+                    }}>
                     Estimated read time: {readTime} min
                   </Typography>
 
@@ -419,11 +423,11 @@ export const BlogPostForm: React.FC<BlogPostFormProps> = ({
                         value={field.value}
                         onChange={(_, newValue) => field.onChange(newValue)}
                         disabled={loading}
-                        renderTags={(value, getTagProps) =>
+                        renderValue={(value, getItemProps) =>
                           value.map((option, index) => (
                             <Chip
                               label={option}
-                              {...getTagProps({ index })}
+                              {...getItemProps({ index })}
                               size="small"
                             />
                           ))
@@ -525,7 +529,9 @@ export const BlogPostForm: React.FC<BlogPostFormProps> = ({
 
                   {uploadProgress > 0 && uploadProgress < 100 && (
                     <Box sx={{ mt: 2 }}>
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" sx={{
+                        color: "text.secondary"
+                      }}>
                         Uploading: {uploadProgress}%
                       </Typography>
                       <Box
@@ -550,7 +556,13 @@ export const BlogPostForm: React.FC<BlogPostFormProps> = ({
                     </Box>
                   )}
 
-                  <Typography variant="caption" color="text.secondary" sx={{ mt: 1, display: "block" }}>
+                  <Typography
+                    variant="caption"
+                    sx={{
+                      color: "text.secondary",
+                      mt: 1,
+                      display: "block"
+                    }}>
                     JPEG, PNG, GIF, WebP (max 5MB)
                   </Typography>
                 </CardContent>

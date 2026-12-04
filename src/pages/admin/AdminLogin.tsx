@@ -18,7 +18,7 @@ import {
   IconButton,
 } from "@mui/material";
 import { Visibility, VisibilityOff, Lock } from "@mui/icons-material";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAdminAuth } from "../../contexts/AdminAuthContext";
 import SEO from "../../components/SEO/SEO";
 import { useTheme } from "@mui/material/styles";
@@ -26,7 +26,18 @@ import { useTheme } from "@mui/material/styles";
 const AdminLogin: React.FC = () => {
   const theme = useTheme();
   const navigate = useNavigate();
+  const location = useLocation();
   const { isAuthenticated, login } = useAdminAuth();
+
+  // Return to the admin page the visitor originally asked for (set by
+  // ProtectedRoute). Only same-app /admin paths are honoured so the state can
+  // never be used as an open redirect.
+  const fromPath = (location.state as { from?: { pathname?: string } } | null)
+    ?.from?.pathname;
+  const redirectTo =
+    fromPath && fromPath.startsWith("/admin") && fromPath !== "/admin/login"
+      ? fromPath
+      : "/admin";
 
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -36,9 +47,9 @@ const AdminLogin: React.FC = () => {
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
-      navigate("/admin");
+      navigate(redirectTo, { replace: true });
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, navigate, redirectTo]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -55,8 +66,8 @@ const AdminLogin: React.FC = () => {
       const success = await login(password);
 
       if (success) {
-        // Redirect to admin dashboard
-        navigate("/admin");
+        // Redirect to the originally requested admin page
+        navigate(redirectTo, { replace: true });
       } else {
         setError("Invalid password. Please try again.");
         setPassword("");
@@ -106,10 +117,14 @@ const AdminLogin: React.FC = () => {
                   mb: 2,
                 }}
               />
-              <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
+              <Typography variant="h4" component="h1" gutterBottom sx={{
+                fontWeight: "bold"
+              }}>
                 Admin Access
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{
+                color: "text.secondary"
+              }}>
                 Enter your password to access the admin dashboard
               </Typography>
             </Box>
@@ -133,7 +148,7 @@ const AdminLogin: React.FC = () => {
                 autoFocus
                 autoComplete="current-password"
                 sx={{ mb: 3 }}
-                InputProps={{
+                slotProps={{ input: {
                   endAdornment: (
                     <InputAdornment position="end">
                       <IconButton
@@ -145,7 +160,7 @@ const AdminLogin: React.FC = () => {
                       </IconButton>
                     </InputAdornment>
                   ),
-                }}
+                } }}
               />
 
               <Button
@@ -174,7 +189,9 @@ const AdminLogin: React.FC = () => {
 
             {/* Footer */}
             <Box sx={{ mt: 4, textAlign: "center" }}>
-              <Typography variant="caption" color="text.secondary">
+              <Typography variant="caption" sx={{
+                color: "text.secondary"
+              }}>
                 Protected by secure session authentication
               </Typography>
             </Box>

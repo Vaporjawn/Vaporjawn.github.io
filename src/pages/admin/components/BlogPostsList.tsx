@@ -156,7 +156,10 @@ export const BlogPostsList: React.FC = () => {
 
   const formatDate = (timestamp: Timestamp | Date | string | number | null | undefined): string => {
     if (!timestamp) return "N/A";
-    const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+    const date =
+      typeof timestamp === "object" && "toDate" in timestamp
+        ? timestamp.toDate()
+        : new Date(timestamp);
     return format(date, "MMM dd, yyyy");
   };
 
@@ -172,7 +175,9 @@ export const BlogPostsList: React.FC = () => {
     <Box>
       {/* Header */}
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 3 }}>
-        <Typography variant="h4" fontWeight="bold">
+        <Typography variant="h4" sx={{
+          fontWeight: "bold"
+        }}>
           Blog Posts
         </Typography>
         <Button
@@ -201,9 +206,9 @@ export const BlogPostsList: React.FC = () => {
               placeholder="Search posts by title, description, or tags..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              InputProps={{
+              slotProps={{ input: {
                 startAdornment: <SearchIcon sx={{ mr: 1, color: "text.secondary" }} />,
-              }}
+              } }}
             />
             <FormControl sx={{ minWidth: 200 }}>
               <InputLabel>Status</InputLabel>
@@ -225,7 +230,13 @@ export const BlogPostsList: React.FC = () => {
       {filteredPosts.length === 0 ? (
         <Card>
           <CardContent>
-            <Typography variant="body1" color="text.secondary" align="center" py={4}>
+            <Typography
+              variant="body1"
+              align="center"
+              sx={{
+                color: "text.secondary",
+                py: 4
+              }}>
               {posts.length === 0
                 ? "No blog posts yet. Create your first post!"
                 : "No posts match your filters."}
@@ -251,10 +262,14 @@ export const BlogPostsList: React.FC = () => {
                 <TableRow key={post.id} hover>
                   <TableCell>
                     <Box>
-                      <Typography variant="subtitle2" fontWeight="600">
+                      <Typography variant="subtitle2" sx={{
+                        fontWeight: "600"
+                      }}>
                         {post.title}
                       </Typography>
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" sx={{
+                        color: "text.secondary"
+                      }}>
                         {post.slug}
                       </Typography>
                     </Box>
@@ -269,7 +284,9 @@ export const BlogPostsList: React.FC = () => {
                   </TableCell>
                   <TableCell>{post.author}</TableCell>
                   <TableCell>
-                    <Stack direction="row" spacing={0.5} flexWrap="wrap">
+                    <Stack direction="row" spacing={0.5} sx={{
+                      flexWrap: "wrap"
+                    }}>
                       {post.tags.slice(0, 3).map((tag) => (
                         <Chip key={tag} label={tag} size="small" variant="outlined" />
                       ))}

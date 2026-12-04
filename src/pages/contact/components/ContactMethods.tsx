@@ -21,7 +21,8 @@ import {
   CardContent,
   Button,
   useTheme,
-  useMediaQuery,
+  type SxProps,
+  type Theme,
 } from "@mui/material";
 import { Launch as LaunchIcon } from "@mui/icons-material";
 import {
@@ -76,7 +77,6 @@ export const ContactMethods: React.FC<ContactMethodsProps> = ({
   onScheduleClick,
 }) => {
   const theme = useTheme();
-  const _isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   /**
    * Handles contact method card clicks
@@ -129,13 +129,12 @@ export const ContactMethods: React.FC<ContactMethodsProps> = ({
         <Grid
           container
           spacing={{ xs: 3, md: 1 }}
-          justifyContent="center"
           sx={{
+            justifyContent: "center",
             maxWidth: 1100,
             mx: "auto",
             flexWrap: { md: "nowrap" }
-          }}
-        >
+          }}>
           {contactMethods.map((method, index) => (
             <Grid size={{ xs: 12, sm: 12, md: 4, lg: 4 }} key={index}>
               <Card
@@ -216,7 +215,7 @@ export const ContactMethods: React.FC<ContactMethodsProps> = ({
                       }`,
                     }}
                   >
-                    {React.cloneElement(method.icon as React.ReactElement, {
+                    {React.cloneElement(method.icon as React.ReactElement<{ sx?: SxProps<Theme> }>, {
                       sx: { fontSize: { xs: 36, md: 40 } },
                     })}
                   </Box>

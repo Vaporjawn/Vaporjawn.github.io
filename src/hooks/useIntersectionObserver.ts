@@ -8,7 +8,7 @@ interface UseIntersectionObserverOptions {
 
 export const useIntersectionObserver = (
   options: UseIntersectionObserverOptions = {}
-): [React.RefObject<HTMLElement>, boolean] => {
+): [React.RefObject<HTMLElement | null>, boolean] => {
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLElement>(null);
 

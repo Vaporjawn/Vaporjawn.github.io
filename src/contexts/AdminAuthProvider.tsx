@@ -19,6 +19,31 @@ interface SessionData {
 }
 
 /**
+ * Read the stored session synchronously.
+ *
+ * @returns Seconds remaining when a valid session exists, otherwise null
+ */
+const readSession = (): number | null => {
+  try {
+    const sessionData = sessionStorage.getItem(SESSION_KEY);
+    if (!sessionData) return null;
+
+    const session: SessionData = JSON.parse(sessionData);
+    const now = Date.now();
+
+    if (session.authenticated && session.expiresAt > now) {
+      return Math.floor((session.expiresAt - now) / 1000);
+    }
+    // Session expired
+    sessionStorage.removeItem(SESSION_KEY);
+    return null;
+  } catch (error) {
+    console.error("[AdminAuth] Failed to restore session:", error);
+    return null;
+  }
+};
+
+/**
  * Admin Authentication Provider
  * Manages admin session state using sessionStorage.
  *
@@ -27,45 +52,17 @@ interface SessionData {
 export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  // Restore any existing session synchronously (lazy initial state) so that
+  // the very first render already knows whether the visitor is signed in. That
+  // removes the unauthenticated flash that ProtectedRoute used to paper over
+  // with a fixed delay.
+  const [initialSession] = useState(readSession);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(
+    initialSession !== null
+  );
   const [sessionTimeRemaining, setSessionTimeRemaining] = useState<
     number | null
-  >(null);
-
-  // Check for existing session on mount
-  useEffect(() => {
-    const checkSession = () => {
-      try {
-        const sessionData = sessionStorage.getItem(SESSION_KEY);
-        if (!sessionData) {
-          setIsAuthenticated(false);
-          setSessionTimeRemaining(null);
-          return;
-        }
-
-        const session: SessionData = JSON.parse(sessionData);
-        const now = Date.now();
-
-        if (session.authenticated && session.expiresAt > now) {
-          setIsAuthenticated(true);
-          setSessionTimeRemaining(
-            Math.floor((session.expiresAt - now) / 1000)
-          );
-        } else {
-          // Session expired
-          sessionStorage.removeItem(SESSION_KEY);
-          setIsAuthenticated(false);
-          setSessionTimeRemaining(null);
-        }
-      } catch (error) {
-        console.error("[AdminAuth] Failed to restore session:", error);
-        setIsAuthenticated(false);
-        setSessionTimeRemaining(null);
-      }
-    };
-
-    checkSession();
-  }, []);
+  >(initialSession);
 
   // Update session time remaining every second when authenticated
   useEffect(() => {

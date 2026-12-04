@@ -62,7 +62,7 @@ const ContactPage: React.FC = () => {
     const { hash } = window.location;
     if (hash === "#faq") {
       // Small delay to ensure the page is fully rendered
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         const element = document.getElementById("faq");
         if (element) {
           const yOffset = -100; // Offset for fixed header or spacing
@@ -73,7 +73,9 @@ const ContactPage: React.FC = () => {
           window.scrollTo({ top: y, behavior: "smooth" });
         }
       }, 100);
+      return () => clearTimeout(timer);
     }
+    return undefined;
   }, []);
 
   const contactMethods = getContactMethods(personalInfo.email);

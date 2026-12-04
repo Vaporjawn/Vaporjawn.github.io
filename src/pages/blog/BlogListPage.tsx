@@ -18,6 +18,7 @@ import {
   Stack,
   useTheme,
   alpha,
+  type SelectChangeEvent,
 } from "@mui/material";
 import { Search as SearchIcon, CalendarToday, AccessTime, Article as ArticleIcon } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
@@ -60,8 +61,11 @@ const BlogListPage: React.FC = () => {
     }));
   };
 
-  const handleSortChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setFilter(prev => ({ ...prev, sortBy: event.target.value }));
+  const handleSortChange = (event: SelectChangeEvent) => {
+    setFilter(prev => ({
+      ...prev,
+      sortBy: event.target.value as BlogFilter["sortBy"],
+    }));
   };
 
   const handlePostClick = (slug: string) => {
@@ -93,7 +97,11 @@ const BlogListPage: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <Box textAlign="center" mb={6}>
+            <Box
+              sx={{
+                textAlign: "center",
+                mb: 6
+              }}>
               <Typography
                 variant="h1"
                 sx={{
@@ -110,9 +118,11 @@ const BlogListPage: React.FC = () => {
               </Typography>
               <Typography
                 variant="h5"
-                color="text.secondary"
-                sx={{ maxWidth: 600, mx: "auto" }}
-              >
+                sx={{
+                  color: "text.secondary",
+                  maxWidth: 600,
+                  mx: "auto"
+                }}>
                 Insights on web development, performance optimization, and software engineering best practices
               </Typography>
             </Box>
@@ -124,21 +134,25 @@ const BlogListPage: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <Box mb={6}>
-              <Grid container spacing={3} mb={3}>
+            <Box sx={{
+              mb: 6
+            }}>
+              <Grid container spacing={3} sx={{
+                mb: 3
+              }}>
                 <Grid size={{ xs: 12, md: 8 }}>
                   <TextField
                     fullWidth
                     placeholder="Search articles..."
                     value={filter.searchQuery}
                     onChange={handleSearchChange}
-                    InputProps={{
+                    slotProps={{ input: {
                       startAdornment: (
                         <InputAdornment position="start">
                           <SearchIcon color="action" />
                         </InputAdornment>
                       ),
-                    }}
+                    } }}
                     sx={{
                       "& .MuiOutlinedInput-root": {
                         borderRadius: 2,
@@ -166,10 +180,17 @@ const BlogListPage: React.FC = () => {
               {/* Tag Filter */}
               {allTags.length > 0 && (
                 <Box>
-                  <Typography variant="subtitle2" color="text.secondary" mb={1.5}>
+                  <Typography
+                    variant="subtitle2"
+                    sx={{
+                      color: "text.secondary",
+                      mb: 1.5
+                    }}>
                     Filter by topic:
                   </Typography>
-                  <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                  <Stack direction="row" spacing={1} useFlexGap sx={{
+                    flexWrap: "wrap"
+                  }}>
                     {allTags.map(tag => (
                       <Chip
                         key={tag}
@@ -194,11 +215,19 @@ const BlogListPage: React.FC = () => {
 
           {/* Blog Posts Grid */}
           {filteredPosts.length === 0 ? (
-            <Box textAlign="center" py={8}>
-              <Typography variant="h5" color="text.secondary" gutterBottom>
+            <Box
+              sx={{
+                textAlign: "center",
+                py: 8
+              }}>
+              <Typography variant="h5" gutterBottom sx={{
+                color: "text.secondary"
+              }}>
                 No articles found
               </Typography>
-              <Typography variant="body1" color="text.secondary">
+              <Typography variant="body1" sx={{
+                color: "text.secondary"
+              }}>
                 Try adjusting your search or filters
               </Typography>
             </Box>
@@ -315,8 +344,17 @@ const BlogListPage: React.FC = () => {
                           )}
                         </Box>
                         <CardContent sx={{ flexGrow: 1, p: 3 }}>
-                          <Box mb={2.5}>
-                            <Stack direction="row" spacing={1} mb={2} flexWrap="wrap" useFlexGap>
+                          <Box sx={{
+                            mb: 2.5
+                          }}>
+                            <Stack
+                              direction="row"
+                              spacing={1}
+                              useFlexGap
+                              sx={{
+                                mb: 2,
+                                flexWrap: "wrap"
+                              }}>
                               {post.tags.slice(0, 3).map((tag, tagIndex) => (
                                 <Chip
                                   key={tag}
@@ -388,30 +426,30 @@ const BlogListPage: React.FC = () => {
 
                           <Typography
                             variant="body2"
-                            color="text.secondary"
                             sx={{
+                              color: "text.secondary",
                               mb: 3,
                               lineHeight: 1.7,
                               display: "-webkit-box",
                               WebkitLineClamp: 3,
                               WebkitBoxOrient: "vertical",
-                              overflow: "hidden",
-                            }}
-                          >
+                              overflow: "hidden"
+                            }}>
                             {post.excerpt || post.description}
                           </Typography>
 
                           <Stack
                             direction="row"
                             spacing={3}
-                            alignItems="center"
                             sx={{
+                              alignItems: "center",
                               mt: "auto",
                               pt: 2,
-                              borderTop: `1px solid ${alpha(theme.palette.divider, 0.5)}`,
-                            }}
-                          >
-                            <Stack direction="row" spacing={0.75} alignItems="center">
+                              borderTop: `1px solid ${alpha(theme.palette.divider, 0.5)}`
+                            }}>
+                            <Stack direction="row" spacing={0.75} sx={{
+                              alignItems: "center"
+                            }}>
                               <CalendarToday
                                 sx={{
                                   fontSize: 18,
@@ -430,7 +468,9 @@ const BlogListPage: React.FC = () => {
                                 {formatDate(post.date)}
                               </Typography>
                             </Stack>
-                            <Stack direction="row" spacing={0.75} alignItems="center">
+                            <Stack direction="row" spacing={0.75} sx={{
+                              alignItems: "center"
+                            }}>
                               <AccessTime
                                 sx={{
                                   fontSize: 18,

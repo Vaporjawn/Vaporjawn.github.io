@@ -465,7 +465,11 @@ const ProjectsPage: React.FC = () => {
         <Fade in timeout={1000}>
           <Box>
             {/* Header Section */}
-            <Box textAlign="center" sx={{ mb: 2.5 }}>
+            <Box
+              sx={{
+                textAlign: "center",
+                mb: 2.5
+              }}>
               <Typography
                 variant="h2"
                 component="h1"
@@ -483,9 +487,11 @@ const ProjectsPage: React.FC = () => {
               </Typography>
               <Typography
                 variant="body1"
-                color="text.secondary"
-                sx={{ maxWidth: 600, mx: "auto" }}
-              >
+                sx={{
+                  color: "text.secondary",
+                  maxWidth: 600,
+                  mx: "auto"
+                }}>
                 A collection of projects showcasing my journey in software
                 development
               </Typography>
@@ -504,13 +510,13 @@ const ProjectsPage: React.FC = () => {
                     variant="outlined"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    InputProps={{
+                    slotProps={{ input: {
                       startAdornment: (
                         <InputAdornment position="start">
                           <Search />
                         </InputAdornment>
                       ),
-                    }}
+                    } }}
                     placeholder="Search by name, description, or technology..."
                   />
                 </Grid>
@@ -686,15 +692,21 @@ const ProjectsPage: React.FC = () => {
                     {/* Image removed */}
                     <CardContent sx={{ flexGrow: 1 }}>
                       <Box
-                        display="flex"
-                        justifyContent="space-between"
-                        alignItems="flex-start"
-                        mb={1}
-                      >
+                        sx={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "flex-start",
+                          mb: 1
+                        }}>
                         <Typography variant="h6" component="h3" gutterBottom>
                           {project.title}
                         </Typography>
-                        <Box display="flex" alignItems="center" gap={0.5}>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 0.5
+                          }}>
                           {typeof project.stars === "number" && project.stars > 0 && (
                             <Tooltip title={metricTooltips.stars} arrow>
                               <Chip
@@ -717,7 +729,11 @@ const ProjectsPage: React.FC = () => {
                             </Tooltip>
                           )}
                           {(project.likes !== undefined || project.comments !== undefined) && (
-                            <Box display="flex" gap={0.5}>
+                            <Box
+                              sx={{
+                                display: "flex",
+                                gap: 0.5
+                              }}>
                               {typeof project.likes === "number" && (
                                 <Tooltip title={metricTooltips.likes} arrow>
                                   <Chip
@@ -769,20 +785,25 @@ const ProjectsPage: React.FC = () => {
 
                       <Typography
                         variant="body2"
-                        color="text.secondary"
-                        paragraph
-                        sx={{
+                       
+                        sx={{ mb: 2,
+                          color: "text.secondary",
                           display: "-webkit-box",
                           WebkitLineClamp: 3,
                           WebkitBoxOrient: "vertical",
-                          overflow: "hidden",
-                        }}
-                      >
+                          overflow: "hidden"
+                        }}>
                         {project.description}
                       </Typography>
 
                       {project.technologies && project.technologies.length > 0 && (
-                        <Box display="flex" gap={0.5} flexWrap="wrap" mb={2}>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            gap: 0.5,
+                            flexWrap: "wrap",
+                            mb: 2
+                          }}>
                           {project.technologies.slice(0, 3).map((tech) => (
                             <Chip
                               key={tech}
@@ -1016,7 +1037,12 @@ const ProjectsPage: React.FC = () => {
                     {filteredProjects.map((project) => (
                       <TableRow key={project.id} hover>
                         <TableCell>
-                          <Box display="flex" alignItems="center" gap={1}>
+                          <Box
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 1
+                            }}>
                             <IconButton
                               onClick={() => toggleStar(project.id, project.featured)}
                               size="small"
@@ -1032,14 +1058,17 @@ const ProjectsPage: React.FC = () => {
                           </Box>
                         </TableCell>
                         <TableCell sx={{ minWidth: 250, maxWidth: 400 }}>
-                          <Typography variant="body2" color="text.secondary" sx={{
-                            overflow: "hidden",
-                            textOverflow: "ellipsis",
-                            display: "-webkit-box",
-                            WebkitLineClamp: 2,
-                            WebkitBoxOrient: "vertical",
-                            lineHeight: 1.4
-                          }}>
+                          <Typography
+                            variant="body2"
+                            sx={{
+                              color: "text.secondary",
+                              overflow: "hidden",
+                              textOverflow: "ellipsis",
+                              display: "-webkit-box",
+                              WebkitLineClamp: 2,
+                              WebkitBoxOrient: "vertical",
+                              lineHeight: 1.4
+                            }}>
                             {project.description}
                           </Typography>
                         </TableCell>
@@ -1052,7 +1081,9 @@ const ProjectsPage: React.FC = () => {
                               color="warning"
                             />
                           ) : (
-                            <Typography variant="body2" color="text.disabled">-</Typography>
+                            <Typography variant="body2" sx={{
+                              color: "text.disabled"
+                            }}>-</Typography>
                           )}
                         </TableCell>
                         <TableCell align="center">
@@ -1063,11 +1094,19 @@ const ProjectsPage: React.FC = () => {
                               color="primary"
                             />
                           ) : (
-                            <Typography variant="body2" color="text.disabled">-</Typography>
+                            <Typography variant="body2" sx={{
+                              color: "text.disabled"
+                            }}>-</Typography>
                           )}
                         </TableCell>
                         <TableCell align="center">
-                          <Box display="flex" flexWrap="wrap" gap={0.5} justifyContent="center">
+                          <Box
+                            sx={{
+                              display: "flex",
+                              flexWrap: "wrap",
+                              gap: 0.5,
+                              justifyContent: "center"
+                            }}>
                             {(project.technologies || []).slice(0, 3).map((tech, i) => (
                               <Chip key={i} label={tech} size="small" variant="outlined" />
                             ))}
@@ -1077,7 +1116,12 @@ const ProjectsPage: React.FC = () => {
                           </Box>
                         </TableCell>
                         <TableCell align="center">
-                          <Box display="flex" gap={0.5} justifyContent="center">
+                          <Box
+                            sx={{
+                              display: "flex",
+                              gap: 0.5,
+                              justifyContent: "center"
+                            }}>
                             {project.github?.url && (
                               <IconButton
                                 component={Link}
@@ -1115,12 +1159,20 @@ const ProjectsPage: React.FC = () => {
 
             {/* No Results */}
             {filteredProjects.length === 0 && (
-              <Box textAlign="center" py={8}>
+              <Box
+                sx={{
+                  textAlign: "center",
+                  py: 8
+                }}>
                 <Code sx={{ fontSize: 60, color: "text.secondary", mb: 2 }} />
-                <Typography variant="h6" color="text.secondary" gutterBottom>
+                <Typography variant="h6" gutterBottom sx={{
+                  color: "text.secondary"
+                }}>
                   No projects found
                 </Typography>
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" sx={{
+                  color: "text.secondary"
+                }}>
                   Try adjusting your search criteria or filters
                 </Typography>
               </Box>

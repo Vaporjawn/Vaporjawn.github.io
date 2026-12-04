@@ -168,13 +168,21 @@ function calculateMetrics(
 
   // Page views trend (group by date)
   const viewsByDate = new Map<string, number>();
+  const sessionsByDate = new Map<string, Set<string>>();
   pageViews.forEach((pv) => {
     const [date] = new Date(pv.timestamp.toMillis()).toISOString().split("T");
     viewsByDate.set(date, (viewsByDate.get(date) || 0) + 1);
+    const sessions = sessionsByDate.get(date) ?? new Set<string>();
+    sessions.add(pv.sessionId);
+    sessionsByDate.set(date, sessions);
   });
   const pageViewsTrend = Array.from(viewsByDate.entries())
     .sort((a, b) => a[0].localeCompare(b[0]))
-    .map(([date, views]) => ({ date, views }));
+    .map(([date, views]) => ({
+      date,
+      views,
+      visitors: sessionsByDate.get(date)?.size ?? 0,
+    }));
 
   return {
     overview: {

@@ -77,15 +77,21 @@ const TermsOfService: React.FC = () => {
 
         <Typography
           variant="subtitle1"
-          color="text.secondary"
-          textAlign="center"
-          sx={{ mb: 4 }}
-        >
+          sx={{
+            color: "text.secondary",
+            textAlign: "center",
+            mb: 4
+          }}>
           These terms govern the use of my website and the provision of my professional development services.
         </Typography>
 
         <StyledPaper>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+          <Typography
+            variant="body2"
+            sx={{
+              color: "text.secondary",
+              mb: 2
+            }}>
             <strong>Last updated: December 1, 2024</strong>
           </Typography>
         </StyledPaper>
@@ -94,12 +100,12 @@ const TermsOfService: React.FC = () => {
           <SectionTitle variant="h4" component="h2">
             Introduction
           </SectionTitle>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             Welcome to vaporjawn.com ("I," "my," or "me"). These Terms of Service ("Terms") govern your use of my website
             and any professional services provided by Victor Williams ("I," "my," or "me"). By accessing my website or
             engaging my services, you agree to be bound by these Terms.
           </Typography>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             Please read these Terms carefully before using my website or services. If you do not agree with any part
             of these Terms, you should not use my website or engage my services.
           </Typography>
@@ -320,7 +326,7 @@ const TermsOfService: React.FC = () => {
           <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
             Client Work & Deliverables
           </Typography>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             Upon full payment, clients receive ownership of custom code and designs created specifically for their project.
             However, I retain the right to:
           </Typography>
@@ -339,7 +345,7 @@ const TermsOfService: React.FC = () => {
           <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.vaporwave.blueGreen }}>
             Third-Party Resources
           </Typography>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             Projects may incorporate third-party libraries, frameworks, and resources with their own licensing terms.
             Clients are responsible for compliance with all applicable licenses.
           </Typography>
@@ -419,7 +425,7 @@ const TermsOfService: React.FC = () => {
           <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
             Service Warranties
           </Typography>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             I warrant that my services will be performed in a professional and workmanlike manner in accordance with
             industry standards. However, I make no warranties regarding:
           </Typography>
@@ -441,7 +447,7 @@ const TermsOfService: React.FC = () => {
           <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.vaporwave.blueGreen }}>
             Limitation of Liability
           </Typography>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             My total liability for any claims arising from my services shall not exceed the total amount paid for the
             specific project in question. I am not liable for any indirect, incidental, or consequential damages.
           </Typography>
@@ -559,7 +565,7 @@ const TermsOfService: React.FC = () => {
           <SectionTitle variant="h4" component="h2">
             Questions About These Terms
           </SectionTitle>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             If you have any questions about these Terms of Service or need clarification on any provisions,
             please contact me before engaging my services.
           </Typography>
@@ -597,7 +603,7 @@ const TermsOfService: React.FC = () => {
           <SectionTitle variant="h4" component="h2">
             Ready to Start Your Project?
           </SectionTitle>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             Now that you understand my terms, let's discuss your project requirements and how we can work together
             to bring your ideas to life.
           </Typography>

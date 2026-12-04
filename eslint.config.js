@@ -58,6 +58,9 @@ export default tseslint.config({
   },
   rules: {
     ...reactHooks.configs.recommended.rules,
+    // Added to `recommended` in eslint-plugin-react-hooks 7.1; flags 6 existing
+    // data-fetching effects. Off until those effects are reworked on purpose.
+    'react-hooks/set-state-in-effect': 'off',
     'react-refresh/only-export-components': [
       'warn',
       { allowConstantExport: true },

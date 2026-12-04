@@ -43,13 +43,13 @@ export interface ContactFormData {
    * Budget range for the project
    * @type {string}
    */
-  budget: string;
+  budget?: string;
 
   /**
    * Expected project timeline
    * @type {string}
    */
-  timeline: string;
+  timeline?: string;
 
   /**
    * Detailed project description

@@ -162,10 +162,17 @@ const AnalyticsDashboard: React.FC = () => {
       <Container maxWidth="xl" sx={{ py: 4 }}>
         {/* Header */}
         <Box sx={{ mb: 4 }}>
-          <Typography variant="h3" component="h1" gutterBottom fontWeight="bold">
+          <Typography variant="h3" component="h1" gutterBottom sx={{
+            fontWeight: "bold"
+          }}>
             Analytics Dashboard
           </Typography>
-          <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
+          <Typography
+            variant="body1"
+            sx={{
+              color: "text.secondary",
+              mb: 3
+            }}>
             Real-time insights into portfolio performance and user engagement
           </Typography>
 
@@ -240,11 +247,18 @@ const AnalyticsDashboard: React.FC = () => {
                     >
                       {metric.icon}
                     </Box>
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" sx={{
+                      color: "text.secondary"
+                    }}>
                       {metric.title}
                     </Typography>
                   </Box>
-                  <Typography variant="h4" fontWeight="bold" sx={{ mb: 0.5 }}>
+                  <Typography
+                    variant="h4"
+                    sx={{
+                      fontWeight: "bold",
+                      mb: 0.5
+                    }}>
                     {metric.value}
                   </Typography>
                   <Typography
@@ -267,10 +281,17 @@ const AnalyticsDashboard: React.FC = () => {
           {/* Page Views Over Time */}
           <Grid size={{ xs: 12, lg: 8 }}>
             <Paper elevation={0} sx={{ p: 3, border: 1, borderColor: "divider", height: "100%" }}>
-              <Typography variant="h6" gutterBottom fontWeight="bold">
+              <Typography variant="h6" gutterBottom sx={{
+                fontWeight: "bold"
+              }}>
                 Page Views & Visitors
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+              <Typography
+                variant="body2"
+                sx={{
+                  color: "text.secondary",
+                  mb: 3
+                }}>
                 Daily traffic trends over the selected period
               </Typography>
               <ResponsiveContainer width="100%" height={300}>
@@ -290,10 +311,17 @@ const AnalyticsDashboard: React.FC = () => {
           {/* Traffic Sources */}
           <Grid size={{ xs: 12, lg: 4 }}>
             <Paper elevation={0} sx={{ p: 3, border: 1, borderColor: "divider", height: "100%" }}>
-              <Typography variant="h6" gutterBottom fontWeight="bold">
+              <Typography variant="h6" gutterBottom sx={{
+                fontWeight: "bold"
+              }}>
                 Traffic Sources
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+              <Typography
+                variant="body2"
+                sx={{
+                  color: "text.secondary",
+                  mb: 3
+                }}>
                 Where your visitors come from
               </Typography>
               <ResponsiveContainer width="100%" height={300}>
@@ -321,10 +349,17 @@ const AnalyticsDashboard: React.FC = () => {
           {/* Top Pages */}
           <Grid size={{ xs: 12, lg: 6 }}>
             <Paper elevation={0} sx={{ p: 3, border: 1, borderColor: "divider", height: "100%" }}>
-              <Typography variant="h6" gutterBottom fontWeight="bold">
+              <Typography variant="h6" gutterBottom sx={{
+                fontWeight: "bold"
+              }}>
                 Top Pages
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+              <Typography
+                variant="body2"
+                sx={{
+                  color: "text.secondary",
+                  mb: 3
+                }}>
                 Most visited pages on your portfolio
               </Typography>
               <ResponsiveContainer width="100%" height={300}>
@@ -342,10 +377,17 @@ const AnalyticsDashboard: React.FC = () => {
           {/* Device Breakdown */}
           <Grid size={{ xs: 12, lg: 6 }}>
             <Paper elevation={0} sx={{ p: 3, border: 1, borderColor: "divider", height: "100%" }}>
-              <Typography variant="h6" gutterBottom fontWeight="bold">
+              <Typography variant="h6" gutterBottom sx={{
+                fontWeight: "bold"
+              }}>
                 Device Breakdown
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+              <Typography
+                variant="body2"
+                sx={{
+                  color: "text.secondary",
+                  mb: 3
+                }}>
                 Devices used to access your portfolio
               </Typography>
               <ResponsiveContainer width="100%" height={300}>

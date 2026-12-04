@@ -42,7 +42,6 @@ const mockPortfolioData: PortfolioData = {
   },
   projects: [],
   experience: [],
-  education: [],
   social: [],
 };
 

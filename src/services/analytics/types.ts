@@ -99,7 +99,7 @@ export interface DashboardMetrics {
     socialClicks: number;
     blogReads: number;
   };
-  pageViewsTrend: Array<{ date: string; views: number }>;
+  pageViewsTrend: Array<{ date: string; views: number; visitors: number }>;
   topPages: Array<{ page: string; views: number }>;
   trafficSources: Array<{ source: string; value: number }>;
   deviceBreakdown: Array<{ device: string; percentage: number }>;

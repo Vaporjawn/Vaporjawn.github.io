@@ -63,7 +63,7 @@ describe("HeroSection", () => {
   it("applies the background prop correctly", () => {
     const { container } = renderWithProviders(<HeroSection background={mockBackground} />);
     const heroBox = container.querySelector("[class*='MuiBox']");
-    expect(heroBox).toHaveStyle({ background: mockBackground });
+    expect(heroBox).toHaveStyle({ backgroundImage: mockBackground });
   });
 
   it("has responsive layout grid structure", () => {

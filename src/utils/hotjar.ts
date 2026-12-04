@@ -3,7 +3,7 @@
 
 declare global {
   interface Window {
-    hj?: (_command: string, ..._args: unknown[]) => void;
+    hj?: ((_command: string, ..._args: unknown[]) => void) & { q?: unknown[][] };
     _hjSettings?: {
       hjid: number;
       hjsv: number;
@@ -23,20 +23,23 @@ export const initHotjar = (): void => {
   // Initialize Hotjar
   // Note: SRI not used for same reasons as GA4 (dynamic content, frequent updates)
   // Security enforced via CSP script-src whitelist and HTTPS
-  (function (h, o, t, j, a, r) {
-    h.hj =
-      h.hj ||
-      function (...args) {
-        (h.hj.q = h.hj.q || []).push(args);
-      };
-    h._hjSettings = { hjid: parseInt(HOTJAR_SITE_ID), hjsv: parseInt(HOTJAR_VERSION) };
-    [a] = o.getElementsByTagName("head");
-    r = o.createElement("script");
-    r.async = true;
-    r.crossOrigin = "anonymous"; // Enable CORS for better error reporting
-    r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
-    a.appendChild(r);
-  })(window, document, "https://static.hotjar.com/c/hotjar-", ".js?sv=");
+  const hjid = parseInt(HOTJAR_SITE_ID, 10);
+  const hjsv = parseInt(HOTJAR_VERSION, 10);
+
+  if (!window.hj) {
+    const queued = (..._args: unknown[]) => {
+      (queued.q = queued.q || []).push(_args);
+    };
+    queued.q = [] as unknown[][];
+    window.hj = queued;
+  }
+  window._hjSettings = { hjid, hjsv };
+
+  const script = document.createElement("script");
+  script.async = true;
+  script.crossOrigin = "anonymous"; // Enable CORS for better error reporting
+  script.src = `https://static.hotjar.com/c/hotjar-${hjid}.js?sv=${hjsv}`;
+  document.head.appendChild(script);
 
   console.log("Hotjar initialized");
 };
@@ -50,10 +53,11 @@ export const identifyHotjarUser = (userId: string, attributes?: Record<string, u
 
 // Tag recordings with custom labels
 export const tagHotjarRecording = (tags: string[]): void => {
-  if (!window.hj) return;
+  const { hj } = window;
+  if (!hj) return;
 
   tags.forEach((tag) => {
-    window.hj("tagRecording", [tag]);
+    hj("tagRecording", [tag]);
   });
 };
 

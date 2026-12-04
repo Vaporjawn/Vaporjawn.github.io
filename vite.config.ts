@@ -35,23 +35,36 @@ export default defineConfig({
     sourcemap: true,
     rollupOptions: {
       output: {
-        manualChunks: {
+        // Vite 8 (Rolldown) only accepts manualChunks as a function.
+        manualChunks: (id: string) => {
+          if (!id.includes("node_modules")) return undefined;
+          const inPackage = (names: string[]) =>
+            names.some((name) => id.includes(`/node_modules/${name}/`));
           // Core React runtime — changes rarely, long cache life
-          "react-vendor": ["react", "react-dom", "react-router-dom"],
+          if (
+            inPackage([
+              "react",
+              "react-dom",
+              "react-router",
+              "react-router-dom",
+              "scheduler",
+            ])
+          )
+            return "react-vendor";
           // MUI component library — large but stable
-          "mui-vendor": ["@mui/material", "@mui/icons-material"],
+          if (inPackage(["@mui/material", "@mui/icons-material"]))
+            return "mui-vendor";
           // Animation library
-          "animation-vendor": ["framer-motion"],
+          if (inPackage(["framer-motion"])) return "animation-vendor";
           // Charting library — used only by admin + activity pages
-          "charts-vendor": ["recharts"],
+          if (inPackage(["recharts"])) return "charts-vendor";
           // Firebase SDK — used only by admin, analytics, blog services
-          "firebase-vendor": [
-            "firebase/app",
-            "firebase/auth",
-            "firebase/firestore",
-            "firebase/storage",
-            "firebase/analytics",
-          ],
+          if (
+            inPackage(["firebase"]) ||
+            id.includes("/node_modules/@firebase/")
+          )
+            return "firebase-vendor";
+          return undefined;
         },
       },
     },

@@ -128,7 +128,7 @@ export const renderSocialIcon = (
   }
 
   const brandColor = getBrandColor(key as SocialBrandKey, mode, false);
-  return iconRenderer(brandColor, iconSizeRem, label);
+  return iconRenderer(brandColor ?? "currentColor", iconSizeRem, label);
 };
 
 /**

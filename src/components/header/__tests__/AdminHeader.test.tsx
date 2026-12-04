@@ -8,7 +8,10 @@ import { render, screen, fireEvent, waitFor, within } from "@testing-library/rea
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { BrowserRouter } from "react-router-dom";
 import AdminHeader from "../AdminHeader";
-import { AdminAuthContext } from "../../../contexts/AdminAuthContext";
+import {
+  AdminAuthContext,
+  type AdminAuthContextType,
+} from "../../../contexts/AdminAuthContext";
 
 // Mock dark mode toggle component
 vi.mock("../components/darkModeToggle", () => ({
@@ -33,7 +36,7 @@ describe("AdminHeader", () => {
   const mockLogout = vi.fn();
   const mockSetDarkMode = vi.fn();
 
-  const defaultAdminAuthValue = {
+  const defaultAdminAuthValue: AdminAuthContextType = {
     isAuthenticated: true,
     login: vi.fn(),
     logout: mockLogout,

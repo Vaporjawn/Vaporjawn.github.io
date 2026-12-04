@@ -148,7 +148,9 @@ const TestimonialsCarousel: React.FC<TestimonialsCarouselProps> = ({
                   <Typography variant="h6" gutterBottom>
                     {currentTestimonial.name}
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" sx={{
+                    color: "text.secondary"
+                  }}>
                     {currentTestimonial.role} at {currentTestimonial.company}
                   </Typography>
                 </Box>
@@ -176,7 +178,9 @@ const TestimonialsCarousel: React.FC<TestimonialsCarouselProps> = ({
               </Typography>
 
               {/* Date */}
-              <Typography variant="caption" color="text.secondary">
+              <Typography variant="caption" sx={{
+                color: "text.secondary"
+              }}>
                 {new Date(currentTestimonial.date).toLocaleDateString(
                   "en-US",
                   {

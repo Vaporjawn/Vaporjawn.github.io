@@ -1,5 +1,8 @@
 import { load as loadYaml } from "js-yaml";
 import { BlogPost, BlogFrontmatter, BlogFilter } from "../types/blog";
+import { calculateReadTime } from "./readTimeEstimate";
+
+const EXCERPT_LENGTH = 160;
 
 // Matches a leading `---\n<yaml>\n---` frontmatter block, capturing the YAML body and
 // the remaining markdown separately.
@@ -21,18 +24,54 @@ const FRONTMATTER_PATTERN = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
  */
 export const parseBlogPost = (slug: string, rawContent: string): BlogPost => {
   const match = rawContent.match(FRONTMATTER_PATTERN);
-  const frontmatter = (match ? loadYaml(match[1]) : {}) as BlogFrontmatter;
+  const parsed = match ? loadYaml(match[1]) : {};
+  const frontmatter = (
+    parsed && typeof parsed === "object" ? parsed : {}
+  ) as Partial<Record<keyof BlogFrontmatter, unknown>>;
   const content = (match ? match[2] : rawContent).trim();
 
-  // Generate excerpt from content (first 160 characters)
-  const excerpt = content
-    .replace(/^#+\s+.*$/gm, "") // Remove headings
-    .replace(/[*_`]/g, "") // Remove markdown formatting
-    .trim()
-    .substring(0, 160) + "...";
+  // Plain text version of the body for the excerpt: drop headings, images,
+  // links (keep their text) and inline markdown formatting.
+  const plain = content
+    .replace(/^#+\s+.*$/gm, "")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[*_`]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const excerpt =
+    plain.length > EXCERPT_LENGTH
+      ? `${plain.substring(0, EXCERPT_LENGTH).trimEnd()}...`
+      : plain;
+
+  // js-yaml turns an unquoted `date: 2026-08-01` into a Date object; normalise
+  // it back to the YYYY-MM-DD string the rest of the app expects.
+  const rawDate = frontmatter.date;
+  const date =
+    rawDate instanceof Date && !Number.isNaN(rawDate.getTime())
+      ? rawDate.toISOString().split("T")[0]
+      : typeof rawDate === "string"
+        ? rawDate
+        : "";
+
+  const tags = Array.isArray(frontmatter.tags)
+    ? frontmatter.tags.filter((tag): tag is string => typeof tag === "string")
+    : [];
 
   return {
-    ...frontmatter,
+    title: typeof frontmatter.title === "string" ? frontmatter.title : slug,
+    description:
+      typeof frontmatter.description === "string" ? frontmatter.description : "",
+    date,
+    author:
+      typeof frontmatter.author === "string" ? frontmatter.author : "Victor Williams",
+    tags,
+    image: typeof frontmatter.image === "string" ? frontmatter.image : undefined,
+    readTime:
+      typeof frontmatter.readTime === "number"
+        ? frontmatter.readTime
+        : calculateReadTime(content),
+    published: frontmatter.published === true,
     slug,
     content,
     excerpt,

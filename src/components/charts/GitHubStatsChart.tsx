@@ -88,7 +88,14 @@ const GitHubStatsChart: React.FC<GitHubStatsChartProps> = ({
 
   return (
     <Box>
-      <Typography variant="h5" fontWeight={700} gutterBottom textAlign="center" mb={4}>
+      <Typography
+        variant="h5"
+        gutterBottom
+        sx={{
+          fontWeight: 700,
+          textAlign: "center",
+          mb: 4
+        }}>
         {title}
       </Typography>
 
@@ -102,7 +109,9 @@ const GitHubStatsChart: React.FC<GitHubStatsChartProps> = ({
           {/* Stats Cards — each takes an even third so the row's edges land
               flush with the Language Distribution card below instead of
               floating narrower and centered within it. */}
-          <Grid container spacing={2} mb={4}>
+          <Grid container spacing={2} sx={{
+            mb: 4
+          }}>
             <Grid size={4}>
               {loading ? (
                 <Skeleton variant="rounded" height={116} />
@@ -149,7 +158,13 @@ const GitHubStatsChart: React.FC<GitHubStatsChartProps> = ({
               backdropFilter: "blur(10px)",
             }}
           >
-            <Typography variant="h6" fontWeight={600} gutterBottom textAlign="center">
+            <Typography
+              variant="h6"
+              gutterBottom
+              sx={{
+                fontWeight: 600,
+                textAlign: "center"
+              }}>
               Language Distribution
             </Typography>
             {loading ? (
@@ -157,10 +172,11 @@ const GitHubStatsChart: React.FC<GitHubStatsChartProps> = ({
             ) : languageData.length === 0 ? (
               <Typography
                 variant="body2"
-                color="text.secondary"
-                textAlign="center"
-                sx={{ py: 4 }}
-              >
+                sx={{
+                  color: "text.secondary",
+                  textAlign: "center",
+                  py: 4
+                }}>
                 No language data available yet.
               </Typography>
             ) : (
@@ -188,10 +204,11 @@ const GitHubStatsChart: React.FC<GitHubStatsChartProps> = ({
                     ))}
                   </Pie>
                   <Tooltip
-                    formatter={(value: number, name: string) => {
+                    formatter={(rawValue, name) => {
+                      const value = Number(rawValue);
                       const total = languageData.reduce((sum, d) => sum + d.value, 0);
                       const percent = total > 0 ? Math.round((value / total) * 100) : 0;
-                      return [`${value} repo${value === 1 ? "" : "s"} (${percent}%)`, name];
+                      return [`${value} repo${value === 1 ? "" : "s"} (${percent}%)`, String(name)];
                     }}
                   />
                   <Legend

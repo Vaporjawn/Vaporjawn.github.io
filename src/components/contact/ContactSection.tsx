@@ -73,7 +73,7 @@ const handleMailTo = () => {
  * <ContactSection darkMode={theme.palette.mode === "dark"} />
  * ```
  */
-export const ContactSection: React.FC<ContactSectionProps> = ({ darkMode }) => {
+export const ContactSection: React.FC<ContactSectionProps> = () => {
   const theme = useTheme();
   return (
     <Fade in timeout={800}>
@@ -165,7 +165,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ darkMode }) => {
               victor.williams.dev@gmail.com
             </Button>
             <Box sx={{ display: "flex", justifyContent: "center" }}>
-              <SocialMedia darkMode={darkMode} />
+              <SocialMedia />
             </Box>
           </Box>
         </Box>

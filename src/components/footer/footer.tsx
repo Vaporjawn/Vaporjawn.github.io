@@ -62,16 +62,15 @@ const Footer: React.FC = () => {
               <BrandText variant="h3">Vaporjawn</BrandText>
               <Typography
                 variant="body2"
-                color="text.primary"
                 sx={{
+                  color: "text.primary",
                   mb: 2,
                   mt: 0.5,
                   lineHeight: 1.7,
                   fontSize: "0.875rem",
                   fontWeight: 400,
                   opacity: 0.9
-                }}
-              >
+                }}>
                 {portfolio?.personalInfo?.bio ||
                   "Technology leader and full-stack engineer with a track record of scaling engineering teams and shipping enterprise-grade products."}
               </Typography>
@@ -124,14 +123,13 @@ const Footer: React.FC = () => {
                   <Typography
                     key={service}
                     variant="body2"
-                    color="text.primary"
                     sx={{
+                      color: "text.primary",
                       lineHeight: 2,
                       fontSize: "0.9rem",
                       fontWeight: 500,
-                      opacity: 0.9,
-                    }}
-                  >
+                      opacity: 0.9
+                    }}>
                     {service}
                   </Typography>
                 ))}
@@ -235,13 +233,12 @@ const Footer: React.FC = () => {
           >
             <Typography
               variant="body2"
-              color="text.primary"
               sx={{
+                color: "text.primary",
                 fontWeight: 500,
                 fontSize: "0.875rem",
-                opacity: 0.9,
-              }}
-            >
+                opacity: 0.9
+              }}>
               © {new Date().getFullYear()} {portfolio?.personalInfo?.name || "Victor Williams"}. All
               rights reserved.
             </Typography>
@@ -259,13 +256,12 @@ const Footer: React.FC = () => {
                   {index < legalLinks.length - 1 && (
                     <Typography
                       variant="body2"
-                      color="text.primary"
                       sx={{
+                        color: "text.primary",
                         display: { xs: "none", sm: "inline" },
                         fontWeight: 500,
                         opacity: 0.7
-                      }}
-                    >
+                      }}>
                       •
                     </Typography>
                   )}

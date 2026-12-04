@@ -51,19 +51,34 @@ const DevTestPage: React.FC = () => {
         Test Projects
       </Typography>
 
-      <Box display="flex" flexDirection="column" gap={2}>
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 2
+        }}>
         {testProjects.map((project) => {
           const starred = isStarred(project.id, project.originalFeatured);
 
           return (
             <Card key={project.id} variant="outlined">
               <CardContent>
-                <Box display="flex" alignItems="center" justifyContent="space-between">
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between"
+                  }}>
                   <Box>
                     <Typography variant="h6">
                       {project.title}
                     </Typography>
-                    <Box display="flex" gap={1} mt={1}>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        gap: 1,
+                        mt: 1
+                      }}>
                       <Chip
                         label={`Original: ${project.originalFeatured ? "Featured" : "Not Featured"}`}
                         size="small"
@@ -77,7 +92,12 @@ const DevTestPage: React.FC = () => {
                     </Box>
                   </Box>
 
-                  <Box display="flex" alignItems="center" gap={2}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2
+                    }}>
                     <IconButton
                       onClick={() => toggleStar(project.id, project.originalFeatured)}
                       size="large"
@@ -108,7 +128,9 @@ const DevTestPage: React.FC = () => {
         })}
       </Box>
 
-      <Box mt={4}>
+      <Box sx={{
+        mt: 4
+      }}>
         <Typography variant="h6" gutterBottom>
           localStorage Status
         </Typography>
@@ -125,11 +147,15 @@ const DevTestPage: React.FC = () => {
         </Card>
       </Box>
 
-      <Box mt={4}>
+      <Box sx={{
+        mt: 4
+      }}>
         <Typography variant="h6" gutterBottom>
           Instructions for Testing
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" sx={{
+          color: "text.secondary"
+        }}>
           1. In development mode, click the star buttons to toggle starred status<br/>
           2. Check the localStorage section above to see overrides being saved<br/>
           3. Build and preview the app (<code>npm run build && npm run preview</code>) to test production mode<br/>

@@ -25,7 +25,9 @@ export const ImgIcon = styled("img")(() => ({
  * Main footer container with gradient background
  * Full-width viewport bleed for edge-to-edge design
  */
-export const FooterContainer = styled(Box)(({ theme }) => ({
+export const FooterContainer = styled(Box)<{
+  component?: React.ElementType;
+}>(({ theme }) => ({
   position: "relative",
   width: "100vw",
   marginLeft: "calc(50% - 50vw)",

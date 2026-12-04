@@ -95,14 +95,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <Grid
         container
         spacing={{ xs: 2, md: 4 }}
-        alignItems="flex-start"
         sx={{
+          alignItems: "flex-start",
           position: "relative",
           zIndex: 1,
           flexDirection: { xs: "column", md: "row" },
-          flexWrap: { xs: "wrap", md: "nowrap" },
-        }}
-      >
+          flexWrap: { xs: "wrap", md: "nowrap" }
+        }}>
         {/* Content Section - Name, Title, Bio, Social Links */}
         <Grid
           size={{ xs: 12, md: 8 }}

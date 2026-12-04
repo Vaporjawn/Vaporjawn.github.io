@@ -13,6 +13,8 @@
 export function slugify(text: string): string {
   return text
     .toString()
+    .normalize("NFKD") // split accented letters into base letter + combining mark
+    .replace(/[\u0300-\u036f]/g, "") // drop the combining marks ("é" -> "e")
     .toLowerCase()
     .trim()
     .replace(/\s+/g, "-")           // Replace spaces with -

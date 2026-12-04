@@ -314,7 +314,9 @@ const ServicesPage: React.FC = () => {
                 no surprises.
               </Typography>
 
-              <Grid container spacing={4} justifyContent="center">
+              <Grid container spacing={4} sx={{
+                justifyContent: "center"
+              }}>
                 {servicePackages.map((pkg, index) => (
                   <Grid size={{ xs: 12, md: 4 }} key={index}>
                     <Card
@@ -403,10 +405,12 @@ const ServicesPage: React.FC = () => {
                               </ListItemIcon>
                               <ListItemText
                                 primary={feature}
-                                primaryTypographyProps={{
-                                  fontSize: "0.9rem",
-                                  color: theme.palette.text.secondary,
-                                }}
+                                slotProps={{ primary: {
+                                  sx: {
+                                    fontSize: "0.9rem",
+                                    color: theme.palette.text.secondary,
+                                  },
+                                } }}
                               />
                             </ListItem>
                           ))}
@@ -441,7 +445,9 @@ const ServicesPage: React.FC = () => {
 
             {/* Stats Section */}
             <Box sx={{ mb: 8 }}>
-              <Grid container spacing={4} justifyContent="center">
+              <Grid container spacing={4} sx={{
+                justifyContent: "center"
+              }}>
                 {stats.map((stat, index) => (
                   <Grid size={{ xs: 12, sm: 4 }} key={index}>
                     <Box sx={{ textAlign: "center" }}>

@@ -127,7 +127,7 @@ describe("computeLanguageDistribution", () => {
     const result = computeLanguageDistribution(repos, 5);
 
     expect(result).toHaveLength(6); // 5 named slices + "Other"
-    expect(result.at(-1)).toEqual({ name: "Other", value: 1, color: "#858585" });
+    expect(result[result.length - 1]).toEqual({ name: "Other", value: 1, color: "#858585" });
   });
 
   it("assigns a fallback color to languages outside the known map", () => {

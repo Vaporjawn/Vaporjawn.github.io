@@ -67,11 +67,20 @@ export const GitHubSection: React.FC<GitHubSectionProps> = ({
       }}
     >
       <Stack spacing={1}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between">
-          <Typography variant="h5" fontWeight={600} component="h2">
+        <Stack
+          direction="row"
+          sx={{
+            alignItems: "center",
+            justifyContent: "space-between"
+          }}>
+          <Typography variant="h5" component="h2" sx={{
+            fontWeight: 600
+          }}>
             GitHub Activity
           </Typography>
-          <Stack direction="row" spacing={1} alignItems="center">
+          <Stack direction="row" spacing={1} sx={{
+            alignItems: "center"
+          }}>
             <Tooltip title="Refresh">
               <span>
                 <IconButton
@@ -114,7 +123,12 @@ export const GitHubSection: React.FC<GitHubSectionProps> = ({
         </Stack>
 
         {loading && (
-          <Box display="flex" justifyContent="center" py={4}>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              py: 4
+            }}>
             <CircularProgress size={28} />
           </Box>
         )}
@@ -163,8 +177,7 @@ export const GitHubSection: React.FC<GitHubSectionProps> = ({
                     secondary={`${evt.lane}${evt.repo ? ` • ${evt.repo}` : ""} • ${relativeTime(
                       evt.createdAt
                     )}`}
-                    primaryTypographyProps={{ variant: "body2" }}
-                    secondaryTypographyProps={{ variant: "caption" }}
+                    slotProps={{ primary: { variant: "body2" }, secondary: { variant: "caption" } }}
                   />
                 </ListItem>
                 <Divider component="li" sx={{ opacity: 0.2 }} />

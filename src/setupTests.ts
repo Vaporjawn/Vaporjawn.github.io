@@ -1,4 +1,4 @@
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 import { vi } from "vitest";
 
 // Mock all asset imports
@@ -17,6 +17,7 @@ if (typeof window !== "undefined" && !("IntersectionObserver" in window)) {
 		readonly root: Element | Document | null = null;
 		readonly rootMargin: string = "0px";
 		readonly thresholds: ReadonlyArray<number> = [0];
+		readonly scrollMargin: string = "0px";
 		takeRecords(): IntersectionObserverEntry[] { return []; }
 		observe(): void { /* no-op */ }
 		unobserve(): void { /* no-op */ }

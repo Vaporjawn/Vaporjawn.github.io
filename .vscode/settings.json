@@ -27,7 +27,8 @@
         "tab.activeBorder": "#4d004a",
         "titleBar.border": "#1a0019",
         "activityBarTop.activeBackground": "#4d004a",
-        "activityBarTop.background": "#4d004a"
+        "activityBarTop.background": "#4d004a",
+        "statusBar.inactiveBackground": "#1a0019"
     },
     "peacock.color": "#1a0019"
 }

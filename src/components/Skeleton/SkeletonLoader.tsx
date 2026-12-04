@@ -9,7 +9,9 @@ interface SkeletonLoaderProps {
 const SkeletonLoader: React.FC<SkeletonLoaderProps> = ({ variant, count = 3 }) => {
   const renderHeroSkeleton = () => (
     <Box sx={{ mb: 6 }}>
-      <Grid container spacing={4} alignItems="center">
+      <Grid container spacing={4} sx={{
+        alignItems: "center"
+      }}>
         <Grid size={{ xs: 12, md: 8 }}>
           <Skeleton variant="text" width="80%" height={80} />
           <Skeleton variant="text" width="60%" height={40} sx={{ mt: 2 }} />

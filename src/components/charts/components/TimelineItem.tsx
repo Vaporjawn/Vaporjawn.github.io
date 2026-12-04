@@ -148,12 +148,19 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
             <Box sx={{ color: color, mr: 1 }}>
               {getIcon(type)}
             </Box>
-            <Typography variant="caption" color="text.secondary" fontWeight={600}>
+            <Typography
+              variant="caption"
+              sx={{
+                color: "text.secondary",
+                fontWeight: 600
+              }}>
               {date}
             </Typography>
           </Box>
 
-          <Typography variant="h6" fontWeight={700} gutterBottom>
+          <Typography variant="h6" gutterBottom sx={{
+            fontWeight: 700
+          }}>
             {title}
           </Typography>
 
@@ -161,7 +168,9 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
             {organization}
           </Typography>
 
-          <Typography variant="body2" color="text.secondary" paragraph>
+          <Typography variant="body2" sx={{ mb: 2,
+            color: "text.secondary"
+          }}>
             {description}
           </Typography>
 

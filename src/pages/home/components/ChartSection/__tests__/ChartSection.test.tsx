@@ -40,7 +40,6 @@ describe("ChartSection", () => {
     );
 
     const section = container.querySelector("section");
-    const _styles = window.getComputedStyle(section!);
 
     // MUI spacing(8) typically = 64px (8 * 8px)
     // Note: Actual px value depends on MUI theme

@@ -67,15 +67,21 @@ const PrivacyPolicy: React.FC = () => {
 
         <Typography
           variant="subtitle1"
-          color="text.secondary"
-          textAlign="center"
-          sx={{ mb: 4 }}
-        >
+          sx={{
+            color: "text.secondary",
+            textAlign: "center",
+            mb: 4
+          }}>
           This privacy policy explains how I collect, use, and protect your information when you visit my website.
         </Typography>
 
         <StyledPaper>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+          <Typography
+            variant="body2"
+            sx={{
+              color: "text.secondary",
+              mb: 2
+            }}>
             <strong>Last updated: December 1, 2024</strong>
           </Typography>
         </StyledPaper>
@@ -84,12 +90,12 @@ const PrivacyPolicy: React.FC = () => {
           <SectionTitle variant="h4" component="h2">
             Introduction
           </SectionTitle>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             Welcome to vaporjawn.com ("I," "my," or "me"). This privacy policy explains how Victor Williams
             collects, uses, and protects your personal information when you visit my website or use my services.
             I am committed to protecting your privacy and ensuring transparency about my data practices.
           </Typography>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             By using my website, you consent to the collection and use of information in accordance with this policy.
             If you do not agree with this policy, please do not use my website.
           </Typography>
@@ -159,7 +165,7 @@ const PrivacyPolicy: React.FC = () => {
           <SectionTitle variant="h4" component="h2">
             How I Use Your Information
           </SectionTitle>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             I use the collected information for the following purposes:
           </Typography>
           <List>
@@ -200,28 +206,28 @@ const PrivacyPolicy: React.FC = () => {
           <SectionTitle variant="h4" component="h2">
             Cookies and Tracking Technologies
           </SectionTitle>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             I use cookies and similar tracking technologies to enhance your browsing experience:
           </Typography>
 
           <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
             Essential Cookies
           </Typography>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             Required for website functionality, security, and user preferences (theme, language settings).
           </Typography>
 
           <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
             Analytics Cookies
           </Typography>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             Help me understand how visitors interact with my website to improve user experience.
           </Typography>
 
           <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
             Cookie Management
           </Typography>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             You can control cookie preferences through your browser settings. Note that disabling certain cookies may affect website functionality.
           </Typography>
         </StyledPaper>
@@ -230,14 +236,14 @@ const PrivacyPolicy: React.FC = () => {
           <SectionTitle variant="h4" component="h2">
             Third-Party Services
           </SectionTitle>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             My website integrates with third-party services that have their own privacy policies:
           </Typography>
 
           <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
             Analytics
           </Typography>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             I may use Google Analytics or similar services to track website usage and performance.
           </Typography>
           <Link href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" sx={{ color: theme.palette.vaporwave.pink }}>
@@ -247,10 +253,10 @@ const PrivacyPolicy: React.FC = () => {
           <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.vaporwave.blueGreen }}>
             Email Services
           </Typography>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             Contact forms and newsletters may be processed through email service providers.
           </Typography>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             Service providers are carefully selected for GDPR compliance.
           </Typography>
         </StyledPaper>
@@ -259,7 +265,7 @@ const PrivacyPolicy: React.FC = () => {
           <SectionTitle variant="h4" component="h2">
             Data Security
           </SectionTitle>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             I implement appropriate security measures to protect your personal information:
           </Typography>
           <List>
@@ -288,7 +294,7 @@ const PrivacyPolicy: React.FC = () => {
           <SectionTitle variant="h4" component="h2">
             Your Rights and Choices
           </SectionTitle>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             You have the following rights regarding your personal information:
           </Typography>
           <List>
@@ -333,7 +339,7 @@ const PrivacyPolicy: React.FC = () => {
           <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.vaporwave.blueGreen }}>
             Exercise Your Rights
           </Typography>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             To exercise any of these rights, please contact me at{" "}
             <Link href="mailto:victor.williams.dev@gmail.com" sx={{ color: theme.palette.vaporwave.pink }}>
               victor.williams.dev@gmail.com
@@ -346,7 +352,7 @@ const PrivacyPolicy: React.FC = () => {
           <SectionTitle variant="h4" component="h2">
             Data Retention
           </SectionTitle>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             I retain your personal information only as long as necessary for the purposes outlined in this policy:
           </Typography>
           <List>
@@ -381,7 +387,7 @@ const PrivacyPolicy: React.FC = () => {
           <SectionTitle variant="h4" component="h2">
             Children's Privacy
           </SectionTitle>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             My website is not intended for children under 13 years of age. I do not knowingly collect personal
             information from children under 13. If you are a parent or guardian and believe your child has provided
             me with personal information, please contact me immediately so I can delete such information.
@@ -392,7 +398,7 @@ const PrivacyPolicy: React.FC = () => {
           <SectionTitle variant="h4" component="h2">
             Changes to This Privacy Policy
           </SectionTitle>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             I may update this privacy policy from time to time to reflect changes in my practices or legal requirements.
             I will notify you of any material changes by:
           </Typography>
@@ -413,7 +419,7 @@ const PrivacyPolicy: React.FC = () => {
           <SectionTitle variant="h4" component="h2">
             Contact Me
           </SectionTitle>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             If you have any questions about this privacy policy or my data practices, please contact me:
           </Typography>
           <List>
@@ -450,7 +456,7 @@ const PrivacyPolicy: React.FC = () => {
           <SectionTitle variant="h4" component="h2">
             Questions About Your Privacy?
           </SectionTitle>
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             I'm committed to protecting your privacy and being transparent about my data practices.
             Don't hesitate to reach out if you have any concerns.
           </Typography>
