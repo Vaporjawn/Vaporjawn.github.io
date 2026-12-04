@@ -276,126 +276,126 @@ const ProjectsToolbar: React.FC<ProjectsToolbarProps> = ({
         </ToggleButtonGroup>
       </Box>
 
-      <Box
-        sx={{ display: "flex", flexWrap: "wrap", gap: 1, alignItems: "center" }}
-      >
-        {renderQuickChip(
-          "Recently active",
-          <TrendingUp />,
-          isSort("activity", "desc"),
-          () => view.setSort("activity", "desc")
-        )}
-        {renderQuickChip(
-          "Most starred",
-          <Star />,
-          isSort("stars", "desc"),
-          () => view.setSort("stars", "desc")
-        )}
-        {renderQuickChip(
-          `npm packages (${npmCount})`,
-          <Code />,
-          filters.showOnlyNpm,
-          () => view.setShowOnlyNpm(!filters.showOnlyNpm)
-        )}
-        {renderQuickChip(
-          `Featured (${featuredCount})`,
-          <PushPin />,
-          filters.showOnlyFeatured,
-          () => view.setShowOnlyFeatured(!filters.showOnlyFeatured)
-        )}
-        {(devpostCount > 0 || filters.showOnlyDevpost) &&
-          renderQuickChip(
-            `Devpost (${devpostCount})`,
-            <Launch />,
-            filters.showOnlyDevpost,
-            () => view.setShowOnlyDevpost(!filters.showOnlyDevpost)
-          )}
-      </Box>
-
+      {/* One row: quick filters, result count, active filter chips and refresh time share a
+          wrapping flex line (the two inner boxes use display: contents) so the list starts higher. */}
       <Box
         sx={{
           display: "flex",
           flexWrap: "wrap",
           gap: 1,
           alignItems: "center",
-          mt: 1.5,
-          mb: 3,
-          minHeight: 32,
+          mb: 1.5,
         }}
       >
-        <Typography
-          variant="body2"
-          aria-live="polite"
-          sx={{ color: "text.secondary" }}
-        >
-          Showing {resultCount} of {totalCount} projects
-          {renderedCount < resultCount ? `, ${renderedCount} loaded` : ""}
-        </Typography>
-        {filters.searchQuery.trim() !== "" && (
-          <Chip
-            size="small"
-            label={`Search: ${filters.searchQuery}`}
-            onDelete={() => view.setSearchInput("")}
-          />
-        )}
-        {filters.languageFilter !== "all" && (
-          <Chip
-            size="small"
-            label={`Language: ${filters.languageFilter}`}
-            onDelete={() => view.setLanguageFilter("all")}
-          />
-        )}
-        {filters.statusFilter !== "all" && (
-          <Chip
-            size="small"
-            label={`Status: ${getStatusLabel(filters.statusFilter)}`}
-            onDelete={() => view.setStatusFilter("all")}
-          />
-        )}
-        {filters.categoryFilter !== "all" && (
-          <Chip
-            size="small"
-            label={`Category: ${filters.categoryFilter}`}
-            onDelete={() => view.setCategoryFilter("all")}
-          />
-        )}
-        {filters.tags.map((tag) => (
-          <Chip
-            key={tag}
-            size="small"
-            label={`Tag: ${tag}`}
-            onDelete={() => view.removeTag(tag)}
-          />
-        ))}
-        {filters.showOnlyDemo && (
-          <Chip
-            size="small"
-            label="Has demo"
-            onDelete={() => view.setShowOnlyDemo(false)}
-          />
-        )}
-        {filters.showOnlyActive && (
-          <Chip
-            size="small"
-            label="Active this year"
-            onDelete={() => view.setShowOnlyActive(false)}
-          />
-        )}
-        {filtersApplied && (
-          <Button size="small" onClick={view.clearAllFilters}>
-            Clear all
-          </Button>
-        )}
-        <Typography
-          variant="caption"
-          sx={{ color: "text.secondary", ml: "auto" }}
-        >
-          {refreshing
-            ? "Updating from GitHub..."
-            : refreshedLabel
-              ? `Data refreshed ${refreshedLabel}`
-              : ""}
-        </Typography>
+        <Box sx={{ display: "contents" }}>
+          {renderQuickChip(
+            "Recently active",
+            <TrendingUp />,
+            isSort("activity", "desc"),
+            () => view.setSort("activity", "desc")
+          )}
+          {renderQuickChip(
+            "Most starred",
+            <Star />,
+            isSort("stars", "desc"),
+            () => view.setSort("stars", "desc")
+          )}
+          {renderQuickChip(
+            `npm packages (${npmCount})`,
+            <Code />,
+            filters.showOnlyNpm,
+            () => view.setShowOnlyNpm(!filters.showOnlyNpm)
+          )}
+          {renderQuickChip(
+            `Featured (${featuredCount})`,
+            <PushPin />,
+            filters.showOnlyFeatured,
+            () => view.setShowOnlyFeatured(!filters.showOnlyFeatured)
+          )}
+          {(devpostCount > 0 || filters.showOnlyDevpost) &&
+            renderQuickChip(
+              `Devpost (${devpostCount})`,
+              <Launch />,
+              filters.showOnlyDevpost,
+              () => view.setShowOnlyDevpost(!filters.showOnlyDevpost)
+            )}
+        </Box>
+
+        <Box sx={{ display: "contents" }}>
+          <Typography
+            variant="body2"
+            aria-live="polite"
+            sx={{ color: "text.secondary", ml: { md: 1 } }}
+          >
+            Showing {resultCount} of {totalCount} projects
+            {renderedCount < resultCount ? `, ${renderedCount} loaded` : ""}
+          </Typography>
+          {filters.searchQuery.trim() !== "" && (
+            <Chip
+              size="small"
+              label={`Search: ${filters.searchQuery}`}
+              onDelete={() => view.setSearchInput("")}
+            />
+          )}
+          {filters.languageFilter !== "all" && (
+            <Chip
+              size="small"
+              label={`Language: ${filters.languageFilter}`}
+              onDelete={() => view.setLanguageFilter("all")}
+            />
+          )}
+          {filters.statusFilter !== "all" && (
+            <Chip
+              size="small"
+              label={`Status: ${getStatusLabel(filters.statusFilter)}`}
+              onDelete={() => view.setStatusFilter("all")}
+            />
+          )}
+          {filters.categoryFilter !== "all" && (
+            <Chip
+              size="small"
+              label={`Category: ${filters.categoryFilter}`}
+              onDelete={() => view.setCategoryFilter("all")}
+            />
+          )}
+          {filters.tags.map((tag) => (
+            <Chip
+              key={tag}
+              size="small"
+              label={`Tag: ${tag}`}
+              onDelete={() => view.removeTag(tag)}
+            />
+          ))}
+          {filters.showOnlyDemo && (
+            <Chip
+              size="small"
+              label="Has demo"
+              onDelete={() => view.setShowOnlyDemo(false)}
+            />
+          )}
+          {filters.showOnlyActive && (
+            <Chip
+              size="small"
+              label="Active this year"
+              onDelete={() => view.setShowOnlyActive(false)}
+            />
+          )}
+          {filtersApplied && (
+            <Button size="small" onClick={view.clearAllFilters}>
+              Clear all
+            </Button>
+          )}
+          <Typography
+            variant="caption"
+            sx={{ color: "text.secondary", ml: "auto" }}
+          >
+            {refreshing
+              ? "Updating from GitHub..."
+              : refreshedLabel
+                ? `Data refreshed ${refreshedLabel}`
+                : ""}
+          </Typography>
+        </Box>
       </Box>
     </>
   );
