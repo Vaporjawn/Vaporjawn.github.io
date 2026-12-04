@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Box, Chip, Popover } from "@mui/material";
+import { getTagColor } from "../functions/getTagColor";
 
 interface ProjectTagChipsProps {
   labels: string[];
@@ -28,17 +29,31 @@ const ProjectTagChips: React.FC<ProjectTagChipsProps> = ({
   /** One tag chip that toggles its filter. */
   const renderChip = (label: string) => {
     const pressed = active.includes(label.toLowerCase());
+    const color = getTagColor(label);
     return (
       <Chip
         key={label}
         label={label}
         size="small"
         clickable
-        color={pressed ? "primary" : "default"}
-        variant={pressed ? "filled" : "outlined"}
+        variant="outlined"
         aria-pressed={pressed}
         onClick={() => onToggleTag(label)}
-        sx={{ fontSize: "0.7rem", position: "relative", zIndex: 1 }}
+        sx={(theme) => ({
+          fontSize: "0.7rem",
+          position: "relative",
+          zIndex: 1,
+          fontWeight: pressed ? 700 : 500,
+          // The text is the tag colour mixed toward the theme's text colour so it stays readable
+          // on both light and dark backgrounds; the border and tint carry the pure colour.
+          color: `color-mix(in srgb, ${color} ${theme.palette.mode === "light" ? 40 : 68}%, ${theme.palette.text.primary})`,
+          borderColor: `color-mix(in srgb, ${color} 70%, transparent)`,
+          backgroundColor: `color-mix(in srgb, ${color} ${pressed ? 34 : 12}%, transparent)`,
+          "&:hover": {
+            backgroundColor: `color-mix(in srgb, ${color} 26%, transparent)`,
+          },
+          ...(pressed && { borderWidth: 2 }),
+        })}
       />
     );
   };
