@@ -1,5 +1,6 @@
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
+import { MemoryRouter } from "react-router-dom";
 import ProjectsPage from "../projectsPage"; // adjust if path differs
 import { vi } from "vitest";
 
@@ -37,9 +38,11 @@ import { useNpmPackages } from "../../../hooks/useNpmPackages";
 // Provide required Helmet context for SEO component (react-helmet-async)
 const renderWithProviders = () =>
   render(
-    <HelmetProvider>
-      <ProjectsPage />
-    </HelmetProvider>
+    <MemoryRouter>
+      <HelmetProvider>
+        <ProjectsPage />
+      </HelmetProvider>
+    </MemoryRouter>
   );
 
 describe("ProjectsPage NPM Packages section", () => {
