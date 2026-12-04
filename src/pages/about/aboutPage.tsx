@@ -53,7 +53,7 @@ const AboutPage: React.FC = () => {
         url="https://vaporjawn.dev/about"
       />
 
-      <Container maxWidth="md" sx={{ py: { xs: 1.5, sm: 2, md: 3 } }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 1.5, sm: 2, md: 3 } }}>
         <Fade in timeout={1000}>
           <Box
             sx={{
