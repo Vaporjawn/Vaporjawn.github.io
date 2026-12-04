@@ -84,7 +84,11 @@ export const AboutBioSection: React.FC<AboutBioSectionProps> = ({
             color: "transparent",
           }}
         >
-          About {portfolioData?.personalInfo.name || "Me"}
+          About
+          <br />
+          <Box component="span" sx={{ whiteSpace: "nowrap" }}>
+            {portfolioData?.personalInfo.name || "Me"}
+          </Box>
         </Typography>
         <Typography
           variant="body1"
