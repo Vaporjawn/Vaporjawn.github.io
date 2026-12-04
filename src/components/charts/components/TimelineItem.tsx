@@ -12,7 +12,8 @@
  * @component
  */
 import React from "react";
-import { useTheme, Box, Paper, alpha, Typography, Chip } from "@mui/material";
+import { useTheme, Box, Paper, alpha, Typography } from "@mui/material";
+import TagChip from "../../TagChip/TagChip";
 import { motion } from "framer-motion";
 import type { TimelineItemProps } from "./TimelineItemProps";
 import { getTimelineItemColor } from "./getTimelineItemColor";
@@ -124,16 +125,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
           {technologies && technologies.length > 0 && (
             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
               {technologies.map((tech) => (
-                <Chip
-                  key={tech}
-                  label={tech}
-                  size="small"
-                  sx={{
-                    bgcolor: alpha(color, 0.1),
-                    color: color,
-                    fontSize: "0.75rem",
-                  }}
-                />
+                <TagChip key={tech} label={tech} />
               ))}
             </Box>
           )}

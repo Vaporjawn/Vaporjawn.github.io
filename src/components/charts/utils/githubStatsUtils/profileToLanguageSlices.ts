@@ -1,3 +1,4 @@
+import { getTagColor } from "../../../../utils/tagColor";
 import type { ProfileStats } from "../../../../hooks/useProfileStats";
 import type { LanguageSlice } from "./LanguageSlice";
 
@@ -8,7 +9,7 @@ const NEUTRAL_COLOR = "#858585";
 
 /**
  * Pie slices for the language chart, sized by lines of code like the profile README's chart. Every
- * language with at least half a percent of the lines gets its own slice, in the README's colours;
+ * language with at least half a percent of the lines gets its own slice, in the colour that language has everywhere else on the site;
  * the long tail is summed into "Other" so slivers do not clutter the legend.
  *
  * @param profile The published profile numbers.
@@ -23,7 +24,7 @@ export const profileToLanguageSlices = (
       slices.push({
         name: language.name,
         value: language.lines,
-        color: language.color ?? NEUTRAL_COLOR,
+        color: getTagColor(language.name),
       });
     } else {
       otherLines += language.lines;

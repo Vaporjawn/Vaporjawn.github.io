@@ -2,7 +2,6 @@ import React from "react";
 import {
   Box,
   Button,
-  Chip,
   Divider,
   Drawer,
   IconButton,
@@ -26,6 +25,7 @@ import { shortNumber } from "../functions/shortNumber";
 import type { UnifiedProject } from "../types/UnifiedProject";
 import ProjectMetaLine from "./ProjectMetaLine";
 import ProjectPreviewImage from "./ProjectPreviewImage";
+import TagChip from "../../../components/TagChip/TagChip";
 
 interface ProjectDetailDrawerProps {
   /** The open project, or undefined when the drawer is closed. */
@@ -261,12 +261,7 @@ const ProjectDetailDrawer: React.FC<ProjectDetailDrawerProps> = ({
                         ...(project.topics ?? []),
                       ]),
                     ].map((label) => (
-                      <Chip
-                        key={label}
-                        label={label}
-                        size="small"
-                        variant="outlined"
-                      />
+                      <TagChip key={label} label={label} />
                     ))}
                   </Box>
                 </>

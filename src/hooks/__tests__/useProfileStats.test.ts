@@ -48,7 +48,7 @@ describe("profile to chart data", () => {
     });
   });
 
-  it("sizes slices by lines, keeps README colours and folds slivers into Other", () => {
+  it("sizes slices by lines, uses each language's site-wide colour and folds slivers into Other", () => {
     const slices = profileToLanguageSlices(profile);
     expect(slices.map((s) => [s.name, s.value])).toEqual([
       ["TypeScript", 600],
@@ -57,6 +57,8 @@ describe("profile to chart data", () => {
       ["Other", 7],
     ]);
     expect(slices[0].color).toBe("#3178c6");
-    expect(slices[2].color).toBe("#858585");
+    expect(slices[1].color).toBe("#dea584");
+    expect(slices[2].color).toBe("#0175c2");
+    expect(slices[3].color).toBe("#858585");
   });
 });

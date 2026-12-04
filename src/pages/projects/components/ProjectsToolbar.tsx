@@ -32,6 +32,7 @@ import { hasActiveFilters } from "../functions/hasActiveFilters";
 import type { ProjectsViewState } from "../hooks/useProjectsViewState";
 import { useSlashToFocus } from "../hooks/useSlashToFocus";
 import ProjectsFiltersPopover from "./ProjectsFiltersPopover";
+import TagChip from "../../../components/TagChip/TagChip";
 
 interface ProjectsToolbarProps {
   view: ProjectsViewState;
@@ -338,8 +339,8 @@ const ProjectsToolbar: React.FC<ProjectsToolbarProps> = ({
             />
           )}
           {filters.languageFilter !== "all" && (
-            <Chip
-              size="small"
+            <TagChip
+              colorKey={filters.languageFilter}
               label={`Language: ${filters.languageFilter}`}
               onDelete={() => view.setLanguageFilter("all")}
             />
@@ -359,9 +360,9 @@ const ProjectsToolbar: React.FC<ProjectsToolbarProps> = ({
             />
           )}
           {filters.tags.map((tag) => (
-            <Chip
+            <TagChip
               key={tag}
-              size="small"
+              colorKey={tag}
               label={`Tag: ${tag}`}
               onDelete={() => view.removeTag(tag)}
             />

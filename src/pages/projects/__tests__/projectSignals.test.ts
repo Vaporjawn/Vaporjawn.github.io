@@ -33,10 +33,10 @@ describe("getFreshness", () => {
 });
 
 describe("getLanguageColor", () => {
-  it("maps known languages case-insensitively and leaves unknown ones undefined", () => {
+  it("uses the shared brand colour for a language, ignoring case, and nothing when absent", () => {
     expect(getLanguageColor("TypeScript")).toBe("#3178c6");
     expect(getLanguageColor("rust")).toBe("#dea584");
-    expect(getLanguageColor("Brainfuck")).toBeUndefined();
+    expect(getLanguageColor("Brainfuck")).toMatch(/^hsl\(/);
     expect(getLanguageColor(undefined)).toBeUndefined();
   });
 });

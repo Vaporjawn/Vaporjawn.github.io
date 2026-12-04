@@ -1,29 +1,6 @@
 import type { GithubRepo } from "../../../../hooks/useGithubRepos";
+import { getTagColor } from "../../../../utils/tagColor";
 import type { LanguageSlice } from "./LanguageSlice";
-
-/** Known brand-ish colors for common languages; anything else cycles through FALLBACK_COLORS. */
-const LANGUAGE_COLORS: Record<string, string> = {
-  TypeScript: "#3178c6",
-  JavaScript: "#f1e05a",
-  Python: "#3776ab",
-  HTML: "#e34c26",
-  CSS: "#1572b6",
-  Java: "#b07219",
-  "C#": "#178600",
-  Shell: "#89e051",
-  Go: "#00add8",
-  Ruby: "#701516",
-  PHP: "#4f5d95",
-  Swift: "#f05138",
-  Kotlin: "#a97bff",
-  Rust: "#dea584",
-  Vue: "#41b883",
-  Dockerfile: "#384d54",
-  "C++": "#f34b7d",
-  C: "#555555",
-};
-
-const FALLBACK_COLORS = ["#8884d8", "#82ca9d", "#ffc658", "#ff7f50", "#5cb3ff"];
 
 const OTHER_COLOR = "#858585";
 
@@ -62,13 +39,10 @@ export const computeLanguageDistribution = (
   const rest = sorted.slice(maxSlices);
   const otherCount = rest.reduce((sum, [, count]) => sum + count, 0);
 
-  let fallbackIndex = 0;
   const slices: LanguageSlice[] = top.map(([name, count]) => ({
     name,
     value: count,
-    color:
-      LANGUAGE_COLORS[name] ??
-      FALLBACK_COLORS[fallbackIndex++ % FALLBACK_COLORS.length],
+    color: getTagColor(name),
   }));
 
   if (otherCount > 0) {

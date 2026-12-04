@@ -133,12 +133,13 @@ describe("computeLanguageDistribution", () => {
     expect(result[result.length - 1]).toEqual({ name: "Other", value: 1, color: "#858585" });
   });
 
-  it("assigns a fallback color to languages outside the known map", () => {
+  it("derives a stable color for languages outside the known map", () => {
     const repos = [makeRepo({ language: "Zig" })];
     const result = computeLanguageDistribution(repos);
 
     expect(result).toHaveLength(1);
     expect(result[0].name).toBe("Zig");
-    expect(result[0].color).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(result[0].color).toMatch(/^hsl\(/);
+    expect(computeLanguageDistribution(repos)[0].color).toBe(result[0].color);
   });
 });

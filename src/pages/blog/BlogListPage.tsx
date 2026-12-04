@@ -20,6 +20,7 @@ import {
   alpha,
   type SelectChangeEvent,
 } from "@mui/material";
+import TagChip from "../../components/TagChip/TagChip";
 import { Search as SearchIcon, CalendarToday, AccessTime, Article as ArticleIcon } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -219,13 +220,11 @@ const BlogListPage: React.FC = () => {
                     flexWrap: "wrap"
                   }}>
                     {allTags.map(tag => (
-                      <Chip
+                      <TagChip
                         key={tag}
                         label={tag}
-                        size="small"
+                        pressed={filter.tag === tag}
                         onClick={() => handleTagClick(tag)}
-                        color={filter.tag === tag ? "primary" : "default"}
-                        variant={filter.tag === tag ? "filled" : "outlined"}
                         sx={{
                           transition: "all 0.2s",
                           "&:hover": {
@@ -382,35 +381,8 @@ const BlogListPage: React.FC = () => {
                                 mb: 0,
                                 flexWrap: "wrap"
                               }}>
-                              {post.tags.slice(0, 2).map((tag, tagIndex) => (
-                                <Chip
-                                  key={tag}
-                                  label={tag}
-                                  size="small"
-                                  sx={tagIndex === 0 ? {
-                                    background: `linear-gradient(135deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
-                                    color: "#fff",
-                                    fontWeight: 700,
-                                    fontSize: "0.8125rem",
-                                    letterSpacing: "0.02em",
-                                    transition: "all 0.3s ease",
-                                    "&:hover": {
-                                      transform: "translateY(-2px)",
-                                      boxShadow: `0 4px 12px ${alpha(theme.palette.primary.main, 0.4)}`,
-                                    },
-                                  } : {
-                                    bgcolor: alpha(theme.palette.primary.main, 0.08),
-                                    color: "vaporwave.accentText", // palette path: resolves through the theme, degrades quietly without it
-                                    fontWeight: 600,
-                                    fontSize: "0.75rem",
-                                    border: `1px solid ${alpha(theme.palette.primary.main, 0.2)}`,
-                                    transition: "all 0.2s ease",
-                                    "&:hover": {
-                                      bgcolor: alpha(theme.palette.primary.main, 0.15),
-                                      borderColor: alpha(theme.palette.primary.main, 0.4),
-                                    },
-                                  }}
-                                />
+                              {post.tags.slice(0, 2).map((tag) => (
+                                <TagChip key={tag} label={tag} />
                               ))}
                               {post.tags.length > 2 && (
                                 <Chip

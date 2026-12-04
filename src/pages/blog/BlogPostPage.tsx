@@ -1,9 +1,9 @@
 import React, { useMemo } from "react";
+import TagChip from "../../components/TagChip/TagChip";
 import {
   Box,
   Container,
   Typography,
-  Chip,
   Stack,
   Button,
   IconButton,
@@ -193,16 +193,7 @@ const BlogPostPage: React.FC = () => {
                   flexWrap: "wrap"
                 }}>
                 {post.tags.map(tag => (
-                  <Chip
-                    key={tag}
-                    label={tag}
-                    size="small"
-                    sx={{
-                      bgcolor: alpha(theme.palette.primary.main, 0.1),
-                      color: "vaporwave.accentText", // palette path: resolves through the theme, degrades quietly without it
-                      fontWeight: 600,
-                    }}
-                  />
+                  <TagChip key={tag} label={tag} />
                 ))}
               </Stack>
 

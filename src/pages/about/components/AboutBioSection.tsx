@@ -14,8 +14,9 @@
  * ```
  */
 import React from "react";
-import { alpha, useTheme, Paper, Box, Typography, Chip, Link } from "@mui/material";
+import { alpha, useTheme, Paper, Box, Typography, Link } from "@mui/material";
 import type { AboutBioSectionProps } from "./AboutBioSectionProps";
+import TagChip from "../../../components/TagChip/TagChip";
 import { githubSearchUrl } from "./githubSearchUrl";
 
 /**
@@ -23,76 +24,54 @@ import { githubSearchUrl } from "./githubSearchUrl";
  */
 interface TechBadge {
   label: string;
-  background: string;
-  color: string;
   href: string;
 }
 
 /**
  * Tech badges, in the order they appear on the GitHub profile README.
  *
- * The colours are third-party brand colours (TypeScript blue, React cyan, AWS orange, ...), so they
- * are deliberately literal and do not follow the site palette.
+ * Each badge is coloured by `TagChip` from its label, so TypeScript blue, React cyan, AWS orange and
+ * the rest match every other place the same name appears on the site.
  */
 const TECH_BADGES: TechBadge[] = [
   {
     label: "TypeScript",
-    background: "#3178C6",
-    color: "#fff",
     href: githubSearchUrl("language:TypeScript"),
   },
   {
     label: "React",
-    background: "#20232a",
-    color: "#61DAFB",
     href: githubSearchUrl("topic:react"),
   },
   {
     label: "Node.js",
-    background: "#2f7d32",
-    color: "#fff",
     href: githubSearchUrl("node in:name,description,topics"),
   },
   {
     label: "Go",
-    background: "#00758f",
-    color: "#fff",
     href: githubSearchUrl("language:Go"),
   },
   {
     label: "Python",
-    background: "#3776ab",
-    color: "#fff",
     href: githubSearchUrl("language:Python"),
   },
   {
     label: "C#/.NET",
-    background: "#68217a",
-    color: "#fff",
     href: githubSearchUrl("language:C#"),
   },
   {
     label: "AWS",
-    background: "#232f3e",
-    color: "#FF9900",
     href: githubSearchUrl("aws in:name,description,topics"),
   },
   {
     label: "Azure",
-    background: "#0063b1",
-    color: "#fff",
     href: githubSearchUrl("azure in:name,description,topics"),
   },
   {
     label: "Rust",
-    background: "#b7410e",
-    color: "#fff",
     href: githubSearchUrl("language:Rust"),
   },
   {
     label: "Swift",
-    background: "#c9381a", // white text: 5.0:1
-    color: "#fff",
     href: githubSearchUrl("language:Swift"),
   },
 ];
@@ -265,24 +244,20 @@ export const AboutBioSection: React.FC<AboutBioSectionProps> = ({
           role="list"
         >
           {TECH_BADGES.map((badge) => (
-            <Chip
+            <TagChip
               key={badge.label}
               role="listitem"
-              component="a"
               href={badge.href}
               target="_blank"
               rel="noopener noreferrer"
               clickable
-              size="small"
               label={badge.label}
               sx={{
                 borderRadius: 1,
+                fontSize: "0.8125rem",
                 fontWeight: 600,
-                backgroundColor: badge.background,
-                color: badge.color,
                 transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
                 "&:hover": {
-                  backgroundColor: badge.background,
                   transform: "translateY(-2px)",
                   boxShadow: `0 4px 14px ${VaporwavePurple}80`,
                 },

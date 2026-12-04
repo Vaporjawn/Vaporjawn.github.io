@@ -26,6 +26,7 @@ import type { UnifiedProject } from "../types/UnifiedProject";
 import FeaturedToggle from "./FeaturedToggle";
 import ReachableSiteLink from "./ReachableSiteLink";
 import SortableHeaderCell from "./SortableHeaderCell";
+import TagChip from "../../../components/TagChip/TagChip";
 
 interface ProjectsTableProps {
   projects: UnifiedProject[];
@@ -263,12 +264,7 @@ const ProjectsTable: React.FC<ProjectsTableProps> = ({
                   }}
                 >
                   {chipLabels.slice(0, 3).map((label) => (
-                    <Chip
-                      key={label}
-                      label={label}
-                      size="small"
-                      variant="outlined"
-                    />
+                    <TagChip key={label} label={label} />
                   ))}
                   {chipLabels.length > 3 && (
                     <Chip
