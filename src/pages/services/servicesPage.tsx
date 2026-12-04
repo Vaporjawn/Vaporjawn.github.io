@@ -179,9 +179,12 @@ const ServicesPage: React.FC = () => {
                   sx={{
                     height: "100%",
                     display: "flex",
-                    alignItems: "flex-start",
-                    gap: 1.5,
-                    p: 1.5,
+                    flexDirection: "column",
+                    alignItems: "center",
+                    textAlign: "center",
+                    gap: 1,
+                    px: 2,
+                    py: 1.75,
                     borderRadius: 2,
                   }}
                 >
