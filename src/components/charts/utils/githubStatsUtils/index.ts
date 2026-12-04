@@ -13,3 +13,5 @@ export type { RepoStats } from "./RepoStats";
 export type { LanguageSlice } from "./LanguageSlice";
 export { computeRepoStats } from "./computeRepoStats";
 export { computeLanguageDistribution } from "./computeLanguageDistribution";
+export { profileToRepoStats } from "./profileToRepoStats";
+export { profileToLanguageSlices } from "./profileToLanguageSlices";

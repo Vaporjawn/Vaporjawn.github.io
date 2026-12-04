@@ -10,10 +10,13 @@ import { useTheme } from "@mui/material/styles";
 import SEO from "../../components/SEO/SEO";
 import { usePortfolio } from "../../hooks/usePortfolioData";
 import { useGithubRepos } from "../../hooks/useGithubRepos";
+import { useProfileStats } from "../../hooks/useProfileStats";
 import { CareerTimeline, GitHubStatsChart } from "../../components/charts";
 import {
   computeRepoStats,
   computeLanguageDistribution,
+  profileToRepoStats,
+  profileToLanguageSlices,
 } from "../../components/charts/utils/githubStatsUtils";
 
 // Sub-component imports
@@ -51,10 +54,21 @@ const HomePage: React.FC = () => {
     loading: githubStatsLoading,
     error: githubStatsError,
   } = useGithubRepos();
-  const githubStats = useMemo(() => computeRepoStats(githubRepos), [githubRepos]);
+  // The profile numbers (published by the profile repo's daily Action) count private
+  // repositories and weigh languages by lines of code, like the profile README. When they are
+  // unavailable the dashboard falls back to the public API's repo counts.
+  const { data: profile, loading: profileLoading } = useProfileStats();
+  const githubStats = useMemo(
+    () =>
+      profile ? profileToRepoStats(profile) : computeRepoStats(githubRepos),
+    [profile, githubRepos]
+  );
   const githubLanguageData = useMemo(
-    () => computeLanguageDistribution(githubRepos),
-    [githubRepos]
+    () =>
+      profile
+        ? profileToLanguageSlices(profile)
+        : computeLanguageDistribution(githubRepos),
+    [profile, githubRepos]
   );
 
   // Generate parallax background with theme awareness and memoization
@@ -85,12 +99,21 @@ const HomePage: React.FC = () => {
             />
 
             {/* GitHub Statistics Dashboard */}
-            <ChartSection spacing="large" ariaLabel="GitHub statistics dashboard">
+            <ChartSection
+              spacing="large"
+              ariaLabel="GitHub statistics dashboard"
+            >
               <GitHubStatsChart
                 stats={githubStats}
                 languageData={githubLanguageData}
-                loading={githubStatsLoading}
-                error={githubStatsError}
+                loading={profile ? false : githubStatsLoading || profileLoading}
+                error={profile ? null : githubStatsError}
+                valueUnit={profile ? "line" : "repo"}
+                caption={
+                  profile
+                    ? `Public and private repositories, languages by lines of code. Updated ${new Date(profile.updatedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}.`
+                    : "Public repositories only."
+                }
               />
             </ChartSection>
 

@@ -18,6 +18,20 @@ const languageData: LanguageSlice[] = [
 ];
 
 describe("GitHubStatsChart", () => {
+  it("shows the caption saying where the numbers come from", () => {
+    render(
+      <GitHubStatsChart
+        stats={stats}
+        languageData={languageData}
+        valueUnit="line"
+        caption="Public and private repositories."
+      />
+    );
+    expect(
+      screen.getByText("Public and private repositories.")
+    ).toBeInTheDocument();
+  });
+
   it("renders the title", () => {
     render(<GitHubStatsChart stats={stats} languageData={languageData} />);
     expect(screen.getByText("GitHub Stats")).toBeInTheDocument();

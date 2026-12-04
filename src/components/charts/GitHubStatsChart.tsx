@@ -44,6 +44,10 @@ interface GitHubStatsChartProps {
   /** Set when the live fetch failed; shown instead of the dashboard, never
    *  papered over with fallback numbers */
   error?: string | null;
+  /** What each slice's value counts: repositories (default) or lines of code. */
+  valueUnit?: "repo" | "line";
+  /** Small print under the title saying where the numbers come from. */
+  caption?: string;
 }
 
 const defaultLanguageData: LanguageSlice[] = [];
@@ -83,8 +87,17 @@ const GitHubStatsChart: React.FC<GitHubStatsChartProps> = ({
   stats = defaultStats,
   loading = false,
   error = null,
+  valueUnit = "repo",
+  caption,
 }) => {
   const theme = useTheme();
+  /** A slice's share of the pie as text: whole percent for repos, one decimal for lines. */
+  const percentOf = (value: number) => {
+    const total = languageData.reduce((sum, d) => sum + d.value, 0);
+    if (total <= 0) return "0";
+    const percent = (value / total) * 100;
+    return valueUnit === "line" ? percent.toFixed(1) : String(Math.round(percent));
+  };
 
   return (
     <Box>
@@ -98,6 +111,14 @@ const GitHubStatsChart: React.FC<GitHubStatsChartProps> = ({
         }}>
         {title}
       </Typography>
+      {caption && !error && (
+        <Typography
+          variant="body2"
+          sx={{ color: "text.secondary", textAlign: "center", mt: -3, mb: 3 }}
+        >
+          {caption}
+        </Typography>
+      )}
 
       {error ? (
         <Alert severity="error" sx={{ maxWidth: 600, mx: "auto" }}>
@@ -206,9 +227,11 @@ const GitHubStatsChart: React.FC<GitHubStatsChartProps> = ({
                   <Tooltip
                     formatter={(rawValue, name) => {
                       const value = Number(rawValue);
-                      const total = languageData.reduce((sum, d) => sum + d.value, 0);
-                      const percent = total > 0 ? Math.round((value / total) * 100) : 0;
-                      return [`${value} repo${value === 1 ? "" : "s"} (${percent}%)`, String(name)];
+                      const unit = valueUnit === "line" ? "line" : "repo";
+                      return [
+                        `${value.toLocaleString()} ${unit}${value === 1 ? "" : "s"} (${percentOf(value)}%)`,
+                        String(name),
+                      ];
                     }}
                   />
                   <Legend
@@ -216,6 +239,7 @@ const GitHubStatsChart: React.FC<GitHubStatsChartProps> = ({
                     align="center"
                     verticalAlign="bottom"
                     iconType="circle"
+                    itemSorter={null}
                     wrapperStyle={{
                       display: "flex",
                       flexWrap: "wrap",
@@ -225,12 +249,9 @@ const GitHubStatsChart: React.FC<GitHubStatsChartProps> = ({
                     }}
                     formatter={(value: string) => {
                       const slice = languageData.find((d) => d.name === value);
-                      const total = languageData.reduce((sum, d) => sum + d.value, 0);
-                      const percent =
-                        slice && total > 0 ? Math.round((slice.value / total) * 100) : 0;
                       return (
                         <Typography component="span" variant="inherit" sx={{ color: "text.primary" }}>
-                          {value} {percent}%
+                          {value} {slice ? percentOf(slice.value) : "0"}%
                         </Typography>
                       );
                     }}
