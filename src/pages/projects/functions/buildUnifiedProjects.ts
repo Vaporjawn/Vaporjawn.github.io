@@ -8,6 +8,7 @@ import { FALLBACK_GITHUB_DESCRIPTION } from "../constants/fallbackDescription";
 import type { UnifiedProject } from "../types/UnifiedProject";
 import { canonicalRepo } from "./canonicalRepo";
 import { deriveCategory } from "./deriveCategory";
+import { getDemoPreviewImage } from "./getDemoPreviewImage";
 import { getGithubPreviewImage } from "./getGithubPreviewImage";
 
 /** Sources merged into the unified list. Any of them may be missing or still loading. */
@@ -133,7 +134,8 @@ export const buildUnifiedProjects = ({
     entry.featured = project.featured;
     if (project.longDescription)
       entry.longDescription = sanitizeDescription(project.longDescription);
-    if (/^https:\/\//.test(project.image ?? "")) entry.image = project.image;
+    if (/^(https:\/\/|\/project-previews\/)/.test(project.image ?? ""))
+      entry.image = project.image;
     if (project.liveUrl) entry.liveUrl = normalizeSiteUrl(project.liveUrl);
     if (project.githubUrl && (!entry.github || !entry.github.url)) {
       entry.github = { url: project.githubUrl };
@@ -193,7 +195,10 @@ export const buildUnifiedProjects = ({
   }
 
   for (const entry of map.values()) {
-    entry.image = entry.image ?? getGithubPreviewImage(entry.github?.url);
+    entry.image =
+      entry.image ??
+      getDemoPreviewImage(entry.title) ??
+      getGithubPreviewImage(entry.github?.url);
     if (!entry.lastActivityAt) {
       entry.lastActivityAt =
         entry.github?.updatedAt ||
