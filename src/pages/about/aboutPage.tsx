@@ -73,7 +73,9 @@ const AboutPage: React.FC = () => {
             }}
           >
             <AboutBioSection portfolioData={portfolioData} />
-            <AboutContactSection darkMode={theme.palette.mode === "dark"} />
+            <Box sx={{ maxWidth: 720, mx: "auto" }}>
+              <AboutContactSection darkMode={theme.palette.mode === "dark"} />
+            </Box>
           </Box>
         </Fade>
       </Container>
