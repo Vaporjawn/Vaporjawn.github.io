@@ -33,6 +33,7 @@ const LoadingSpinner = () => (
 const HomePage = lazy(() => import("./pages/home/homePage"));
 const AboutPage = lazy(() => import("./pages/about"));
 const ErrorPage = lazy(() => import("./pages/error"));
+const ErrorStatusPage = lazy(() => import("./pages/error/errorStatusPage"));
 const ComingSoon = lazy(() => import("./pages/comingSoon"));
 const ProjectsPage = lazy(() => import("./pages/projects/projectsPage"));
 const ResumePage = lazy(() => import("./pages/resume/resumePage"));
@@ -90,8 +91,8 @@ const Router = () => {
   return (
     <PortfolioProvider>
       <AdminAuthProvider>
-        <ErrorBoundary>
-          <ThemeProvider theme={theme}>
+        <ThemeProvider theme={theme}>
+          <ErrorBoundary>
             <CssBaseline />
             <SkipNavigation />
             {/* Conditional Header Rendering: AdminHeader for admin routes, regular Header for public routes */}
@@ -138,13 +139,14 @@ const Router = () => {
                   {import.meta.env.MODE === "development" && (
                     <Route path="/dev-test" element={<DevTestPage />} />
                   )}
+                  <Route path="/error/:code" element={<ErrorStatusPage />} />
                   <Route path="*" element={<ErrorPage />} />
                 </Routes>
               </Suspense>
             </Box>
             <Footer />
-          </ThemeProvider>
-        </ErrorBoundary>
+          </ErrorBoundary>
+        </ThemeProvider>
       </AdminAuthProvider>
     </PortfolioProvider>
   );
