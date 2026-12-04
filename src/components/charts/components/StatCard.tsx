@@ -1,68 +1,40 @@
 /**
- * StatCard component displays a single statistic with an icon, value, and label
- *
- * Features:
- * - Glassmorphism effect with backdrop blur
- * - Hover animation with scale and border color transition
- * - Themed color border matching the statistic type
- * - Responsive layout with centered content
+ * StatCard shows one statistic inline: a small icon, the value and its label, side by side.
  *
  * @component
  */
 import React from "react";
-import { Box, Typography, Paper, useTheme, alpha } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 
 interface StatCardProps {
-  /** Icon element to display above the value */
+  /** Icon element shown before the value */
   icon: React.ReactNode;
   /** Label text describing the statistic */
   label: string;
   /** Numeric or string value to display */
   value: number | string;
-  /** Theme color for the icon and value text */
+  /** Theme colour for the icon and value text */
   color: string;
 }
 
 /**
- * StatCard renders a statistic card with icon, value, and label
+ * Renders an icon, a bold value and a label in one compact row.
  *
- * @example
- * ```tsx
- * <StatCard
- *   icon={<StarIcon sx={{ fontSize: 32 }} />}
- *   label="Total Stars"
- *   value={1250}
- *   color={theme.palette.warning.main}
- * />
- * ```
+ * @param props - Icon, label, value and colour
+ * @returns The stat element
  */
-const StatCard: React.FC<StatCardProps> = ({ icon, label, value, color }) => {
-  const theme = useTheme();
-
-  return (
-    <Paper
-      sx={{
-        p: 2,
-        textAlign: "center",
-        bgcolor: alpha(theme.palette.background.paper, 0.6),
-        backdropFilter: "blur(10px)",
-        border: `1px solid ${alpha(color, 0.2)}`,
-        "&:hover": {
-          borderColor: alpha(color, 0.4),
-          transform: "translateY(-2px)",
-          transition: "all 0.3s ease",
-        },
-      }}
-    >
-      <Box sx={{ color, mb: 1 }}>{icon}</Box>
-      <Typography variant="h5" color={color} sx={{ fontWeight: 700 }}>
+const StatCard: React.FC<StatCardProps> = ({ icon, label, value, color }) => (
+  <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, minWidth: 0 }}>
+    <Box sx={{ color, display: "flex", flexShrink: 0 }}>{icon}</Box>
+    <Box sx={{ minWidth: 0 }}>
+      <Typography variant="h6" component="p" sx={{ fontWeight: 700, lineHeight: 1.1, color }}>
         {value}
       </Typography>
-      <Typography variant="body2" color="text.secondary">
+      <Typography variant="caption" sx={{ color: "text.secondary" }}>
         {label}
       </Typography>
-    </Paper>
-  );
-};
+    </Box>
+  </Box>
+);
 
 export default StatCard;

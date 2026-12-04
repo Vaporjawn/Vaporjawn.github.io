@@ -100,7 +100,7 @@ const HomePage: React.FC = () => {
 
             {/* GitHub Statistics Dashboard */}
             <ChartSection
-              spacing="large"
+              spacing="small"
               ariaLabel="GitHub statistics dashboard"
             >
               <GitHubStatsChart
