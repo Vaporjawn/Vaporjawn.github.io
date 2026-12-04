@@ -1,8 +1,8 @@
 import React from "react";
-import { Box, Typography, useMediaQuery, useTheme } from "@mui/material";
+import { Box, Chip, Typography, useMediaQuery, useTheme } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
 import { legalLinks } from "../constants";
-import { FooterLink, LegalSection } from "../styledComponents";
+import { LegalSection } from "../styledComponents";
 
 interface FooterLegalRowProps {
   /** Name shown in the copyright line */
@@ -10,7 +10,7 @@ interface FooterLegalRowProps {
 }
 
 /**
- * Bottom row of the footer: copyright line and the legal links.
+ * Bottom row of the footer: copyright line and the legal links as icon chips.
  *
  * @param props - Name for the copyright line
  * @returns The legal row
@@ -37,27 +37,35 @@ export const FooterLegalRow: React.FC<FooterLegalRowProps> = ({ name }) => {
         © {new Date().getFullYear()} {name}. All rights reserved.
       </Typography>
 
-      <LegalSection>
-        {legalLinks.map((link, index) => (
-          <React.Fragment key={link.path}>
-            <FooterLink component={RouterLink} to={link.path} sx={{ display: "inline" }}>
-              {link.label}
-            </FooterLink>
-            {index < legalLinks.length - 1 && (
-              <Typography
-                variant="body2"
-                aria-hidden="true"
-                sx={{
-                  color: "common.white",
-                  display: { xs: "none", sm: "inline" },
-                  fontWeight: 500,
-                }}
-              >
-                •
-              </Typography>
-            )}
-          </React.Fragment>
-        ))}
+      <LegalSection sx={{ mt: 0 }}>
+        {legalLinks.map((link) => {
+          const Icon = link.icon;
+          return (
+            <Chip
+              key={link.path}
+              component={RouterLink}
+              to={link.path}
+              clickable
+              icon={Icon ? <Icon /> : undefined}
+              label={link.label}
+              sx={{
+                color: "common.white",
+                fontWeight: 500,
+                height: 36,
+                px: 0.5,
+                bgcolor: "rgba(255,255,255,0.08)",
+                border: "1px solid rgba(255,255,255,0.14)",
+                transition: "all 0.3s ease",
+                "& .MuiChip-icon": { color: "inherit" },
+                "&:hover": {
+                  bgcolor: "rgba(255,255,255,0.16)",
+                  color: "vaporwave.pink",
+                  transform: "translateY(-2px)",
+                },
+              }}
+            />
+          );
+        })}
       </LegalSection>
     </Box>
   );

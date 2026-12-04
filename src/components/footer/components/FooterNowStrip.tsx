@@ -1,14 +1,16 @@
 import React, { useMemo } from "react";
-import { Box, Link, Typography } from "@mui/material";
-import CodeIcon from "@mui/icons-material/Code";
+import { Box, Chip, Typography } from "@mui/material";
+import GitHubIcon from "@mui/icons-material/GitHub";
 import { useGithubRepos } from "../../../hooks/useGithubRepos";
 import { formatRelativeTime } from "../utils/formatRelativeTime";
+import { GlassPill, LiveDot } from "../styledComponents";
 
 /** Height reserved while repositories load, so the footer does not shift when the line appears. */
-const ROW_HEIGHT_PX = 24;
+const ROW_HEIGHT_PX = 38;
 
 /**
- * One-line "currently" strip: the most recently pushed public repository and when it was pushed.
+ * One-line "currently" pill: a live dot, the most recently pushed public repository (as a link chip)
+ * and when it was pushed.
  * It reserves its height while loading and renders nothing if the lookup fails or finds no repos,
  * so the rest of the footer never depends on it.
  *
@@ -48,19 +50,41 @@ export const FooterNowStrip: React.FC = () => {
         minHeight: ROW_HEIGHT_PX,
       }}
     >
-      <CodeIcon fontSize="small" sx={{ color: "common.white" }} />
-      <Typography variant="body2" sx={{ color: "common.white", fontSize: "0.875rem" }}>
-        Last pushed:{" "}
-        <Link
+      <GlassPill>
+        <LiveDot aria-hidden="true" />
+        <Typography
+          component="span"
+          variant="caption"
+          sx={{
+            color: "rgba(255,255,255,0.75)",
+            fontWeight: 600,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+          }}
+        >
+          Last pushed
+        </Typography>
+        <Chip
+          component="a"
           href={latest.htmlUrl}
           target="_blank"
           rel="noopener noreferrer"
-          sx={{ color: "common.white", fontWeight: 600 }}
-        >
-          {latest.name}
-        </Link>{" "}
-        {formatRelativeTime(latest.pushedAt)}
-      </Typography>
+          clickable
+          size="small"
+          icon={<GitHubIcon />}
+          label={latest.name}
+          sx={{
+            color: "common.white",
+            fontWeight: 600,
+            bgcolor: "rgba(255,255,255,0.16)",
+            "& .MuiChip-icon": { color: "common.white" },
+            "&:hover": { bgcolor: "rgba(255,255,255,0.28)" },
+          }}
+        />
+        <Typography component="span" variant="body2" sx={{ color: "rgba(255,255,255,0.85)" }}>
+          {formatRelativeTime(latest.pushedAt)}
+        </Typography>
+      </GlassPill>
     </Box>
   );
 };

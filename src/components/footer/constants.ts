@@ -12,12 +12,15 @@ import CloudIcon from "@mui/icons-material/Cloud";
 import CodeIcon from "@mui/icons-material/Code";
 import ContactMailIcon from "@mui/icons-material/ContactMail";
 import DataObjectIcon from "@mui/icons-material/DataObject";
+import ContactSupportOutlinedIcon from "@mui/icons-material/ContactSupportOutlined";
 import DescriptionIcon from "@mui/icons-material/Description";
+import GavelOutlinedIcon from "@mui/icons-material/GavelOutlined";
 import HandymanIcon from "@mui/icons-material/Handyman";
 import HomeIcon from "@mui/icons-material/Home";
 import InsightsIcon from "@mui/icons-material/Insights";
 import LanguageIcon from "@mui/icons-material/Language";
 import PaletteIcon from "@mui/icons-material/Palette";
+import PrivacyTipOutlinedIcon from "@mui/icons-material/PrivacyTipOutlined";
 import PersonIcon from "@mui/icons-material/Person";
 import PsychologyIcon from "@mui/icons-material/Psychology";
 import WorkIcon from "@mui/icons-material/Work";
@@ -89,7 +92,7 @@ export const socialGroups: { group: SocialLinkGroup; label: string }[] = [
  * Links to policies and frequently asked questions
  */
 export const legalLinks: NavLink[] = [
-  { label: "FAQs", path: "/contact#faq" },
-  { label: "Privacy Policy", path: "/privacy" },
-  { label: "Terms of Service", path: "/terms" },
+  { label: "FAQs", path: "/contact#faq", icon: ContactSupportOutlinedIcon },
+  { label: "Privacy Policy", path: "/privacy", icon: PrivacyTipOutlinedIcon },
+  { label: "Terms of Service", path: "/terms", icon: GavelOutlinedIcon },
 ];

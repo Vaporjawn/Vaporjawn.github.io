@@ -5,7 +5,7 @@
  */
 
 import { Box, Typography, Link, IconButton } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { keyframes, styled } from "@mui/material/styles";
 
 /**
  * Custom styled image component for brand icons
@@ -155,4 +155,42 @@ export const LegalSection = styled(Box)(({ theme }) => ({
     flexDirection: "column",
     gap: theme.spacing(1),
   },
+}));
+
+/** Soft expanding ring used by the live dot. */
+const livePulse = keyframes`
+  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+`;
+
+/**
+ * Small green dot that pulses to signal live activity (used by the last-pushed pill).
+ * The animation is switched off for visitors who prefer reduced motion.
+ */
+export const LiveDot = styled("span")({
+  display: "inline-block",
+  width: 8,
+  height: 8,
+  borderRadius: "50%",
+  backgroundColor: "#4ade80",
+  flexShrink: 0,
+  animation: `${livePulse} 2s ease-out infinite`,
+  "@media (prefers-reduced-motion: reduce)": { animation: "none" },
+});
+
+/**
+ * Glass pill used to frame short pieces of footer information.
+ * Matches the translucent tiles of the social icons.
+ */
+export const GlassPill = styled(Box)(() => ({
+  display: "inline-flex",
+  alignItems: "center",
+  flexWrap: "wrap",
+  gap: 10,
+  padding: "6px 14px 6px 12px",
+  borderRadius: 999,
+  border: "1px solid rgba(255,255,255,0.18)",
+  backgroundColor: "rgba(255,255,255,0.08)",
+  backdropFilter: "blur(6px)",
 }));
