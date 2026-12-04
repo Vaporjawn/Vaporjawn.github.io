@@ -15,7 +15,7 @@
  */
 
 import React from "react";
-import { Box, Typography, Paper, useTheme } from "@mui/material";
+import { Box, Chip, Link, Typography, Paper, useTheme } from "@mui/material";
 import { PortfolioData } from "../../../contexts/PortfolioContext";
 
 /**
@@ -30,6 +30,156 @@ export interface AboutBioSectionProps {
    */
   portfolioData: PortfolioData | null;
 }
+
+/**
+ * A tech badge shown under the bio, mirroring the GitHub profile README badges.
+ */
+interface TechBadge {
+  label: string;
+  background: string;
+  color: string;
+  href: string;
+}
+
+/**
+ * Builds a GitHub repository-search link for a topic or language, matching the
+ * links the GitHub profile README uses on its badges.
+ */
+const githubSearchUrl = (query: string): string =>
+  `https://github.com/search?q=${encodeURIComponent(
+    `user:Vaporjawn fork:false is:public ${query}`
+  )}&type=repositories`;
+
+/** Tech badges, in the order they appear on the GitHub profile README. */
+const TECH_BADGES: TechBadge[] = [
+  {
+    label: "TypeScript",
+    background: "#3178C6",
+    color: "#fff",
+    href: githubSearchUrl("language:TypeScript"),
+  },
+  {
+    label: "React",
+    background: "#20232a",
+    color: "#61DAFB",
+    href: githubSearchUrl("topic:react"),
+  },
+  {
+    label: "Node.js",
+    background: "#2f7d32",
+    color: "#fff",
+    href: githubSearchUrl("node in:name,description,topics"),
+  },
+  {
+    label: "Go",
+    background: "#00758f",
+    color: "#fff",
+    href: githubSearchUrl("language:Go"),
+  },
+  {
+    label: "Python",
+    background: "#3776ab",
+    color: "#fff",
+    href: githubSearchUrl("language:Python"),
+  },
+  {
+    label: "C#/.NET",
+    background: "#68217a",
+    color: "#fff",
+    href: githubSearchUrl("language:C#"),
+  },
+  {
+    label: "AWS",
+    background: "#232f3e",
+    color: "#FF9900",
+    href: githubSearchUrl("aws in:name,description,topics"),
+  },
+  {
+    label: "Azure",
+    background: "#0063b1",
+    color: "#fff",
+    href: githubSearchUrl("azure in:name,description,topics"),
+  },
+  {
+    label: "Rust",
+    background: "#b7410e",
+    color: "#fff",
+    href: githubSearchUrl("language:Rust"),
+  },
+  {
+    label: "Swift",
+    background: "#d93f1f",
+    color: "#fff",
+    href: githubSearchUrl("language:Swift"),
+  },
+];
+
+/** "Currently" highlights, copied from the GitHub profile README. */
+const HIGHLIGHTS: { icon: string; content: React.ReactNode }[] = [
+  {
+    icon: "🍎",
+    content: "Currently building native Mac apps in Rust and Swift",
+  },
+  { icon: "🌐", content: "Looking to collaborate on web projects" },
+  {
+    icon: "🎧",
+    content: (
+      <>
+        I make music as{" "}
+        <Link
+          href="https://vaporjawn.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Vaporjawn
+        </Link>
+      </>
+    ),
+  },
+  {
+    icon: "🌍",
+    content: (
+      <>
+        I build tools for Esperanto at{" "}
+        <Link
+          href="https://esperantaskanaduko.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          esperantaskanaduko.com
+        </Link>
+      </>
+    ),
+  },
+  { icon: "💬", content: "Ask me anything, I am happy to help" },
+  { icon: "⚡️", content: "Fun fact: anything is possible" },
+  {
+    icon: "📫",
+    content: (
+      <>
+        How to reach me:{" "}
+        <Link href="mailto:victor.williams.dev@gmail.com">
+          victor.williams.dev@gmail.com
+        </Link>
+      </>
+    ),
+  },
+  {
+    icon: "💖",
+    content: (
+      <>
+        Like what I build?{" "}
+        <Link
+          href="https://github.com/sponsors/Vaporjawn"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Sponsor me on GitHub
+        </Link>
+      </>
+    ),
+  },
+];
 
 /**
  * AboutBioSection Component
@@ -70,7 +220,7 @@ export const AboutBioSection: React.FC<AboutBioSectionProps> = ({
         overflow: "hidden",
       }}
     >
-      <Box sx={{ position: "relative", zIndex: 2 }}>
+      <Box sx={{ position: "relative", zIndex: 2, textAlign: "center" }}>
         <Typography
           variant="h2"
           component="h1"
@@ -88,8 +238,47 @@ export const AboutBioSection: React.FC<AboutBioSectionProps> = ({
           <br />
           <Box component="span" sx={{ whiteSpace: "nowrap" }}>
             {portfolioData?.personalInfo.name || "Me"}
+          </Box>{" "}
+          <Box
+            component="span"
+            aria-hidden
+            sx={{ WebkitTextFillColor: "initial" }}
+          >
+            👋🏽
           </Box>
         </Typography>
+        <Box
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            gap: 1,
+            mb: 3,
+          }}
+          aria-label="Technologies"
+          role="list"
+        >
+          {TECH_BADGES.map((badge) => (
+            <Chip
+              key={badge.label}
+              role="listitem"
+              component="a"
+              href={badge.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              clickable
+              size="small"
+              label={badge.label}
+              sx={{
+                borderRadius: 1,
+                fontWeight: 600,
+                backgroundColor: badge.background,
+                color: badge.color,
+                "&:hover": { backgroundColor: badge.background, opacity: 0.85 },
+              }}
+            />
+          ))}
+        </Box>
         <Typography
           variant="body1"
           sx={{
@@ -123,6 +312,28 @@ export const AboutBioSection: React.FC<AboutBioSectionProps> = ({
           evolves as an experimental canvas—showcasing projects, iterations, and
           ideas in motion.
         </Typography>
+        <Box
+          component="ul"
+          sx={{
+            display: "inline-block",
+            textAlign: "left",
+            listStyle: "none",
+            m: 0,
+            mb: 3,
+            p: 0,
+          }}
+        >
+          {HIGHLIGHTS.map(({ icon, content }) => (
+            <Typography
+              key={icon}
+              component="li"
+              variant="body1"
+              sx={{ color: "text.secondary", lineHeight: 1.9 }}
+            >
+              <span aria-hidden="true">{icon}</span> {content}
+            </Typography>
+          ))}
+        </Box>
         <Typography
           variant="body2"
           sx={{
