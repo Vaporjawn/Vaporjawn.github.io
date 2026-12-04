@@ -396,7 +396,7 @@ const BlogListPage: React.FC = () => {
                                     },
                                   } : {
                                     bgcolor: alpha(theme.palette.primary.main, 0.08),
-                                    color: theme.palette.primary.main,
+                                    color: "vaporwave.accentText", // palette path: resolves through the theme, degrades quietly without it
                                     fontWeight: 600,
                                     fontSize: "0.75rem",
                                     border: `1px solid ${alpha(theme.palette.primary.main, 0.2)}`,

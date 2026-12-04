@@ -10,14 +10,24 @@ import { VaporwavePink } from "../../colors";
 export const muiLink = (): Components<Theme>["MuiLink"] => ({
   defaultProps: { underline: "hover" },
   styleOverrides: {
-    root: ({ theme }) => ({
+    root: ({ theme, ownerState }) => ({
       fontWeight: 500,
+      // The default "primary" colour is purple, which fails 4.5:1 on dark surfaces.
+      ...(ownerState.color === "primary" && {
+        color: theme.palette.vaporwave?.accentText ?? theme.palette.primary.main,
+      }),
       "&:focus-visible": {
         outline: `3px solid ${VaporwavePink}`,
         outlineOffset: "2px",
         borderRadius: 4,
       },
-      "&:hover": { color: theme.palette.primary.light },
+      // Pink on the light page is only 3.2:1, so light mode hovers to the purple (5.15:1).
+      "&:hover": {
+        color:
+          theme.palette.mode === "dark"
+            ? theme.palette.primary.light
+            : theme.palette.primary.main,
+      },
     }),
   },
 });

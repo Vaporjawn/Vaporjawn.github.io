@@ -97,7 +97,7 @@ export const ResumeActions: React.FC<ResumeActionsProps> = ({
         onClick={handleOpenInNewTab}
         sx={{
           borderColor: theme.palette.primary.main,
-          color: theme.palette.primary.main,
+          color: "vaporwave.accentText", // palette path: resolves through the theme, degrades quietly without it
           "&:hover": {
             borderColor: theme.palette.primary.dark,
             backgroundColor: `${theme.palette.primary.main}08`,

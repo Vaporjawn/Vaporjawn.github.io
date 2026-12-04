@@ -46,6 +46,18 @@ describe.each(modes)("vaporwave theme (%s)", (mode) => {
     },
   );
 
+  it("accentText reaches 4.5:1 on the page and paper surfaces", () => {
+    const { accentText } = theme.palette.vaporwave;
+    expect(contrast(accentText, theme.palette.background.default)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(accentText, theme.palette.background.paper)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("link hover colour reaches 4.5:1 on the page and paper surfaces", () => {
+    const hover = mode === "dark" ? theme.palette.primary.light : theme.palette.primary.main;
+    expect(contrast(hover, theme.palette.background.default)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(hover, theme.palette.background.paper)).toBeGreaterThanOrEqual(4.5);
+  });
+
   it("styles every component the app uses", () => {
     const expected = [
       "MuiAlert",
@@ -88,6 +100,10 @@ describe.each(modes)("vaporwave theme (%s)", (mode) => {
   it("gives gradient headings a solid fallback and a forced-colors reset", () => {
     const h1 = theme.components?.MuiTypography?.styleOverrides?.h1 as Record<string, unknown>;
     expect(h1.color).toBeTruthy();
+    if (mode === "light") {
+      const supports = Object.entries(h1).find(([key]) => key.startsWith("@supports"))?.[1] as { background: string };
+      expect(supports.background).not.toMatch(/00fff9|00b8ff/i);
+    }
     expect(Object.keys(h1).some((key) => key.startsWith("@supports"))).toBe(true);
     expect(h1["@media (forced-colors: active)"]).toBeDefined();
   });

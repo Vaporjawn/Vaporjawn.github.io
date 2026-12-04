@@ -6,6 +6,9 @@ import {
   VaporwavePurple,
 } from "../../colors";
 
+/** Light-mode secondary blue; keep in sync with `secondary.main` in theme.ts. */
+const LIGHT_MODE_BLUE = "#0069a8";
+
 /**
  * Gradient headings (h1, h2).
  *
@@ -23,11 +26,15 @@ export const muiTypography = (
     h1: {
       color: isDark ? VaporwaveGreen : VaporwavePurple,
       "@supports (background-clip: text) or (-webkit-background-clip: text)": {
-        background: `linear-gradient(45deg, ${VaporwaveGreen}, ${VaporwaveBlueGreen}, ${VaporwavePink})`,
+        // The green/cyan stops are about 1.3 to 2:1 on the light page, so light mode starts from a
+        // deeper blue (5.4:1) and drops the glow, which only muddies dark text.
+        background: isDark
+          ? `linear-gradient(45deg, ${VaporwaveGreen}, ${VaporwaveBlueGreen}, ${VaporwavePink})`
+          : `linear-gradient(45deg, ${LIGHT_MODE_BLUE}, ${VaporwavePurple}, ${VaporwavePink})`,
         backgroundClip: "text",
         WebkitBackgroundClip: "text",
         WebkitTextFillColor: "transparent",
-        textShadow: `0 0 20px ${VaporwaveBlueGreen}50`,
+        textShadow: isDark ? `0 0 20px ${VaporwaveBlueGreen}50` : "none",
       },
       "@media (forced-colors: active)": {
         background: "none",

@@ -45,11 +45,19 @@ const MainTitle = styled(Typography)<{ component?: React.ElementType }>(({ theme
   fontWeight: 700,
   marginBottom: theme.spacing(3),
   textAlign: "center",
-  background: `linear-gradient(45deg, ${theme.palette.vaporwave.green}, ${theme.palette.vaporwave.blueGreen}, ${theme.palette.vaporwave.pink})`,
+  // Green and cyan stops are about 1.3 to 2:1 on the light page, so light mode starts from the
+  // deeper secondary blue and drops the glow.
+  background:
+    theme.palette.mode === "dark"
+      ? `linear-gradient(45deg, ${theme.palette.vaporwave.green}, ${theme.palette.vaporwave.blueGreen}, ${theme.palette.vaporwave.pink})`
+      : `linear-gradient(45deg, ${theme.palette.secondary.main}, ${theme.palette.vaporwave.purple}, ${theme.palette.vaporwave.pink})`,
   backgroundClip: "text",
   WebkitBackgroundClip: "text",
   WebkitTextFillColor: "transparent",
-  textShadow: `0 0 20px ${theme.palette.vaporwave.blueGreen}50`,
+  textShadow:
+    theme.palette.mode === "dark"
+      ? `0 0 20px ${theme.palette.vaporwave.blueGreen}50`
+      : "none",
 }));
 
 const ImportantNotice = styled(Alert)(({ theme }) => ({
@@ -97,7 +105,7 @@ const TermsOfService: React.FC = () => {
               color: "text.secondary",
               mb: 2
             }}>
-            <strong>Last updated: December 1, 2024</strong>
+            <Typography component="strong" variant="inherit" sx={{ fontWeight: 700 }}>Last updated: December 1, 2024</Typography>
           </Typography>
         </StyledPaper>
 
@@ -121,7 +129,7 @@ const TermsOfService: React.FC = () => {
             Website Usage
           </SectionTitle>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.secondary.main }}>
             Permitted Use
           </Typography>
           <List>
@@ -151,7 +159,7 @@ const TermsOfService: React.FC = () => {
             </ListItem>
           </List>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.secondary.main }}>
             Prohibited Activities
           </Typography>
           <List>
@@ -187,7 +195,7 @@ const TermsOfService: React.FC = () => {
             Professional Service Terms
           </SectionTitle>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.secondary.main }}>
             Service Scope & Agreements
           </Typography>
           <List>
@@ -217,7 +225,7 @@ const TermsOfService: React.FC = () => {
             </ListItem>
           </List>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.secondary.main }}>
             Client Responsibilities
           </Typography>
           <List>
@@ -253,7 +261,7 @@ const TermsOfService: React.FC = () => {
             Payment & Billing Terms
           </SectionTitle>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.secondary.main }}>
             Payment Structure
           </Typography>
           <List>
@@ -283,7 +291,7 @@ const TermsOfService: React.FC = () => {
             </ListItem>
           </List>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.secondary.main }}>
             Payment Terms
           </Typography>
           <List>
@@ -328,7 +336,7 @@ const TermsOfService: React.FC = () => {
             Intellectual Property Rights
           </SectionTitle>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.secondary.main }}>
             Client Work & Deliverables
           </Typography>
           <Typography variant="body1" sx={{ mb: 2 }}>
@@ -347,7 +355,7 @@ const TermsOfService: React.FC = () => {
             </ListItem>
           </List>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.secondary.main }}>
             Third-Party Resources
           </Typography>
           <Typography variant="body1" sx={{ mb: 2 }}>
@@ -361,7 +369,7 @@ const TermsOfService: React.FC = () => {
             Project Delivery & Support
           </SectionTitle>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.secondary.main }}>
             Delivery Terms
           </Typography>
           <List>
@@ -391,7 +399,7 @@ const TermsOfService: React.FC = () => {
             </ListItem>
           </List>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.secondary.main }}>
             Support & Maintenance
           </Typography>
           <List>
@@ -427,7 +435,7 @@ const TermsOfService: React.FC = () => {
             Liability & Warranties
           </SectionTitle>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.secondary.main }}>
             Service Warranties
           </Typography>
           <Typography variant="body1" sx={{ mb: 2 }}>
@@ -449,7 +457,7 @@ const TermsOfService: React.FC = () => {
             </ListItem>
           </List>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.secondary.main }}>
             Limitation of Liability
           </Typography>
           <Typography variant="body1" sx={{ mb: 2 }}>
@@ -463,7 +471,7 @@ const TermsOfService: React.FC = () => {
             Project Termination
           </SectionTitle>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.secondary.main }}>
             Client Termination Rights
           </Typography>
           <List>
@@ -493,7 +501,7 @@ const TermsOfService: React.FC = () => {
             </ListItem>
           </List>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.secondary.main }}>
             My Termination Rights
           </Typography>
           <List>
@@ -517,7 +525,7 @@ const TermsOfService: React.FC = () => {
             General Provisions
           </SectionTitle>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.secondary.main }}>
             Legal Framework
           </Typography>
           <List>
@@ -541,7 +549,7 @@ const TermsOfService: React.FC = () => {
             </ListItem>
           </List>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.secondary.main }}>
             Modifications
           </Typography>
           <List>
@@ -636,7 +644,7 @@ const TermsOfService: React.FC = () => {
               component={RouterLink}
               to="/contact"
               sx={{
-                color: theme.palette.vaporwave.blueGreen,
+                color: theme.palette.secondary.main,
                 textDecoration: "none",
                 fontWeight: 600,
                 padding: theme.spacing(1, 2),

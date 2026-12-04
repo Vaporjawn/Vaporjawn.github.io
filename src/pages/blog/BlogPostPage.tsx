@@ -199,7 +199,7 @@ const BlogPostPage: React.FC = () => {
                     size="small"
                     sx={{
                       bgcolor: alpha(theme.palette.primary.main, 0.1),
-                      color: theme.palette.primary.main,
+                      color: "vaporwave.accentText", // palette path: resolves through the theme, degrades quietly without it
                       fontWeight: 600,
                     }}
                   />
@@ -348,7 +348,7 @@ const BlogPostPage: React.FC = () => {
                 },
                 "& code": {
                   bgcolor: alpha(theme.palette.primary.main, 0.1),
-                  color: theme.palette.primary.main,
+                  color: "vaporwave.accentText", // palette path: resolves through the theme, degrades quietly without it
                   px: 1,
                   py: 0.5,
                   borderRadius: 1,
@@ -393,7 +393,7 @@ const BlogPostPage: React.FC = () => {
                   my: 3,
                 },
                 "& a": {
-                  color: theme.palette.primary.main,
+                  color: "vaporwave.accentText", // palette path: resolves through the theme, degrades quietly without it
                   textDecoration: "none",
                   "&:hover": {
                     textDecoration: "underline",

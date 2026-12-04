@@ -107,7 +107,11 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
             {title}
           </Typography>
 
-          <Typography variant="body2" color="primary" gutterBottom>
+          <Typography
+            variant="body2"
+            sx={{ color: "vaporwave.accentText" }}
+            gutterBottom
+          >
             {organization}
           </Typography>
 

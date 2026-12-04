@@ -143,7 +143,7 @@ const SEO: React.FC<SEOProps> = ({
       <meta name="twitter:image:alt" content={fullTitle} />
 
       {/* Additional Meta Tags */}
-      <meta name="theme-color" content="#6366f1" />
+      <meta name="theme-color" content="#9600FF" />
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="default" />
       <meta name="apple-mobile-web-app-title" content={siteTitle} />

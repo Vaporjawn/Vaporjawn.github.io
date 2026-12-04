@@ -143,7 +143,7 @@ export const TOAST_CONFIG = {
     duration: 4000,
     position: "top-center" as const,
     style: {
-      background: "#10b981",
+      background: "#1b7a43", // white text: 5.4:1 (the old #10b981 was 2.5:1)
       color: "#fff",
       fontWeight: 600,
     },
@@ -157,7 +157,7 @@ export const TOAST_CONFIG = {
     duration: 5000,
     position: "top-center" as const,
     style: {
-      background: "#ef4444",
+      background: "#c62828", // white text: 5.6:1 (the old #ef4444 was 3.8:1)
       color: "#fff",
       fontWeight: 600,
     },

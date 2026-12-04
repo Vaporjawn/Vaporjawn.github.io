@@ -540,7 +540,7 @@ const ContactForm: React.FC = () => {
             component="a"
             href="mailto:victor.williams.dev@gmail.com"
             sx={{
-              color: theme.palette.vaporwave.blueGreen,
+              color: theme.palette.secondary.main,
               fontWeight: 600,
               textDecoration: "none",
               borderBottom: `2px solid ${alpha(theme.palette.vaporwave.blueGreen, 0.3)}`,

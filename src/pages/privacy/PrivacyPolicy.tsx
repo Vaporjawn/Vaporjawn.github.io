@@ -44,11 +44,19 @@ const MainTitle = styled(Typography)<{ component?: React.ElementType }>(({ theme
   fontWeight: 700,
   marginBottom: theme.spacing(3),
   textAlign: "center",
-  background: `linear-gradient(45deg, ${theme.palette.vaporwave.green}, ${theme.palette.vaporwave.blueGreen}, ${theme.palette.vaporwave.pink})`,
+  // Green and cyan stops are about 1.3 to 2:1 on the light page, so light mode starts from the
+  // deeper secondary blue and drops the glow.
+  background:
+    theme.palette.mode === "dark"
+      ? `linear-gradient(45deg, ${theme.palette.vaporwave.green}, ${theme.palette.vaporwave.blueGreen}, ${theme.palette.vaporwave.pink})`
+      : `linear-gradient(45deg, ${theme.palette.secondary.main}, ${theme.palette.vaporwave.purple}, ${theme.palette.vaporwave.pink})`,
   backgroundClip: "text",
   WebkitBackgroundClip: "text",
   WebkitTextFillColor: "transparent",
-  textShadow: `0 0 20px ${theme.palette.vaporwave.blueGreen}50`,
+  textShadow:
+    theme.palette.mode === "dark"
+      ? `0 0 20px ${theme.palette.vaporwave.blueGreen}50`
+      : "none",
 }));
 
 /**
@@ -87,7 +95,7 @@ const PrivacyPolicy: React.FC = () => {
               color: "text.secondary",
               mb: 2
             }}>
-            <strong>Last updated: December 1, 2024</strong>
+            <Typography component="strong" variant="inherit" sx={{ fontWeight: 700 }}>Last updated: December 1, 2024</Typography>
           </Typography>
         </StyledPaper>
 
@@ -111,7 +119,7 @@ const PrivacyPolicy: React.FC = () => {
             Information I Collect
           </SectionTitle>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.secondary.main }}>
             Information You Provide Directly
           </Typography>
           <List>
@@ -135,7 +143,7 @@ const PrivacyPolicy: React.FC = () => {
             </ListItem>
           </List>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.secondary.main }}>
             Information Collected Automatically
           </Typography>
           <List>
@@ -215,21 +223,21 @@ const PrivacyPolicy: React.FC = () => {
             I use cookies and similar tracking technologies to enhance your browsing experience:
           </Typography>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.secondary.main }}>
             Essential Cookies
           </Typography>
           <Typography variant="body1" sx={{ mb: 2 }}>
             Required for website functionality, security, and user preferences (theme, language settings).
           </Typography>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.secondary.main }}>
             Analytics Cookies
           </Typography>
           <Typography variant="body1" sx={{ mb: 2 }}>
             Help me understand how visitors interact with my website to improve user experience.
           </Typography>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.secondary.main }}>
             Cookie Management
           </Typography>
           <Typography variant="body1" sx={{ mb: 2 }}>
@@ -245,7 +253,7 @@ const PrivacyPolicy: React.FC = () => {
             My website integrates with third-party services that have their own privacy policies:
           </Typography>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, color: theme.palette.secondary.main }}>
             Analytics
           </Typography>
           <Typography variant="body1" sx={{ mb: 2 }}>
@@ -255,7 +263,7 @@ const PrivacyPolicy: React.FC = () => {
             Google Privacy Policy
           </Link>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.secondary.main }}>
             Email Services
           </Typography>
           <Typography variant="body1" sx={{ mb: 2 }}>
@@ -341,7 +349,7 @@ const PrivacyPolicy: React.FC = () => {
             </ListItem>
           </List>
 
-          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.vaporwave.blueGreen }}>
+          <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2, mt: 3, color: theme.palette.secondary.main }}>
             Exercise Your Rights
           </Typography>
           <Typography variant="body1" sx={{ mb: 2 }}>
@@ -483,7 +491,7 @@ const PrivacyPolicy: React.FC = () => {
               component={RouterLink}
               to="/"
               sx={{
-                color: theme.palette.vaporwave.blueGreen,
+                color: theme.palette.secondary.main,
                 textDecoration: "none",
                 fontWeight: 600,
                 "&:hover": {

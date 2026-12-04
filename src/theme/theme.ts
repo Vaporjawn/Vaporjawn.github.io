@@ -18,6 +18,8 @@ declare module "@mui/material/styles" {
       blue: string;
       blueGreen: string;
       green: string;
+      /** Purple for text and icons on the current surface (lightened in dark mode, 4.5:1 or better). */
+      accentText: string;
       gradient: {
         primary: string;
         secondary: string;
@@ -32,6 +34,8 @@ declare module "@mui/material/styles" {
       blue: string;
       blueGreen: string;
       green: string;
+      /** Purple for text and icons on the current surface (lightened in dark mode, 4.5:1 or better). */
+      accentText: string;
       gradient: {
         primary: string;
         secondary: string;
@@ -102,6 +106,8 @@ const createVaporwaveTheme = (mode: "light" | "dark"): Theme => {
         blue: VaporwaveBlue,
         blueGreen: VaporwaveBlueGreen,
         green: VaporwaveGreen,
+        // #9600FF is 3.5:1 on the dark page and 3.0:1 on dark paper, so text uses a lightened purple there.
+        accentText: isDark ? "#ca7fff" : VaporwavePurple, // #ca7fff = purple lightened 50%
         gradient: {
           primary: `linear-gradient(135deg, ${VaporwaveBlue}, ${VaporwavePurple}, ${VaporwavePink})`,
           secondary: `linear-gradient(45deg, ${VaporwaveGreen}, ${VaporwaveBlueGreen})`,

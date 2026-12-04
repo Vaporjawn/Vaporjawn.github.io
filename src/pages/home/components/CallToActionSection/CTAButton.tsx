@@ -115,7 +115,7 @@ export const CTAButton: React.FC<CTAButtonProps> = ({
           }),
           ...(variant === "outlined" && {
             borderColor: theme.palette.primary.main,
-            color: theme.palette.primary.main,
+            color: "vaporwave.accentText", // palette path: resolves through the theme, degrades quietly without it
             borderRadius: 2,
             px: 4,
             py: 1.5,

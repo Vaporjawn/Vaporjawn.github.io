@@ -14,7 +14,12 @@ export const muiCssBaseline = (): Components<Theme>["MuiCssBaseline"] => ({
       fontWeight: 500,
       color: theme.palette.secondary.main,
       textDecoration: "inherit",
-      "&:hover": { color: theme.palette.primary.light },
+      "&:hover": {
+        color:
+          theme.palette.mode === "dark"
+            ? theme.palette.primary.light
+            : theme.palette.primary.main,
+      },
     },
     "@media (prefers-reduced-motion: no-preference)": {
       body: {
