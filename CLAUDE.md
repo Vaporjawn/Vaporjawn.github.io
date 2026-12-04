@@ -253,6 +253,15 @@ example here, `charts/components/CustomTooltip.tsx`, was deleted 2026-08-01 when
 `LineChart` it served was removed from `GitHubStatsChart` — see the Known Drift section
 below for that whole story; the rule itself is unaffected.
 
+### One function per file, TSDoc on every function
+
+A file holds one top-level function (const arrow) and every named function, nested
+handlers and test helpers included, has a TSDoc comment. Multi-function modules are
+folders with one file per function plus an `index.ts` barrel (for example
+`utils/analytics/`), so import paths do not change. `npm run check:structure` enforces
+both rules. A mutable module-level `let` cannot be shared across files; use a
+`{ current }` holder object (see `utils/pwa/installPromptState.ts`).
+
 ### TypeScript
 
 - **Strict mode** is enabled (`tsconfig.app.json`): `strict`, `noUnusedLocals`,
