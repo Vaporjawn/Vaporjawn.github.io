@@ -16,11 +16,8 @@
  */
 
 import React from "react";
-import { Box, Typography, Button, useTheme } from "@mui/material";
-import {
-  Email as EmailIcon,
-  Event as EventIcon,
-} from "@mui/icons-material";
+import { Box, Typography, Button, useTheme, alpha } from "@mui/material";
+import { Email as EmailIcon, Event as EventIcon } from "@mui/icons-material";
 
 /**
  * Props interface for ContactCTA component
@@ -64,102 +61,84 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({
   onScheduleClick,
 }) => {
   const theme = useTheme();
-  const { blue: VaporwaveBlue, pink: VaporwavePink, green: VaporwaveGreen } = theme.palette.vaporwave;
+  const { primary, secondary } = theme.palette;
+  const gradient = `linear-gradient(45deg, ${primary.main}, ${secondary.main})`;
 
   return (
     <Box
+      component="section"
       sx={{
-        textAlign: "center",
-        py: 8,
-        background:
-          theme.palette.mode === "dark"
-            ? `linear-gradient(135deg, ${VaporwaveBlue}10, ${VaporwavePink}10)`
-            : `linear-gradient(135deg, ${VaporwaveBlue}05, ${VaporwavePink}05)`,
-        borderRadius: 4,
-        border: `1px solid ${VaporwaveBlue}20`,
+        display: "flex",
+        flexDirection: { xs: "column", md: "row" },
+        alignItems: { xs: "stretch", md: "center" },
+        justifyContent: "space-between",
+        gap: 2,
+        px: { xs: 2.5, md: 4 },
+        py: { xs: 2.5, md: 3 },
+        borderRadius: 3,
+        border: `1px solid ${alpha(primary.main, 0.3)}`,
+        background: `linear-gradient(135deg, ${alpha(primary.main, 0.12)}, ${alpha(secondary.main, 0.1)})`,
       }}
     >
-      <Typography
-        variant="h4"
-        sx={{
-          mb: 2,
-          fontWeight: "bold",
-          background:
-    theme.palette.mode === "dark"
-      ? `linear-gradient(45deg, ${VaporwaveBlue}, ${VaporwaveGreen})`
-      : theme.palette.vaporwave.textGradient,
-          backgroundClip: "text",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-        }}
-      >
-        Ready to Get Started?
-      </Typography>
-      <Typography
-        variant="body1"
-        sx={{
-          mb: 4,
-          color: theme.palette.text.secondary,
-          maxWidth: 600,
-          mx: "auto",
-        }}
-      >
-        Choose the communication method that works best for you. I'm here to
-        help bring your ideas to life.
-      </Typography>
+      <Box>
+        <Typography
+          variant="h5"
+          component="h2"
+          sx={{
+            fontWeight: 700,
+            fontSize: { xs: "1.3rem", md: "1.5rem" },
+            mb: 0.5,
+          }}
+        >
+          Ready to Get Started?
+        </Typography>
+        <Typography
+          variant="body2"
+          sx={{ color: theme.palette.text.secondary }}
+        >
+          Choose the communication method that works best for you. I'm here to
+          help bring your ideas to life.
+        </Typography>
+      </Box>
 
       <Box
         sx={{
           display: "flex",
-          gap: 3,
-          justifyContent: "center",
-          flexWrap: "wrap",
+          flexDirection: { xs: "column", sm: "row" },
+          gap: 1.5,
+          flexShrink: 0,
         }}
       >
         <Button
           variant="contained"
-          size="large"
           href={`mailto:${email}`}
           startIcon={<EmailIcon />}
           sx={{
-            background: `linear-gradient(45deg, ${VaporwaveBlue}, ${theme.palette.vaporwave.pinkText})`,
+            background: gradient,
             color: "#fff",
-            fontWeight: "bold",
-            px: 4,
-            py: 1.5,
+            fontWeight: 600,
             borderRadius: 2,
-            boxShadow: `0 4px 20px ${VaporwaveBlue}30`,
-            transition: "all 0.3s ease",
-            "&:hover": {
-              background: `linear-gradient(45deg, ${theme.palette.vaporwave.pinkText}, ${VaporwaveBlue})`,
-              boxShadow: `0 6px 30px ${VaporwavePink}40`,
-              transform: "translateY(-2px)",
-            },
+            textTransform: "none",
+            whiteSpace: "nowrap",
           }}
         >
           Send Email
         </Button>
-
         <Button
           variant="outlined"
-          size="large"
           onClick={onScheduleClick}
           startIcon={<EventIcon />}
           sx={{
-            borderColor: theme.palette.vaporwave.greenText,
-            color: theme.palette.vaporwave.greenText,
-            fontWeight: "bold",
-            px: 4,
-            py: 1.5,
+            borderColor: theme.palette.vaporwave.cyanText,
+            color: theme.palette.vaporwave.cyanText,
+            fontWeight: 600,
             borderRadius: 2,
             borderWidth: 2,
-            transition: "all 0.3s ease",
+            textTransform: "none",
+            whiteSpace: "nowrap",
             "&:hover": {
-              borderColor: theme.palette.vaporwave.greenText,
               borderWidth: 2,
-              background: `${VaporwaveGreen}10`,
-              transform: "translateY(-2px)",
-              boxShadow: `0 4px 20px ${VaporwaveGreen}20`,
+              bgcolor: alpha(theme.palette.vaporwave.cyanText, 0.1),
             },
           }}
         >

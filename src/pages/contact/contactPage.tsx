@@ -93,6 +93,10 @@ const ContactPage: React.FC = () => {
               : "transparent", // light mode sits on the same flat page colour as every other page
           position: "relative",
           overflow: "hidden",
+          // <main> pads for the fixed header (router.tsx); pull the gradient up over that padding
+          // and give it back inside, so the page background has no band under the header.
+          mt: "calc(-1 * (var(--header-height, 80px) + 12px))",
+          pt: "calc(var(--header-height, 80px) + 12px)",
         }}
       >
         {/* Background Effects */}

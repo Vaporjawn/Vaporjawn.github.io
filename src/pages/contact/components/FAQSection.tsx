@@ -21,10 +21,12 @@ import {
   AccordionDetails,
   Chip,
   useTheme,
+  alpha,
 } from "@mui/material";
 import { ExpandMore as ExpandMoreIcon } from "@mui/icons-material";
 
 import type { FAQ } from "../types";
+import { ContactSectionHeading } from "./ContactSectionHeading";
 
 /**
  * Props interface for FAQSection component
@@ -57,96 +59,82 @@ interface FAQSectionProps {
  */
 export const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
   const theme = useTheme();
-  const { purple: VaporwavePurple, pink: VaporwavePink, blue: VaporwaveBlue, green: VaporwaveGreen, blueGreen: VaporwaveBlueGreen } = theme.palette.vaporwave;
+  const accent = theme.palette.primary.main;
 
   return (
-    <Box id="faq" sx={{ mb: 8, scrollMarginTop: "120px" }}>
-      <Typography
-        variant="h4"
-        sx={{
-          textAlign: "center",
-          mb: 1,
-          fontWeight: "bold",
-          background:
-    theme.palette.mode === "dark"
-      ? `linear-gradient(45deg, ${VaporwavePurple}, ${VaporwavePink})`
-      : theme.palette.vaporwave.warmTextGradient,
-          backgroundClip: "text",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-        }}
-      >
-        Frequently Asked Questions
-      </Typography>
-      <Typography
-        variant="body1"
-        sx={{
-          textAlign: "center",
-          color: theme.palette.text.secondary,
-          mb: 6,
-        }}
-      >
-        Find answers to common inquiries about my services and processes.
-      </Typography>
+    <Box
+      id="faq"
+      component="section"
+      sx={{ mb: { xs: 4, md: 5 }, scrollMarginTop: "120px" }}
+    >
+      <ContactSectionHeading
+        title="Frequently Asked Questions"
+        subtitle="Find answers to common inquiries about my services and processes."
+      />
 
       <Box sx={{ maxWidth: 900, mx: "auto" }}>
-        {faqs.map((faq, index) => (
+        {faqs.map((faq) => (
           <Accordion
-            key={index}
+            key={faq.question}
+            disableGutters
+            elevation={0}
             sx={{
-              mb: 2,
-              background:
-                theme.palette.mode === "dark"
-                  ? `linear-gradient(135deg, ${VaporwaveBlue}10, ${VaporwavePurple}10)`
-                  : `linear-gradient(135deg, ${VaporwaveBlue}05, ${VaporwavePurple}05)`,
-              backdropFilter: "blur(10px)",
-              border: `1px solid ${VaporwavePurple}20`,
-              borderRadius: 2,
+              mb: 1,
+              bgcolor: alpha(
+                accent,
+                theme.palette.mode === "dark" ? 0.07 : 0.04
+              ),
+              border: `1px solid ${alpha(accent, 0.2)}`,
+              borderRadius: "12px !important",
               "&:before": { display: "none" },
               "&.Mui-expanded": {
-                border: `1px solid ${VaporwavePurple}40`,
-                boxShadow: `0 8px 25px ${VaporwavePurple}20`,
+                borderColor: alpha(accent, 0.5),
+                boxShadow: `0 6px 20px ${alpha(accent, 0.15)}`,
               },
             }}
           >
             <AccordionSummary
-              expandIcon={
-                <ExpandMoreIcon sx={{ color: theme.palette.vaporwave.cyanText }} />
-              }
+              expandIcon={<ExpandMoreIcon sx={{ color: accent }} />}
               sx={{
+                minHeight: 52,
                 "& .MuiAccordionSummary-content": {
                   alignItems: "center",
-                  gap: 2,
+                  gap: 1.5,
+                  my: 1,
+                  flexWrap: { xs: "wrap", sm: "nowrap" },
                 },
               }}
             >
               <Chip
                 label={faq.category}
                 size="small"
+                variant="outlined"
                 sx={{
-                  background: `linear-gradient(45deg, ${VaporwaveGreen}, ${VaporwaveBlueGreen})`,
-                  color: VaporwaveBlue,
-                  fontWeight: "bold",
-                  fontSize: "0.75rem",
+                  width: 112,
+                  flexShrink: 0,
+                  textTransform: "capitalize",
+                  fontWeight: 600,
+                  fontSize: "0.72rem",
+                  color: theme.palette.text.secondary,
+                  borderColor: alpha(accent, 0.35),
                 }}
               />
               <Typography
-                variant="h6"
-                sx={{
-                  fontWeight: "600",
-                  color: theme.palette.text.primary,
-                }}
+                variant="subtitle1"
+                component="h3"
+                sx={{ fontWeight: 600, lineHeight: 1.3 }}
               >
                 {faq.question}
               </Typography>
             </AccordionSummary>
-            <AccordionDetails>
+            <AccordionDetails sx={{ pt: 0, pb: 2 }}>
               <Typography
-                variant="body1"
+                variant="body2"
                 sx={{
                   color: theme.palette.text.secondary,
                   lineHeight: 1.7,
-                  pl: 2,
+                  fontSize: "0.95rem",
+                  pl: { xs: 0, sm: 14.5 },
                 }}
               >
                 {faq.answer}

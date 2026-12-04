@@ -17,3 +17,4 @@ export { ContactMethods } from "./ContactMethods";
 export { ContactFormSection } from "./ContactFormSection";
 export { FAQSection } from "./FAQSection";
 export { ContactCTA } from "./ContactCTA";
+export { ContactSectionHeading } from "./ContactSectionHeading";

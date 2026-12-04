@@ -13,8 +13,13 @@ export const readableMethodColor = (
   theme: Theme,
   methodColor: string
 ): string => {
-  if (theme.palette.mode === "dark") return methodColor;
-  const { pink, green, pinkText, greenText } = theme.palette.vaporwave;
+  const { blue, blueGreen, pink, green, pinkText, greenText } =
+    theme.palette.vaporwave;
+  // The brand blue (#4900FF) is only about 2:1 on the dark page, so dark mode swaps it for the
+  // lighter cyan blue; the other neon colours already read well on dark.
+  if (theme.palette.mode === "dark") {
+    return methodColor === blue ? blueGreen : methodColor;
+  }
   if (methodColor === pink) return pinkText;
   if (methodColor === green) return greenText;
   return methodColor;

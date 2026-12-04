@@ -436,6 +436,8 @@ const ServicesPage: React.FC = () => {
               component={RouterLink}
               to="/projects"
               sx={{
+                color: theme.palette.vaporwave.cyanText,
+                borderColor: theme.palette.vaporwave.cyanText,
                 borderRadius: 2,
                 fontWeight: 600,
                 textTransform: "none",
