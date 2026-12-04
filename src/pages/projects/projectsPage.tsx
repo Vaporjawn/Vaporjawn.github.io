@@ -50,6 +50,8 @@ import { useDevpostProjects } from "../../hooks/useDevpostProjects";
 import { useGithubRepos } from "../../hooks/useGithubRepos";
 import { useStarredProjects } from "../../hooks/useStarredProjects";
 import { normalizeSiteUrl } from "../../utils/normalizeSiteUrl";
+import { getDisplayDescription } from "../../utils/getDisplayDescription";
+import { isGithubRepoUrl } from "../../utils/isGithubRepoUrl";
 import ReachableSiteLink from "./components/ReachableSiteLink";
 // Devpost standalone section removed per consolidation requirement. Devpost data will be merged into unified list in a later step.
 // Removed image rendering per request (no project thumbnails displayed)
@@ -329,11 +331,18 @@ const ProjectsPage: React.FC = () => {
     // a "Site" link would mislabel a code repository as a live demo.
     for (const entry of map.values()) {
       if (!entry.homepage) {
-        entry.homepage = entry.liveUrl || entry.github?.homepage || entry.npm?.homepage;
+        // A github.com URL is the repo, not a site: it already has its own GitHub button.
+        entry.homepage = [entry.liveUrl, entry.github?.homepage, entry.npm?.homepage].find(
+          (candidate) => candidate && !isGithubRepoUrl(candidate),
+        );
       }
     }
 
-    return Array.from(map.values());
+    // Clean descriptions only after every merge step above compared against the raw placeholder text.
+    return Array.from(map.values()).map((entry) => ({
+      ...entry,
+      description: getDisplayDescription(entry.description),
+    }));
   }, [projects, githubRepos, npmPkgs, devpostProjects]);
 
   // Filtering now includes NPM packages, Featured projects, Devpost, and Starred filters
@@ -615,7 +624,7 @@ const ProjectsPage: React.FC = () => {
                       startIcon={<Code />}
                       sx={{ textTransform: "none" }}
                     >
-                      {showOnlyNpm ? "All" : "📦 NPM"}
+                      {showOnlyNpm ? "All" : "NPM"}
                     </Button>
                     <Button
                       size="small"
@@ -624,7 +633,7 @@ const ProjectsPage: React.FC = () => {
                       startIcon={<Star />}
                       sx={{ textTransform: "none" }}
                     >
-                      {showOnlyFeatured ? "All" : "⭐ Featured"}
+                      {showOnlyFeatured ? "All" : "Featured"}
                     </Button>
                     <Button
                       size="small"
@@ -633,7 +642,7 @@ const ProjectsPage: React.FC = () => {
                       startIcon={<Launch />}
                       sx={{ textTransform: "none" }}
                     >
-                      {showOnlyDevpost ? "All" : "🏆 Devpost"}
+                      {showOnlyDevpost ? "All" : "Devpost"}
                     </Button>
                   </Box>
                 </Grid>
@@ -751,6 +760,7 @@ const ProjectsPage: React.FC = () => {
                               }
                             }}
                             aria-label={isStarred(project.id, project.featured) ? "Remove from featured" : "Add to featured"}
+                            title={isStarred(project.id, project.featured) ? "Remove from featured" : "Add to featured"}
                           >
                             <Star />
                           </IconButton>
