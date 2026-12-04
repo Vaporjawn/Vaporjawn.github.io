@@ -1,17 +1,14 @@
-import { useLocation, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import { useState, useEffect, Suspense, lazy } from "react";
 import { createVaporwaveTheme } from "./theme/theme";
 import { PortfolioProvider } from "./contexts/PortfolioContext";
-import { AdminAuthProvider } from "./contexts/AdminAuthProvider";
 import { ThemeProvider } from "@mui/material/styles";
 import ErrorBoundary from "./components/errorBoundary/errorBoundary";
 import CssBaseline from "@mui/material/CssBaseline";
 import SkipNavigation from "./components/a11y/SkipNavigation";
-import AdminHeader from "./components/header/AdminHeader";
 import Header from "./components/header/header";
 import { Box } from "@mui/material";
 import HomePath from "./routes/homePath";
-import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 import Footer from "./components/footer";
 import { LoadingSpinner } from "./LoadingSpinner";
 
@@ -46,18 +43,12 @@ const BlogListPage = lazy(() => import("./pages/blog/BlogListPage"));
 
 const BlogPostPage = lazy(() => import("./pages/blog/BlogPostPage"));
 
-const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"));
-
-const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
-
 const THEME_STORAGE_KEY = "vaporjawn-theme-mode";
 
 /**
- * Main Router Component with Conditional Header Rendering
- * Displays AdminHeader for admin routes, regular Header for public routes
+ * Main Router Component
  */
 const Router = () => {
-  const location = useLocation();
 
   // Initialize theme from localStorage or system preference
   const [darkMode, setDarkMode] = useState<boolean>(() => {
@@ -76,12 +67,6 @@ const Router = () => {
 
   const theme = createVaporwaveTheme(darkMode ? "dark" : "light");
 
-  /**
-   * Determine if current route is an admin route
-   * Admin routes include: /admin, /admin/login, /admin/settings, etc.
-   */
-  const isAdminRoute = location.pathname.startsWith("/admin");
-
   // Add smooth theme transition
   useEffect(() => {
     document.documentElement.style.setProperty(
@@ -92,17 +77,11 @@ const Router = () => {
 
   return (
     <PortfolioProvider>
-      <AdminAuthProvider>
         <ThemeProvider theme={theme}>
           <ErrorBoundary>
             <CssBaseline />
             <SkipNavigation />
-            {/* Conditional Header Rendering: AdminHeader for admin routes, regular Header for public routes */}
-            {isAdminRoute ? (
-              <AdminHeader darkMode={darkMode} setDarkMode={setDarkMode} />
-            ) : (
-              <Header darkMode={darkMode} setDarkMode={setDarkMode} />
-            )}
+            <Header darkMode={darkMode} setDarkMode={setDarkMode} />
             <Box
               component="main"
               id="main-content"
@@ -127,16 +106,6 @@ const Router = () => {
                   <Route path="/activity" element={<ActivityPage />} />
                   <Route path="/blog" element={<BlogListPage />} />
                   <Route path="/blog/:slug" element={<BlogPostPage />} />
-                  {/* Admin Routes */}
-                  <Route path="/admin/login" element={<AdminLogin />} />
-                  <Route
-                    path="/admin"
-                    element={
-                      <ProtectedRoute>
-                        <AdminDashboard />
-                      </ProtectedRoute>
-                    }
-                  />
                   {/* Development Routes */}
                   {import.meta.env.MODE === "development" && (
                     <Route path="/dev-test" element={<DevTestPage />} />
@@ -149,7 +118,6 @@ const Router = () => {
             <Footer />
           </ErrorBoundary>
         </ThemeProvider>
-      </AdminAuthProvider>
     </PortfolioProvider>
   );
 };

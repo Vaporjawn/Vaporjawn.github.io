@@ -1,6 +1,5 @@
 // Google Analytics 4 Integration
 // Initialize with your GA4 Measurement ID
-// Also logs analytics to Firebase Firestore for admin dashboard
 export { initGA } from "./initGA";
 export { trackPageView } from "./trackPageView";
 export { trackEvent } from "./trackEvent";

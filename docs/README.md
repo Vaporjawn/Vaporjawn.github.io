@@ -25,12 +25,12 @@ Welcome to the comprehensive documentation for the Vaporjawn.github.io portfolio
 A code-verified, from-first-principles technical reference — re-derived by reading the
 current source tree directly rather than trusting prior notes. Covers the full route
 table, every page and shared component (including dead/unused code), the hooks/contexts/
-utils/Firebase glue layer, build & CI/CD configuration, security posture, and an explicit
+utils glue layer, build & CI/CD configuration, security posture, and an explicit
 "Known Inconsistencies & Housekeeping" section documenting where this repo's own
 documentation (including CLAUDE.md) has drifted from the actual code.
 
 **Last Updated**: 2026-08-01
-**Topics**: Architecture, Routing, Components, Hooks, Firebase, Build Tooling, CI/CD, Security, Technical Debt
+**Topics**: Architecture, Routing, Components, Hooks, Build Tooling, CI/CD, Security, Technical Debt
 
 ---
 

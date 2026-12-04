@@ -26,21 +26,11 @@ const ErrorStatusPage = () => {
         description={content.description}
         actions={[
           { label: "Go Home", to: "/" },
-          ...(content.code === 401 || content.code === 403
-            ? [
-                {
-                  label: "Sign In",
-                  to: "/admin/login",
-                  variant: "outlined" as const,
-                },
-              ]
-            : [
-                {
-                  label: "Try Again",
-                  onClick: () => window.location.reload(),
-                  variant: "outlined" as const,
-                },
-              ]),
+          {
+            label: "Try Again",
+            onClick: () => window.location.reload(),
+            variant: "outlined" as const,
+          },
         ]}
       />
     </>

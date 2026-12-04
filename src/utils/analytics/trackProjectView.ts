@@ -1,8 +1,7 @@
-import { logProjectView as logFirestoreProjectView } from "../../services/analytics";
 import { trackEvent } from "./trackEvent";
 
 /**
- * Records that a project card was viewed, in Google Analytics and in Firestore.
+ * Records that a project card was viewed in Google Analytics.
  *
  * @param projectName - Display name of the project
  */
@@ -13,8 +12,4 @@ export const trackProjectView = (projectName: string): void => {
     label: projectName,
   });
 
-  // Log to Firestore
-  logFirestoreProjectView(projectName).catch((error) => {
-    console.error("[Analytics] Failed to log project view to Firestore:", error);
-  });
 };

@@ -56,14 +56,8 @@ export default defineConfig({
             return "mui-vendor";
           // Animation library
           if (inPackage(["framer-motion"])) return "animation-vendor";
-          // Charting library — used only by admin + activity pages
+          // Charting library — used only by the home stats and activity pages
           if (inPackage(["recharts"])) return "charts-vendor";
-          // Firebase SDK — used only by admin, analytics, blog services
-          if (
-            inPackage(["firebase"]) ||
-            id.includes("/node_modules/@firebase/")
-          )
-            return "firebase-vendor";
           return undefined;
         },
       },

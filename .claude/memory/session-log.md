@@ -478,3 +478,19 @@ merely-cosmetic items): nothing urgent flagged, but the Firestore-rules public-r
 on analytics collections and the `deploy-pages.yml` `npm install`-not-`npm ci` pattern
 are the two items with actual (if currently low) risk if this project ever gets
 security-sensitive or a second contributor.
+
+## 2026-12-03 — Removed Firebase and the admin area
+
+Removed: `src/backend/`, `src/services/` (analytics, blogPostService, imageUploadService),
+`src/pages/admin/`, `pages/AnalyticsDashboard/`, admin auth (`contexts/Admin*`,
+`ProtectedRoute`, `AdminHeader`, `utils/passwordHash`, `scripts/generate-admin-hash.mjs`),
+`firebase.json`, `firestore.rules`, `firestore.indexes.json`, the Firebase/admin docs, the
+`admin-login` e2e spec, the `firebase`, `date-fns` and `@uiw/react-md-editor` dependencies,
+the `firebase-vendor` chunk, the Firebase CSP hosts, and the `VITE_FIREBASE_*` /
+`VITE_ADMIN_PASSWORD_HASH` variables. Trackers in `utils/analytics/` now send to GA4 only.
+The 401/403 error pages no longer link to a sign-in. Reason: Firebase had no credentials
+in production (it threw a config error on every page load), so the dashboard and CMS could
+never work. Blog posts are only the markdown files in `content/blog/`. Recover any removed
+file with `git log --diff-filter=D -- <path>`. `docs/ARCHITECTURE.md` carries a banner
+marking its Firebase/admin sections historical. Verified: `npm run typecheck`, `npm run
+build` (no "firebase" string in `dist/`), vitest.

@@ -1,5 +1,3 @@
-import { logPageView as logFirestorePageView } from "../../services/analytics";
-
 interface PageView {
   page_title: string;
   page_location: string;
@@ -7,7 +5,7 @@ interface PageView {
 }
 
 /**
- * Reports a page view to Google Analytics and mirrors it to Firestore for the admin dashboard.
+ * Reports a page view to Google Analytics.
  *
  * @param pageData - Title, full location and path of the page that was viewed
  */
@@ -21,8 +19,4 @@ export const trackPageView = (pageData: PageView): void => {
     });
   }
 
-  // Log to Firebase Firestore for admin dashboard
-  logFirestorePageView(pageData.page_path, pageData.page_title).catch((error) => {
-    console.error("[Analytics] Failed to log page view to Firestore:", error);
-  });
 };

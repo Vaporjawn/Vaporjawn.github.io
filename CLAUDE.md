@@ -2,8 +2,9 @@
 
 Portfolio site for Victor Williams (@Vaporjawn). React 19 + TypeScript 5.9 (strict) +
 Vite 7, deployed to GitHub Pages at the custom domain `www.vaporjawn.dev` (see `CNAME`).
-Firebase (Firestore + Analytics + Storage — **not** Firebase Hosting) provides
-backend-as-a-service for a small admin analytics dashboard.
+There is no backend: Firebase and the admin dashboard/blog CMS were removed
+(2026-12-03). Analytics are GA4, Hotjar and Sentry only; blog posts are the markdown
+files in `content/blog/`.
 
 **Deeper references, read as needed rather than every session**:
 
@@ -12,7 +13,7 @@ backend-as-a-service for a small admin analytics dashboard.
   doc/code discrepancies), `session-log.md` (append-only dated log — **add an entry
   after any substantive session**).
 - **`docs/ARCHITECTURE.md`** — exhaustive, code-verified technical reference (full route
-  table, every page/component, the full hooks/contexts/utils/Firebase glue layer,
+  table, every page/component, the full hooks/contexts/utils glue layer,
   build/CI/security detail, and an explicit housekeeping section).
 - **`docs/README.md`** — index of historical feature-by-feature docs (implementation
   summaries, bug fixes, planning roadmaps) — useful for "why does this exist"
@@ -45,7 +46,6 @@ npm run check                   # build + format:check + lint + test:cov, in tha
 npx playwright test              # e2e (Chromium only; spins up `npm run preview` first)
 npm run fetch:contribs             # Refresh public/data/contributions.json (needs GITHUB_LOGIN + a token)
 npm run generate:rss                # Regenerate public/rss.xml from content/blog/*.md(x) — NOT wired into CI, manual only
-node scripts/generate-admin-hash.mjs <pw> # Generate a VITE_ADMIN_PASSWORD_HASH value
 ```
 
 **Test runner is Vitest, not Jest** — `jest.config.cjs`/`jest.config.old.cjs`/
@@ -64,7 +64,7 @@ cleaned up. Don't reach for Jest APIs or trust those config files.
 | UI           | MUI v9 (**Grid v2**), Emotion, Framer Motion                                                |
 | Server state | TanStack React Query (`staleTime: 5min`, `retry: 2`)                                        |
 | Forms        | react-hook-form + Yup                                                                       |
-| Backend      | Firebase (Firestore, Analytics, Storage — **no Hosting**)                                   |
+| Backend      | None (static site; GA4 + Hotjar + Sentry for telemetry)                                      |
 | Testing      | Vitest + React Testing Library + jsdom (unit), Playwright/Chromium (e2e, local-only)        |
 | Content      | MDX/Markdown blog posts (`content/blog/`) via gray-matter + remark-gfm + rehype-highlight   |
 | Telemetry    | GA4, Sentry, Hotjar, custom Web Vitals monitoring — all prod-gated, all wired in `main.tsx` |
@@ -77,11 +77,6 @@ cleaned up. Don't reach for Jest APIs or trust those config files.
 ```
 src/
   assets/              # Static images (JPEG/PNG originals + .webp counterparts)
-  backend/
-    firebase/          # Firebase init MODULE (7 files: index/config/initializeApp/
-                        # initializeAnalytics/initializeFirestore/initializeStorage/types)
-                        # — a directory, NOT a single firebase.ts. Dead firebase.ts.old
-                        # sits alongside, unimported.
   components/          # Shared, reusable components (16 subdirs)
     OptimizedImage/    # Lazy-load wrapper with <picture>/WebP support (only used once)
     SEO/               # react-helmet-async wrapper — used by all 13 content pages
@@ -93,12 +88,10 @@ src/
                         # is wired to live useGithubRepos() data via homePage.tsx.
     contact/, socials/ # ContactForm/ContactSection, SocialMedia + icon mapper
     header/, footer/   # Global layout chrome, mounted once in router.tsx
-    errorBoundary/, a11y/, ProtectedRoute/  # Layout-level, mounted once in router.tsx
+    errorBoundary/, a11y/  # Layout-level, mounted once in router.tsx
     illustrations/, testimonials/, Skeleton/, ThemeToggle/  # DEAD CODE — zero imports
                         # anywhere in src/. See .claude/memory/gotchas-and-todos.md.
   contexts/
-    AdminAuthContext.tsx   # Context object + useAdminAuth hook ONLY (no component)
-    AdminAuthProvider.tsx  # Provider component: sessionStorage, 1h session, countdown
     PortfolioContext.tsx   # Static portfolio.json context — NOT "GitHub API data".
                             # Does NOT split into a Provider file (allowed because the
                             # const context object passes allowConstantExport: true).
@@ -109,11 +102,9 @@ src/
   pages/
     home/              # Largest page (26 files): HeroSection,
                         # ChartSection(GitHubStatsChart/CareerTimeline), CallToActionSection
-    admin/             # AdminDashboard + AdminLogin (protected route). No tests.
     blog/              # BlogListPage, BlogPostPage — large monolithic files (~500 lines
                         # each), no sub-component split
     about/ contact/ projects/ resume/ services/ activity/
-    AnalyticsDashboard/ # ORPHANED — no route, no imports anywhere. Distinct from admin/.
     privacy/ terms/ comingSoon/ dev-test/ error/
     projects/data/projectsData.ts  # DEAD CODE (verified 2026-08-10, zero imports) — the
                                      # Projects page actually merges data/portfolio.json's
@@ -127,16 +118,15 @@ src/
                         # useStarredProjects (dev-only). The 4 data-fetching hooks each
                         # hand-roll their own localStorage TTL cache instead of sharing
                         # utils/secureStorage.ts.
-  utils/               # analytics.ts (GA4 + dual-writes to Firestore), hotjar.ts,
+  utils/               # analytics/ (GA4 events), hotjar.ts,
                         # errorTracking.ts (Sentry), performanceMonitoring.ts,
-                        # pwa.ts, passwordHash.ts, secureStorage.ts, blogUtils.ts,
+                        # pwa.ts, secureStorage.ts, blogUtils.ts,
                         # readTimeEstimate.ts, slugify.ts
-  services/analytics/  # Firestore read/write layer consumed by utils/analytics.ts
   router.tsx           # React Router v7 route tree, ALL context providers, theming,
                         # header/footer, ErrorBoundary — most of the "app shell" lives
                         # here, not in main.tsx
   main.tsx             # Bootstrap only: QueryClient, HelmetProvider, BrowserRouter,
-                        # Firebase init + prod-only telemetry init (fires before render)
+                        # prod-only telemetry init (fires before render)
 ```
 
 ---
@@ -144,15 +134,15 @@ src/
 ## App Bootstrap & Routing
 
 **`main.tsx`** provider order: `StrictMode > QueryClientProvider > HelmetProvider >
-BrowserRouter > AnalyticsWrapper (useLocation page-view tracking) > Router`. Firebase
-init and all prod-only telemetry (`initSentry`, `initGA`, `initHotjar`,
+BrowserRouter > AnalyticsWrapper (useLocation page-view tracking) > Router`. All
+prod-only telemetry (`initSentry`, `initGA`, `initHotjar`,
 `initPerformanceMonitoring`, `monitorLongTasks`, `registerServiceWorker`,
 `setupInstallPrompt`) fire at module top-level, before `render()`, gated on
 `import.meta.env.PROD`.
 
 **`router.tsx`** owns the actual route table (all lazy-loaded, one shared
 `<Suspense>`), plus `ThemeProvider`/`CssBaseline`/`ErrorBoundary`/`PortfolioProvider`/
-`AdminAuthProvider`/`Header`(or `AdminHeader`)/`Footer`/`SkipNavigation` — i.e. if
+`Header`/`Footer`/`SkipNavigation` — i.e. if
 you're looking for where a provider or layout piece is mounted, check `router.tsx`
 first, not `main.tsx`.
 
@@ -161,13 +151,10 @@ first, not `main.tsx`.
 | `/`, `/about`, `/resume`, `/services`, `/contact`, `/projects`, `/activity` | Standard content pages                                        |
 | `/blog`, `/blog/:slug`                                                      | List + post detail                                            |
 | `/privacy`, `/terms`, `/coming-soon`                                        | Static/simple pages                                           |
-| `/admin/login`                                                              | Public                                                        |
-| `/admin`                                                                    | Behind `ProtectedRoute` → `useAdminAuth()`                    |
 | `/dev-test`                                                                 | Only registered when `import.meta.env.MODE === "development"` |
 | `*`                                                                         | 404 (`pages/error`)                                           |
 
-Header conditionally swaps to `AdminHeader` when `pathname.startsWith("/admin")`. Dark
-mode is `useState` lifted into `Router`, persisted to `localStorage["vaporjawn-theme-mode"]`.
+Dark mode is `useState` lifted into `Router`, persisted to `localStorage["vaporjawn-theme-mode"]`.
 
 ---
 
@@ -184,7 +171,7 @@ still a `warn`, and `npm run lint --max-warnings 4` means the project tolerates 
 4 warnings project-wide before failing. Don't casually push it to 5.
 
 - **Context pattern**: context object + hook in `*Context.tsx`, provider component in
-  `*Provider.tsx` (this is the norm — `AdminAuthContext`/`AdminAuthProvider` follow it
+  `*Provider.tsx` (the norm; `PortfolioContext`
   strictly; `PortfolioContext` is the one exception, per above).
 - **Utility pattern**: helpers that are not components live in `src/utils/` or alongside
   the file they belong to, never re-exported from a component file.
@@ -288,20 +275,6 @@ both rules. A mutable module-level `let` cannot be shared across files; use a
 `retry: 2`. Use `useQuery` / `useMutation` from `@tanstack/react-query` for any server
 state. `ReactQueryDevtools` is mounted next to the root (tree-shaken in production).
 
-### Firebase
-
-Initialized once in `main.tsx` via `initializeFirebase({ enableAnalytics: true,
-enableOfflinePersistence: true })`, wrapped in try/catch so a Firebase failure doesn't
-crash the app. Lives at **`src/backend/firebase/`** — a 7-file module (`index.ts`
-barrel + `config`/`initializeApp`/`initializeAnalytics`/`initializeFirestore`/
-`initializeStorage`/`types`), not a single `firebase.ts` file. All Firebase imports must
-be subpath imports (`firebase/app`, `firebase/auth`, `firebase/firestore`,
-`firebase/storage`, `firebase/analytics`), never the bare `firebase` package, so the
-`firebase-vendor` Rollup chunk captures them correctly — confirmed followed throughout.
-Firestore is used for admin-dashboard analytics event storage (`src/services/analytics/`
-is the read/write layer); there is **no Firebase Hosting** — GitHub Pages is the actual
-static host.
-
 ### Data layer — watch for duplication
 
 - `src/data/portfolio.json` backs `PortfolioContext` (`personalInfo`/`skills`/
@@ -325,8 +298,7 @@ static host.
 | `react-vendor`     | react, react-dom, react-router-dom                    | Changes rarely; long cache    |
 | `mui-vendor`       | @mui/material, @mui/icons-material                    | Large, stable                 |
 | `animation-vendor` | framer-motion                                         | Medium-sized, stable          |
-| `charts-vendor`    | recharts                                              | Used only in admin + activity |
-| `firebase-vendor`  | firebase/app, /auth, /firestore, /storage, /analytics | Subpath-imported only         |
+| `charts-vendor`    | recharts                                              | Used by home stats + activity |
 
 Chunks above 600 kB trigger a build warning (`chunkSizeWarningLimit: 600`). Vite also
 runs an `enforce: 'pre'` MDX plugin (`@mdx-js/rollup` + `remark-gfm` + `rehype-highlight`)
@@ -349,10 +321,9 @@ so `content/blog/*.mdx` compiles directly, ahead of `@vitejs/plugin-react`.
   `src/pages/resume/resumePage.tsx` (documented PDF-import issue in tests).
 - **Real current count** (2026-08-01, don't trust older "253+"/"236" claims elsewhere):
   ~249 unit/component tests across 34 files, plus 19 separate Playwright e2e tests.
-  `admin/` pages have **no tests**; `header/header.tsx` (the main nav) has no dedicated
-  test file either (only `AdminHeader` does).
+  `header/header.tsx` (the main nav) has no dedicated test file.
 - **e2e** (`e2e/*.spec.ts`, Playwright, Chromium-only): smoke-level coverage of home,
-  blog list, admin-login (wrong-password + redirect, no successful-login test), and 404. Targets the **preview/production build** (`localhost:4173`), not the dev server.
+  blog list, and 404. Targets the **preview/production build** (`localhost:4173`), not the dev server.
   **Not currently run in CI** — local-only today.
 - Run: `npm test -- --run` (one-shot) or `npm run test:watch`.
 
@@ -380,8 +351,7 @@ vestigial (this isn't a published npm package). Full table:
 
 Real production path: GitHub Actions (`deploy-pages.yml`) builds and publishes `dist/`
 to GitHub Pages on every push to `main`. Custom domain `www.vaporjawn.dev` is set via
-`CNAME`. Firebase Hosting is **not** configured (`firebase.json` only configures
-Firestore rules/indexes) — Firebase is backend-as-a-service only.
+`CNAME`. There is no backend and no Firebase.
 
 Cache/CSP rules live in `public/_headers` (CSP allowlist for GA/Sentry/Hotjar/GTM, HSTS,
 X-Frame-Options, per-path cache-control). **`public/_redirects` does not exist** despite
@@ -394,19 +364,7 @@ interpret this file natively.
 ## Security Notes
 
 - All `VITE_` prefixed environment variables are embedded in the client bundle — treat
-  them as public. Firebase Web SDK config values are meant to be public (security is
-  enforced by Firestore rules, not key secrecy).
-- Admin authentication is handled locally via `AdminAuthContext` / `AdminAuthProvider`
-  (SHA-256 hash via `src/utils/passwordHash.ts`, no salt, non-constant-time compare,
-  `sessionStorage`-backed, 1-hour hardcoded session with a live countdown in
-  `AdminHeader`). This is intentionally lightweight — it protects draft content, not
-  sensitive data. Generate a hash with `node scripts/generate-admin-hash.mjs <password>`.
-- **Firestore rules gap, documented in-file**: `analytics_pageViews`/`analytics_events`/
-  `analytics_sessions` are publicly _readable_ by design today (writes are
-  shape-validated + recency-gated, but reads have no auth check) — protection is
-  currently only the client-side `AdminAuthContext` gate on the dashboard UI, not
-  server-side rules. A TODO for real Firebase Auth + RBAC exists in `firestore.rules`
-  itself.
+  them as public.
 - **Never commit** `.env` files containing real credentials.
 - Full policy: `SECURITY.md` (note: its "236 tests passing" / Dec 2024 footer is stale).
 
@@ -416,7 +374,6 @@ interpret this file natively.
 
 A few high-signal ones, since they're easy to trust wrongly:
 
-- `src/backend/firebase.ts` (older docs) → actually `src/backend/firebase/` (directory).
 - `public/_redirects` (older docs) → does not exist.
 - "253+ tests" / "236 tests passing" → real count ~249 unit + 19 e2e ≈ 268.
 - "React Router v6" (older docs) → actually `react-router-dom@^7`.
@@ -426,7 +383,7 @@ A few high-signal ones, since they're easy to trust wrongly:
 
 Dead code with zero import sites anywhere in `src/`: `components/illustrations/*`,
 `components/testimonials/TestimonialsCarousel.tsx`, `components/Skeleton/SkeletonLoader.tsx`,
-`components/ThemeToggle/ThemeToggle.tsx`, and the whole `pages/AnalyticsDashboard/` page.
+`components/ThemeToggle/ThemeToggle.tsx`.
 None of it is broken, it's just unreachable — see the memory file before deleting or
 reviving any of it. Also `pages/projects/data/projectsData.ts` (12 hand-written project
 entries) — the live `/projects` page is powered entirely by `usePortfolioData`

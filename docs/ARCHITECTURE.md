@@ -14,12 +14,20 @@ reading the source directly rather than trusting prior notes. Where it disagrees
 
 ---
 
+> **2026-12-03 — Firebase and the admin area were removed.** Everything below that
+> describes `src/backend/firebase/`, `src/services/` (analytics, blogPostService,
+> imageUploadService), `/admin` and `/admin/login`, `AdminAuthContext`/`AdminAuthProvider`,
+> `ProtectedRoute`, `AdminHeader`, `utils/passwordHash`, `pages/AnalyticsDashboard`,
+> the `firebase-vendor` chunk, the Firestore rules, the `VITE_FIREBASE_*` and
+> `VITE_ADMIN_PASSWORD_HASH` variables and the `admin-login` e2e spec is **historical**:
+> that code no longer exists. Analytics are now GA4 + Hotjar + Sentry only, and blog
+> posts come solely from `content/blog/`. `CLAUDE.md` is the current summary; recover
+> any removed file with `git log --diff-filter=D -- <path>`.
+
 ## 1. Stack & High-Level Shape
 
 React 19 + TypeScript 5.9 (strict) + Vite 7, deployed as a static site to GitHub Pages
-under the custom domain `vaporjawn.dev`. Firebase (Firestore + Analytics + Storage,
-**not** Firebase Hosting) provides backend-as-a-service for a small admin analytics
-dashboard and blog post storage. MUI v7 (Grid v2) is the component library, Framer
+under the custom domain `vaporjawn.dev`. There is no backend (Firebase was removed). MUI v7 (Grid v2) is the component library, Framer
 Motion for animation, React Query for server state, React Router v7 for routing,
 React Hook Form + Yup for forms, MDX for blog content.
 
