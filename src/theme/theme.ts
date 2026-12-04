@@ -20,6 +20,16 @@ declare module "@mui/material/styles" {
       green: string;
       /** Purple for text and icons on the current surface (lightened in dark mode, 4.5:1 or better). */
       accentText: string;
+      /** Pink for text on the current surface: the neon pink in dark mode, a deeper pink (4.5:1 or better) in light mode. */
+      pinkText: string;
+      /** Cyan-blue for text on the current surface: neon in dark mode, a deeper blue (4.5:1 or better) in light mode. */
+      cyanText: string;
+      /** Bright cyan for text on the current surface: neon in dark mode, a deep teal (4.5:1 or better) in light mode. */
+      greenText: string;
+      /** Cool gradient for clipped-text headings (green, cyan, pink in dark mode; deeper stops that each reach 3:1 in light mode). */
+      textGradient: string;
+      /** Warm gradient for clipped-text headings (pink to purple; the pink stop is deepened in light mode). */
+      warmTextGradient: string;
       gradient: {
         primary: string;
         secondary: string;
@@ -36,6 +46,16 @@ declare module "@mui/material/styles" {
       green: string;
       /** Purple for text and icons on the current surface (lightened in dark mode, 4.5:1 or better). */
       accentText: string;
+      /** Pink for text on the current surface: the neon pink in dark mode, a deeper pink (4.5:1 or better) in light mode. */
+      pinkText: string;
+      /** Cyan-blue for text on the current surface: neon in dark mode, a deeper blue (4.5:1 or better) in light mode. */
+      cyanText: string;
+      /** Bright cyan for text on the current surface: neon in dark mode, a deep teal (4.5:1 or better) in light mode. */
+      greenText: string;
+      /** Cool gradient for clipped-text headings (green, cyan, pink in dark mode; deeper stops that each reach 3:1 in light mode). */
+      textGradient: string;
+      /** Warm gradient for clipped-text headings (pink to purple; the pink stop is deepened in light mode). */
+      warmTextGradient: string;
       gradient: {
         primary: string;
         secondary: string;
@@ -108,6 +128,17 @@ const createVaporwaveTheme = (mode: "light" | "dark"): Theme => {
         green: VaporwaveGreen,
         // #9600FF is 3.5:1 on the dark page and 3.0:1 on dark paper, so text uses a lightened purple there.
         accentText: isDark ? "#ca7fff" : VaporwavePurple, // #ca7fff = purple lightened 50%
+        // Light mode swaps the neon text colours for deeper ones; every value reaches 4.5:1 on both
+        // #f5f5f5 and #fff (checked in theme.test.ts).
+        pinkText: isDark ? VaporwavePink : "#b3007f",
+        cyanText: isDark ? VaporwaveBlueGreen : "#0069a8",
+        greenText: isDark ? VaporwaveGreen : "#006a85",
+        textGradient: isDark
+          ? `linear-gradient(45deg, ${VaporwaveGreen}, ${VaporwaveBlueGreen}, ${VaporwavePink})`
+          : `linear-gradient(45deg, #0069a8, ${VaporwavePurple}, #b3007f)`,
+        warmTextGradient: isDark
+          ? `linear-gradient(45deg, ${VaporwavePink}, ${VaporwavePurple})`
+          : `linear-gradient(45deg, #b3007f, ${VaporwavePurple})`,
         gradient: {
           primary: `linear-gradient(135deg, ${VaporwaveBlue}, ${VaporwavePurple}, ${VaporwavePink})`,
           secondary: `linear-gradient(45deg, ${VaporwaveGreen}, ${VaporwaveBlueGreen})`,

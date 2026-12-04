@@ -51,7 +51,16 @@ export const NpmSection: React.FC<NpmSectionProps> = ({
       sx={{
         p: { xs: 2, md: 4 },
         borderRadius: 4,
-        background: `linear-gradient(135deg, ${alpha(theme.palette.text.primary, 0.035)}, ${alpha(theme.palette.text.primary, 0.02)})`,
+        // Light mode uses the same white card as the rest of the site (hairline border, soft shadow)
+        // instead of a translucent grey wash with a heavy dark-mode shadow.
+        background:
+          theme.palette.mode === "dark"
+            ? `linear-gradient(135deg, ${alpha(theme.palette.text.primary, 0.035)}, ${alpha(theme.palette.text.primary, 0.02)})`
+            : theme.palette.background.paper,
+        ...(theme.palette.mode === "light" && {
+          border: `1px solid ${theme.palette.divider}`,
+          boxShadow: "0 1px 2px rgba(26,26,46,0.06), 0 4px 16px rgba(26,26,46,0.06)",
+        }),
         backdropFilter: "blur(10px)",
       }}
     >

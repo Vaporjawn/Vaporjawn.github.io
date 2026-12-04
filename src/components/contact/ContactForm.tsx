@@ -487,7 +487,7 @@ const ContactForm: React.FC = () => {
               minHeight: "56px",
               fontSize: "1.1rem",
               fontWeight: 600,
-              background: `linear-gradient(135deg, ${theme.palette.vaporwave.purple} 0%, ${theme.palette.vaporwave.pink} 50%, ${theme.palette.vaporwave.blue} 100%)`,
+              background: `linear-gradient(135deg, ${theme.palette.vaporwave.purple} 0%, ${theme.palette.vaporwave.pinkText} 50%, ${theme.palette.vaporwave.blue} 100%)`,
               boxShadow: `0 4px 12px ${alpha(theme.palette.vaporwave.purple, 0.3)}`,
               transition: "all 0.3s ease",
               position: "relative",
@@ -495,7 +495,7 @@ const ContactForm: React.FC = () => {
               "&:hover": {
                 transform: "translateY(-2px)",
                 boxShadow: `0 8px 20px ${alpha(theme.palette.vaporwave.purple, 0.5)}`,
-                background: `linear-gradient(135deg, ${theme.palette.vaporwave.purple} 0%, ${theme.palette.vaporwave.pink} 50%, ${theme.palette.vaporwave.blueGreen} 100%)`,
+                background: `linear-gradient(135deg, ${theme.palette.vaporwave.purple} 0%, ${theme.palette.vaporwave.pinkText} 50%, ${theme.palette.vaporwave.blueGreen} 100%)`,
               },
               "&:active": {
                 transform: "translateY(0)",
@@ -546,7 +546,7 @@ const ContactForm: React.FC = () => {
               borderBottom: `2px solid ${alpha(theme.palette.vaporwave.blueGreen, 0.3)}`,
               transition: "all 0.3s ease",
               "&:hover": {
-                color: theme.palette.vaporwave.pink,
+                color: theme.palette.vaporwave.pinkText,
                 borderBottomColor: theme.palette.vaporwave.pink,
               },
             }}

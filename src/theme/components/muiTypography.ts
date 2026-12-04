@@ -9,6 +9,9 @@ import {
 /** Light-mode secondary blue; keep in sync with `secondary.main` in theme.ts. */
 const LIGHT_MODE_BLUE = "#0069a8";
 
+/** Light-mode pink for text; keep in sync with `vaporwave.pinkText` in theme.ts (5.98:1 on #f5f5f5). */
+const LIGHT_MODE_PINK = "#b3007f";
+
 /**
  * Gradient headings (h1, h2).
  *
@@ -30,7 +33,7 @@ export const muiTypography = (
         // deeper blue (5.4:1) and drops the glow, which only muddies dark text.
         background: isDark
           ? `linear-gradient(45deg, ${VaporwaveGreen}, ${VaporwaveBlueGreen}, ${VaporwavePink})`
-          : `linear-gradient(45deg, ${LIGHT_MODE_BLUE}, ${VaporwavePurple}, ${VaporwavePink})`,
+          : `linear-gradient(45deg, ${LIGHT_MODE_BLUE}, ${VaporwavePurple}, ${LIGHT_MODE_PINK})`,
         backgroundClip: "text",
         WebkitBackgroundClip: "text",
         WebkitTextFillColor: "transparent",
@@ -46,7 +49,9 @@ export const muiTypography = (
     h2: {
       color: isDark ? VaporwavePink : VaporwavePurple,
       "@supports (background-clip: text) or (-webkit-background-clip: text)": {
-        background: `linear-gradient(45deg, ${VaporwavePink}, ${VaporwavePurple})`,
+        background: isDark
+          ? `linear-gradient(45deg, ${VaporwavePink}, ${VaporwavePurple})`
+          : `linear-gradient(45deg, ${LIGHT_MODE_PINK}, ${VaporwavePurple})`,
         backgroundClip: "text",
         WebkitBackgroundClip: "text",
         WebkitTextFillColor: "transparent",

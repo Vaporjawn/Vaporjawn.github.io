@@ -30,7 +30,7 @@ const FeaturedToggle: React.FC<FeaturedToggleProps> = ({
           role="img"
           aria-label={`${projectTitle} is a featured project`}
           fontSize="small"
-          sx={{ color: (theme) => theme.palette.vaporwave.pink, m: 0.5 }}
+          sx={{ color: (theme) => theme.palette.vaporwave.pinkText, m: 0.5 }}
         />
       </Tooltip>
     );
@@ -51,7 +51,7 @@ const FeaturedToggle: React.FC<FeaturedToggleProps> = ({
             featured
               ? theme.palette.vaporwave.pink
               : theme.palette.text.secondary,
-          "&:hover": { color: (theme) => theme.palette.vaporwave.pink },
+          "&:hover": { color: (theme) => theme.palette.vaporwave.pinkText },
           "&:focus-visible": {
             outline: "2px solid currentColor",
             outlineOffset: 2,

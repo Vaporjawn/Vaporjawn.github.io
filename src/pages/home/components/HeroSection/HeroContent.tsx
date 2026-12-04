@@ -117,7 +117,7 @@ export const HeroContent: React.FC<HeroContentProps> = ({
             color:
               theme.palette.mode === "dark"
                 ? theme.palette.grey[200]
-                : theme.palette.text.secondary,
+                : theme.palette.text.primary,
             // The full bio runs ~450 characters — plenty of room on desktop,
             // but on the narrowest phones (≲340px) it wraps to 12-13 lines
             // and single-handedly pushes the social links below the first

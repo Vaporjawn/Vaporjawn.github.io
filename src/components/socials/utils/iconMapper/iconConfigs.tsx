@@ -13,6 +13,7 @@ import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import { styled } from "@mui/material/styles";
 import React from "react";
 import { iconSizeRem } from "./iconSizeRem";
+import { getBrandColor } from "../../../../data/socialBrandColors";
 
 /**
  * Styled raster/vector image element for imported brand assets
@@ -81,8 +82,18 @@ export const iconConfigs: IconConfig = {
   bluesky: (_, __, label) => <ImgIcon src={BlueskyIcon} alt={label} />,
   npm: (_, __, label) => <ImgIcon src={NpmLogo} alt={label} />,
   devpost: (_, __, label) => <ImgIcon src={DevpostLogo} alt={label} />,
-  buymeacoffee: (_, __, label) => (
-    <ImgIcon src={BuyMeACoffeeLogo} alt={label} />
+  buymeacoffee: (color, _, label) => (
+    <ImgIcon
+      src={BuyMeACoffeeLogo}
+      alt={label}
+      // The logo is brand yellow, which vanishes on the light page. Where the mode's colour is not
+      // the brand yellow (light mode), give the artwork a thin dark outline instead of recolouring it.
+      style={
+        color === getBrandColor("buymeacoffee", "dark")
+          ? undefined
+          : { filter: `drop-shadow(0 0 1px ${color}) drop-shadow(0 0 1px ${color})` }
+      }
+    />
   ),
   calendly: (color) => (
     <CalendarMonthIcon style={{ fontSize: iconSizeRem, color }} />

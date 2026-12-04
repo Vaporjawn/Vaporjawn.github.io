@@ -84,7 +84,10 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({
         sx={{
           mb: 2,
           fontWeight: "bold",
-          background: `linear-gradient(45deg, ${VaporwaveBlue}, ${VaporwaveGreen})`,
+          background:
+    theme.palette.mode === "dark"
+      ? `linear-gradient(45deg, ${VaporwaveBlue}, ${VaporwaveGreen})`
+      : theme.palette.vaporwave.textGradient,
           backgroundClip: "text",
           WebkitBackgroundClip: "text",
           WebkitTextFillColor: "transparent",
@@ -119,7 +122,7 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({
           href={`mailto:${email}`}
           startIcon={<EmailIcon />}
           sx={{
-            background: `linear-gradient(45deg, ${VaporwaveBlue}, ${VaporwavePink})`,
+            background: `linear-gradient(45deg, ${VaporwaveBlue}, ${theme.palette.vaporwave.pinkText})`,
             color: "#fff",
             fontWeight: "bold",
             px: 4,
@@ -128,7 +131,7 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({
             boxShadow: `0 4px 20px ${VaporwaveBlue}30`,
             transition: "all 0.3s ease",
             "&:hover": {
-              background: `linear-gradient(45deg, ${VaporwavePink}, ${VaporwaveBlue})`,
+              background: `linear-gradient(45deg, ${theme.palette.vaporwave.pinkText}, ${VaporwaveBlue})`,
               boxShadow: `0 6px 30px ${VaporwavePink}40`,
               transform: "translateY(-2px)",
             },
@@ -143,8 +146,8 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({
           onClick={onScheduleClick}
           startIcon={<EventIcon />}
           sx={{
-            borderColor: VaporwaveGreen,
-            color: VaporwaveGreen,
+            borderColor: theme.palette.vaporwave.greenText,
+            color: theme.palette.vaporwave.greenText,
             fontWeight: "bold",
             px: 4,
             py: 1.5,
@@ -152,7 +155,7 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({
             borderWidth: 2,
             transition: "all 0.3s ease",
             "&:hover": {
-              borderColor: VaporwaveGreen,
+              borderColor: theme.palette.vaporwave.greenText,
               borderWidth: 2,
               background: `${VaporwaveGreen}10`,
               transform: "translateY(-2px)",

@@ -91,7 +91,7 @@ const TECH_BADGES: TechBadge[] = [
   },
   {
     label: "Swift",
-    background: "#d93f1f",
+    background: "#c9381a", // white text: 5.0:1
     color: "#fff",
     href: githubSearchUrl("language:Swift"),
   },
@@ -216,9 +216,9 @@ export const AboutBioSection: React.FC<AboutBioSectionProps> = ({
           background: `linear-gradient(90deg, ${VaporwavePink}, ${VaporwavePurple}, ${VaporwaveBlueGreen})`,
         },
         "& a:not(.MuiChip-root)": {
-          color: VaporwavePink,
+          color: theme.palette.vaporwave.pinkText,
           textDecorationColor: `${VaporwavePink}80`,
-          "&:hover": { color: VaporwaveBlueGreen },
+          "&:hover": { color: theme.palette.vaporwave.cyanText },
         },
       }}
     >
@@ -230,7 +230,10 @@ export const AboutBioSection: React.FC<AboutBioSectionProps> = ({
             fontWeight: 700,
             mb: 3,
             fontSize: "clamp(1.75rem, 4vw, 3rem)",
-            background: `linear-gradient(45deg, ${VaporwavePink}, ${VaporwavePurple}, ${VaporwaveBlueGreen})`,
+            background:
+    theme.palette.mode === "dark"
+      ? `linear-gradient(45deg, ${VaporwavePink}, ${VaporwavePurple}, ${VaporwaveBlueGreen})`
+      : theme.palette.vaporwave.textGradient,
             WebkitBackgroundClip: "text",
             backgroundClip: "text",
             color: "transparent",

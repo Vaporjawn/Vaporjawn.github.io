@@ -8,17 +8,18 @@ import type { LegendItem } from "./types";
 
 /**
  * Color palette for commit graph lanes
- * Provides distinct colors for different repositories/lanes
+ * Provides distinct colors for different repositories/lanes. Every colour reaches 4.5:1 with white
+ * or near-black text (checked in readableOn.test.ts), because the event pills use it as their fill.
  */
 export const PALETTE = [
   "#14b8a6", // teal
-  "#6366f1", // indigo
+  "#4f46e5", // indigo
   "#f59e0b", // amber
-  "#ec4899", // pink
+  "#db2777", // pink
   "#0ea5e9", // sky
   "#84cc16", // lime
-  "#f43f5e", // rose
-  "#8b5cf6", // violet
+  "#e11d48", // rose
+  "#7c3aed", // violet
 ];
 
 /**

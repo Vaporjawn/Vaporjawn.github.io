@@ -530,3 +530,20 @@ icons. Gotchas: (1) **this theme overrides MUI's breakpoints (sm 640, md 768, lg
 `transform` instead. (4) White text on the pink end of the gradient was 3.5:1; a 20% dark layer gives
 5.0+ (measured from rendered pixels at 7 widths/modes). (5) Pre-existing: all 24 "About stays centered"
 e2e tests fail at HEAD (clipped chips, small links in `main`), unrelated to the header.
+
+## 2026-12-04 - Light-mode improvements (8 suggestions implemented)
+Measured with a rendered-pixel contrast scan of 10 routes in light mode: 89 text elements below WCAG AA
+before, none on a solid background after (`e2e/light-contrast.spec.ts` is the guard; its helper
+`e2e/helpers/findLowContrastText.ts` skips header/footer and anything over a photo or gradient fill).
+Theme: `palette.vaporwave.pinkText/cyanText/greenText` (neon in dark mode, deeper in light, 4.5:1 on both
+surfaces) and `textGradient`/`warmTextGradient` (light stops each 3:1+); `MuiButton` contained ends on a deeper
+pink in light mode (white label was 3.5:1). Data colours: language labels and activity lane names use
+`text.primary` with a swatch/underline, event pills use `activity/utils/readableOn`, `PALETTE` darkened so every
+fill reaches 4.5:1 with white or near-black, status chip uses `warning.contrastText`. Brand colours: Buy Me a
+Coffee and Twitter have darker light-mode values, the coffee logo gets a thin outline in light mode.
+Surfaces: contact and blog light backgrounds are the flat page colour, activity cards are white with a hairline
+border and soft shadow. Hero light overlay is 0.80/0.86 white and body text is `text.primary`. Footer stays a
+dark band in both modes on purpose (option "keep dark" from the suggestions; its links pass on that surface).
+Gotchas: (1) in light mode `MuiTypography` h1/h2 gradients must not use the neon cyan/pink stops; (2) a
+white-on-gradient button needs the gradient's own stops measured (my first scan only looked at the ancestor);
+(3) the About tests (`AboutBioSection`, `aboutPage` "email button") fail at HEAD and are unrelated.

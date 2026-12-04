@@ -33,7 +33,10 @@ const StyledPaper = styled(Paper)(({ theme }) => ({
 const SectionTitle = styled(Typography)<{ component?: React.ElementType }>(({ theme }) => ({
   fontWeight: 700,
   marginBottom: theme.spacing(2),
-  background: `linear-gradient(45deg, ${theme.palette.vaporwave.pink}, ${theme.palette.vaporwave.purple})`,
+  background:
+    theme.palette.mode === "dark"
+      ? `linear-gradient(45deg, ${theme.palette.vaporwave.pink}, ${theme.palette.vaporwave.purple})`
+      : theme.palette.vaporwave.warmTextGradient,
   backgroundClip: "text",
   WebkitBackgroundClip: "text",
   WebkitTextFillColor: "transparent",
@@ -65,7 +68,7 @@ const ImportantNotice = styled(Alert)(({ theme }) => ({
   background: `linear-gradient(135deg, ${theme.palette.vaporwave.purple}20, ${theme.palette.vaporwave.pink}20)`,
   border: `1px solid ${theme.palette.vaporwave.pink}50`,
   "& .MuiAlert-icon": {
-    color: theme.palette.vaporwave.pink,
+    color: theme.palette.vaporwave.pinkText,
   },
 }));
 
@@ -587,7 +590,7 @@ const TermsOfService: React.FC = () => {
               <ListItemText
                 primary="Email"
                 secondary={
-                  <Link href="mailto:victor.williams.dev@gmail.com" sx={{ color: theme.palette.vaporwave.pink }}>
+                  <Link href="mailto:victor.williams.dev@gmail.com" sx={{ color: theme.palette.vaporwave.pinkText }}>
                     victor.williams.dev@gmail.com
                   </Link>
                 }
@@ -597,7 +600,7 @@ const TermsOfService: React.FC = () => {
               <ListItemText
                 primary="Consultation"
                 secondary={
-                  <Link component={RouterLink} to="/contact" sx={{ color: theme.palette.vaporwave.pink }}>
+                  <Link component={RouterLink} to="/contact" sx={{ color: theme.palette.vaporwave.pinkText }}>
                     Schedule a call
                   </Link>
                 }
@@ -625,7 +628,7 @@ const TermsOfService: React.FC = () => {
               component={RouterLink}
               to="/contact"
               sx={{
-                color: theme.palette.vaporwave.pink,
+                color: theme.palette.vaporwave.pinkText,
                 textDecoration: "none",
                 fontWeight: 600,
                 padding: theme.spacing(1, 2),

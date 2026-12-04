@@ -90,7 +90,7 @@ const ContactPage: React.FC = () => {
           background:
             theme.palette.mode === "dark"
               ? `linear-gradient(135deg, ${VaporwaveBlue}15, ${VaporwavePurple}15, ${VaporwavePink}10)`
-              : `linear-gradient(135deg, ${VaporwaveBlue}08, ${VaporwavePurple}08, ${VaporwavePink}05)`,
+              : "transparent", // light mode sits on the same flat page colour as every other page
           position: "relative",
           overflow: "hidden",
         }}
@@ -103,9 +103,14 @@ const ContactPage: React.FC = () => {
             left: 0,
             right: 0,
             bottom: 0,
-            background: `radial-gradient(circle at 20% 20%, ${VaporwavePink}20 0%, transparent 50%),
+            // Light mode keeps the glows but at about a third of the strength so the page still reads as the flat page colour.
+            background: theme.palette.mode === "dark"
+              ? `radial-gradient(circle at 20% 20%, ${VaporwavePink}20 0%, transparent 50%),
                         radial-gradient(circle at 80% 80%, ${VaporwaveBlue}20 0%, transparent 50%),
-                        radial-gradient(circle at 40% 60%, ${VaporwavePurple}15 0%, transparent 50%)`,
+                        radial-gradient(circle at 40% 60%, ${VaporwavePurple}15 0%, transparent 50%)`
+              : `radial-gradient(circle at 20% 20%, ${VaporwavePink}08 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, ${VaporwaveBlue}08 0%, transparent 50%),
+                        radial-gradient(circle at 40% 60%, ${VaporwavePurple}06 0%, transparent 50%)`,
             zIndex: 0,
           }}
         />

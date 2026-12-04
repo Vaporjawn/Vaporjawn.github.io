@@ -46,8 +46,8 @@ describe("createParallaxBackground", () => {
       isDark: false,
     });
 
-    expect(result).toContain("rgba(255,255,255,0.62)");
-    expect(result).toContain("rgba(250,250,255,0.70)");
+    expect(result).toContain("rgba(255,255,255,0.80)");
+    expect(result).toContain("rgba(250,250,255,0.86)");
   });
 
   it("includes skyline layer when provided", () => {
@@ -160,7 +160,7 @@ describe("useParallaxBackground", () => {
       { wrapper: lightWrapper }
     );
 
-    expect(lightResult.current).toContain("rgba(255,255,255,0.62)");
+    expect(lightResult.current).toContain("rgba(255,255,255,0.80)");
   });
 
   it("includes skyline when path provided", () => {

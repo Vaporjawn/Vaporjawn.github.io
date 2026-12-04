@@ -18,7 +18,7 @@ import {
   RADIUS_BRANCH,
   RADIUS_TRUNK,
 } from "./constants";
-import { colorForLane } from "./utils";
+import { colorForLane, readableOn } from "./utils";
 
 /**
  * Draws GitHub activity events as a commit-style graph with one lane per repository, a trunk lane, tooltips and an accessible text list.
@@ -95,7 +95,7 @@ export const CommitGraph: React.FC<CommitGraphProps> = ({
         {lanes.map(l => {
           const isTrunk = l.label === "GitHub";
           return (
-            <Box key={l.label} sx={{ width: LANE_WIDTH, mr: 3, textAlign: "center", fontSize: 10, color: l.color, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", fontWeight: isTrunk ? 700 : 500, position: "relative", "&:after": isTrunk ? { content: "\"trunk\"", position: "absolute", left: 0, right: 0, top: "100%", fontSize: 8, letterSpacing: 0.5, opacity: 0.55 } : undefined }} title={l.label.split("/").pop()}>
+            <Box key={l.label} sx={{ width: LANE_WIDTH, mr: 3, textAlign: "center", fontSize: 10, color: "text.primary", borderBottom: `2px solid ${l.color}`, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", fontWeight: isTrunk ? 700 : 500, position: "relative", "&:after": isTrunk ? { content: "\"trunk\"", position: "absolute", left: 0, right: 0, top: "100%", fontSize: 8, letterSpacing: 0.5, opacity: 0.55 } : undefined }} title={l.label.split("/").pop()}>
               {l.label === "GitHub" ? "GitHub" : l.label.split("/").pop()}
             </Box>
           );
@@ -151,7 +151,7 @@ export const CommitGraph: React.FC<CommitGraphProps> = ({
               )}
               {/* Branch or trunk event node */}
               <Tooltip title={`${r.evt.message}\n${humanKind} • ${(r.evt.repo || r.evt.lane || "GitHub")}`}>
-                <Box component={r.evt.url ? "a" : "div"} href={r.evt.url} target={r.evt.url ? "_blank" : undefined} rel={r.evt.url ? "noopener noreferrer" : undefined} aria-label={`${humanKind} event in ${(r.evt.repo || r.evt.lane || "GitHub")} : ${r.evt.message}`} aria-describedby={legendId} tabIndex={0} sx={{ position: "absolute", left: laneX - (isTrunkEvent ? RADIUS_TRUNK : RADIUS_BRANCH), top: yCenter - (isTrunkEvent ? RADIUS_TRUNK : RADIUS_BRANCH), width: isTrunkEvent ? NODE_SIZE_TRUNK : NODE_SIZE_BRANCH, height: isTrunkEvent ? NODE_SIZE_TRUNK : NODE_SIZE_BRANCH, borderRadius: "50%", backgroundColor: isTrunkEvent ? theme.palette.primary.main : (lane?.color || theme.palette.secondary.main), color: theme.palette.getContrastText(isTrunkEvent ? theme.palette.primary.main : (lane?.color || theme.palette.secondary.main)), fontSize: isTrunkEvent ? 9 : 12, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none", boxShadow: (t) => `0 0 0 2px ${t.palette.background.default}, 0 3px 6px rgba(0,0,0,0.45)`, transition: "transform .15s, box-shadow .15s", "&:hover": { transform: "scale(1.15)" }, "&:focus-visible": { outline: "2px solid #fff", outlineOffset: 3, transform: "scale(1.15)" } }}>
+                <Box component={r.evt.url ? "a" : "div"} href={r.evt.url} target={r.evt.url ? "_blank" : undefined} rel={r.evt.url ? "noopener noreferrer" : undefined} aria-label={`${humanKind} event in ${(r.evt.repo || r.evt.lane || "GitHub")} : ${r.evt.message}`} aria-describedby={legendId} tabIndex={0} sx={{ position: "absolute", left: laneX - (isTrunkEvent ? RADIUS_TRUNK : RADIUS_BRANCH), top: yCenter - (isTrunkEvent ? RADIUS_TRUNK : RADIUS_BRANCH), width: isTrunkEvent ? NODE_SIZE_TRUNK : NODE_SIZE_BRANCH, height: isTrunkEvent ? NODE_SIZE_TRUNK : NODE_SIZE_BRANCH, borderRadius: "50%", backgroundColor: isTrunkEvent ? theme.palette.primary.main : (lane?.color || theme.palette.secondary.main), color: readableOn(isTrunkEvent ? theme.palette.primary.main : (lane?.color || theme.palette.secondary.main)), fontSize: isTrunkEvent ? 9 : 12, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none", boxShadow: (t) => `0 0 0 2px ${t.palette.background.default}, 0 3px 6px rgba(0,0,0,0.45)`, transition: "transform .15s, box-shadow .15s", "&:hover": { transform: "scale(1.15)" }, "&:focus-visible": { outline: "2px solid #fff", outlineOffset: 3, transform: "scale(1.15)" } }}>
                   {kindGlyph}
                 </Box>
               </Tooltip>

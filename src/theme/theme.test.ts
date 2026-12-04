@@ -58,6 +58,35 @@ describe.each(modes)("vaporwave theme (%s)", (mode) => {
     expect(contrast(hover, theme.palette.background.paper)).toBeGreaterThanOrEqual(4.5);
   });
 
+  it.each(["pinkText", "cyanText", "greenText"] as const)(
+    "%s reaches 4.5:1 on the page and paper surfaces in light mode",
+    (key) => {
+      if (mode !== "light") return;
+      const value = theme.palette.vaporwave[key];
+      expect(contrast(value, theme.palette.background.default)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(value, theme.palette.background.paper)).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+
+  it("keeps the neon text colours in dark mode", () => {
+    if (mode !== "dark") return;
+    expect(theme.palette.vaporwave.pinkText).toBe(theme.palette.vaporwave.pink);
+    expect(theme.palette.vaporwave.cyanText).toBe(theme.palette.vaporwave.blueGreen);
+    expect(theme.palette.vaporwave.greenText).toBe(theme.palette.vaporwave.green);
+  });
+
+  it("light-mode text gradients keep every stop at 3:1 or better on the page", () => {
+    if (mode !== "light") return;
+    const { textGradient, warmTextGradient } = theme.palette.vaporwave;
+    for (const gradient of [textGradient, warmTextGradient]) {
+      const stops = gradient.match(/#[0-9a-f]{6}/gi) ?? [];
+      expect(stops.length).toBeGreaterThanOrEqual(2);
+      for (const stop of stops) {
+        expect(contrast(stop, theme.palette.background.default)).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
   it("styles every component the app uses", () => {
     const expected = [
       "MuiAlert",

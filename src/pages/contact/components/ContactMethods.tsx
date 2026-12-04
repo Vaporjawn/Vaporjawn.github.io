@@ -27,6 +27,7 @@ import {
 import { Launch as LaunchIcon } from "@mui/icons-material";
 
 import type { ContactMethod } from "../types";
+import { readableMethodColor } from "../utils/readableMethodColor";
 
 /**
  * Props interface for ContactMethods component
@@ -96,7 +97,10 @@ export const ContactMethods: React.FC<ContactMethodsProps> = ({
             textAlign: "center",
             mb: 2,
             fontWeight: "bold",
-            background: `linear-gradient(45deg, ${VaporwaveBlue}, ${VaporwaveGreen})`,
+            background:
+    theme.palette.mode === "dark"
+      ? `linear-gradient(45deg, ${VaporwaveBlue}, ${VaporwaveGreen})`
+      : theme.palette.vaporwave.textGradient,
             backgroundClip: "text",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
@@ -244,7 +248,7 @@ export const ContactMethods: React.FC<ContactMethodsProps> = ({
                     endIcon={<LaunchIcon sx={{ fontSize: 16 }} />}
                     sx={{
                       borderColor: `${method.color}60`,
-                      color: method.color,
+                      color: readableMethodColor(theme, method.color),
                       fontWeight: "600",
                       px: 2.5,
                       py: 1.5,

@@ -32,7 +32,10 @@ const StyledPaper = styled(Paper)(({ theme }) => ({
 const SectionTitle = styled(Typography)<{ component?: React.ElementType }>(({ theme }) => ({
   fontWeight: 700,
   marginBottom: theme.spacing(2),
-  background: `linear-gradient(45deg, ${theme.palette.vaporwave.pink}, ${theme.palette.vaporwave.purple})`,
+  background:
+    theme.palette.mode === "dark"
+      ? `linear-gradient(45deg, ${theme.palette.vaporwave.pink}, ${theme.palette.vaporwave.purple})`
+      : theme.palette.vaporwave.warmTextGradient,
   backgroundClip: "text",
   WebkitBackgroundClip: "text",
   WebkitTextFillColor: "transparent",
@@ -259,7 +262,7 @@ const PrivacyPolicy: React.FC = () => {
           <Typography variant="body1" sx={{ mb: 2 }}>
             I may use Google Analytics or similar services to track website usage and performance.
           </Typography>
-          <Link href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" sx={{ color: theme.palette.vaporwave.pink }}>
+          <Link href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" sx={{ color: theme.palette.vaporwave.pinkText }}>
             Google Privacy Policy
           </Link>
 
@@ -354,7 +357,7 @@ const PrivacyPolicy: React.FC = () => {
           </Typography>
           <Typography variant="body1" sx={{ mb: 2 }}>
             To exercise any of these rights, please contact me at{" "}
-            <Link href="mailto:victor.williams.dev@gmail.com" sx={{ color: theme.palette.vaporwave.pink }}>
+            <Link href="mailto:victor.williams.dev@gmail.com" sx={{ color: theme.palette.vaporwave.pinkText }}>
               victor.williams.dev@gmail.com
             </Link>
             . I will respond within 30 days.
@@ -440,7 +443,7 @@ const PrivacyPolicy: React.FC = () => {
               <ListItemText
                 primary="Email"
                 secondary={
-                  <Link href="mailto:victor.williams.dev@gmail.com" sx={{ color: theme.palette.vaporwave.pink }}>
+                  <Link href="mailto:victor.williams.dev@gmail.com" sx={{ color: theme.palette.vaporwave.pinkText }}>
                     victor.williams.dev@gmail.com
                   </Link>
                 }
@@ -450,7 +453,7 @@ const PrivacyPolicy: React.FC = () => {
               <ListItemText
                 primary="Website"
                 secondary={
-                  <Link component={RouterLink} to="/" sx={{ color: theme.palette.vaporwave.pink }}>
+                  <Link component={RouterLink} to="/" sx={{ color: theme.palette.vaporwave.pinkText }}>
                     vaporjawn.com
                   </Link>
                 }
@@ -477,7 +480,7 @@ const PrivacyPolicy: React.FC = () => {
             <Link
               href="mailto:victor.williams.dev@gmail.com"
               sx={{
-                color: theme.palette.vaporwave.pink,
+                color: theme.palette.vaporwave.pinkText,
                 textDecoration: "none",
                 fontWeight: 600,
                 "&:hover": {

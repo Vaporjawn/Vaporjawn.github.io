@@ -223,13 +223,13 @@ const GitHubStatsChart: React.FC<GitHubStatsChartProps> = ({
                       gap: 4,
                       paddingTop: 16,
                     }}
-                    formatter={(value: string, entry) => {
+                    formatter={(value: string) => {
                       const slice = languageData.find((d) => d.name === value);
                       const total = languageData.reduce((sum, d) => sum + d.value, 0);
                       const percent =
                         slice && total > 0 ? Math.round((slice.value / total) * 100) : 0;
                       return (
-                        <Typography component="span" variant="inherit" sx={{ color: entry.color }}>
+                        <Typography component="span" variant="inherit" sx={{ color: "text.primary" }}>
                           {value} {percent}%
                         </Typography>
                       );

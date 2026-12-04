@@ -48,7 +48,8 @@ export const muiButton = (isDark: boolean): Components<Theme>["MuiButton"] => ({
         ? { color: isDark ? lighten(VaporwavePurple, 0.5) : VaporwavePurple }
         : {},
     contained: {
-      background: `linear-gradient(45deg, ${VaporwavePurple}, ${VaporwavePink})`,
+      // White on the neon pink end is 3.5:1, so light mode ends on the deeper pink (6.5:1).
+      background: `linear-gradient(45deg, ${VaporwavePurple}, ${isDark ? VaporwavePink : "#b3007f"})`,
       color: "#fff",
       "&:hover": {
         background: `linear-gradient(45deg, ${VaporwaveBlue}, ${VaporwavePurple})`,

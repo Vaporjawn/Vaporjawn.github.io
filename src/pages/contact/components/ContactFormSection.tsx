@@ -42,7 +42,10 @@ export const ContactFormSection: React.FC = () => {
           textAlign: "center",
           mb: 2,
           fontWeight: "bold",
-          background: `linear-gradient(45deg, ${VaporwavePink}, ${VaporwaveGreen})`,
+          background:
+    theme.palette.mode === "dark"
+      ? `linear-gradient(45deg, ${VaporwavePink}, ${VaporwaveGreen})`
+      : theme.palette.vaporwave.textGradient,
           backgroundClip: "text",
           WebkitBackgroundClip: "text",
           WebkitTextFillColor: "transparent",

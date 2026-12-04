@@ -4,3 +4,4 @@
  */
 export { relativeTime } from "./relativeTime";
 export { colorForLane } from "./colorForLane";
+export { readableOn } from "./readableOn";

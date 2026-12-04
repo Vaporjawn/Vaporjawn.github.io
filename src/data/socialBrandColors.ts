@@ -46,7 +46,7 @@ export const brandColors: Record<SocialBrandKey, BrandColorSpec> = {
     dark: "#ffffff",
   },
   twitter: {
-    light: "#1DA1F2",
+    light: "#0c7bbd", // brand #1DA1F2 is 2.7:1 on the light page
     dark: "#1DA1F2",
   },
   bluesky: {
@@ -73,7 +73,8 @@ export const brandColors: Record<SocialBrandKey, BrandColorSpec> = {
     preserveAsset: true,
   },
   buymeacoffee: {
-    light: "#FFDD00",
+    // Brand yellow is about 1.3:1 on the light page, so light mode uses a deep amber (5.6:1 on #f5f5f5).
+    light: "#7a5c00",
     dark: "#FFDD00",
     preserveAsset: true,
   },

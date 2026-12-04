@@ -67,7 +67,10 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
           textAlign: "center",
           mb: 1,
           fontWeight: "bold",
-          background: `linear-gradient(45deg, ${VaporwavePurple}, ${VaporwavePink})`,
+          background:
+    theme.palette.mode === "dark"
+      ? `linear-gradient(45deg, ${VaporwavePurple}, ${VaporwavePink})`
+      : theme.palette.vaporwave.warmTextGradient,
           backgroundClip: "text",
           WebkitBackgroundClip: "text",
           WebkitTextFillColor: "transparent",
@@ -108,7 +111,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
           >
             <AccordionSummary
               expandIcon={
-                <ExpandMoreIcon sx={{ color: VaporwaveBlueGreen }} />
+                <ExpandMoreIcon sx={{ color: theme.palette.vaporwave.cyanText }} />
               }
               sx={{
                 "& .MuiAccordionSummary-content": {

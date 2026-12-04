@@ -110,7 +110,10 @@ const BlogListPage: React.FC = () => {
           minHeight: "100vh",
           pt: { xs: 12, md: 16 },
           pb: 8,
-          background: `linear-gradient(180deg, ${alpha(theme.palette.primary.main, 0.05)} 0%, ${theme.palette.background.default} 100%)`,
+          background:
+            theme.palette.mode === "dark"
+              ? `linear-gradient(180deg, ${alpha(theme.palette.primary.main, 0.05)} 0%, ${theme.palette.background.default} 100%)`
+              : theme.palette.background.default,
         }}
       >
         <Container maxWidth="lg">

@@ -41,7 +41,7 @@ export const createParallaxBackground = ({
   // Build gradient overlay based on theme mode
   const gradientOverlay = isDark
     ? `linear-gradient(135deg, rgba(8,8,18,0.55) 0%, rgba(18,0,36,0.65) 55%, ${primaryColor}20 100%)`
-    : `linear-gradient(135deg, rgba(255,255,255,0.62) 0%, rgba(250,250,255,0.70) 55%, ${primaryColor}15 100%)`;
+    : `linear-gradient(135deg, rgba(255,255,255,0.80) 0%, rgba(250,250,255,0.86) 55%, ${primaryColor}15 100%)`;
 
   // Build image layers array
   const imageLayers: string[] = [];
