@@ -46,15 +46,6 @@ describe("AboutPage", () => {
     expect(bioContent).toBeInTheDocument();
   });
 
-  it("renders tech stack information", () => {
-    renderWithRouter(<AboutPage />);
-
-    // Check for tech stack info
-    expect(
-      screen.getByText(/This site is built with React, TypeScript, Vite/i)
-    ).toBeInTheDocument();
-  });
-
   it("renders contact section", () => {
     renderWithRouter(<AboutPage />);
 

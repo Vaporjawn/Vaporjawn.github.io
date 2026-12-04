@@ -342,17 +342,6 @@ export const AboutBioSection: React.FC<AboutBioSectionProps> = ({
             </Typography>
           ))}
         </Box>
-        <Typography
-          variant="body2"
-          sx={{
-            color: theme.palette.text.secondary,
-            mt: 2,
-            fontStyle: "italic",
-          }}
-        >
-          This site is built with React, TypeScript, Vite, and Material-UI,
-          featuring a custom theme and modern development practices.
-        </Typography>
       </Box>
     </Paper>
   );

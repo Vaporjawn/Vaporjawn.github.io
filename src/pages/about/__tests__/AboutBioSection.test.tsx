@@ -55,11 +55,6 @@ describe("AboutBioSection", () => {
         /I'm a passionate developer with extensive experience in building web applications./i
       )
     ).toBeInTheDocument();
-
-    // Check for tech stack info
-    expect(
-      screen.getByText(/This site is built with React, TypeScript, Vite/i)
-    ).toBeInTheDocument();
   });
 
   it("renders with fallback content when no portfolio data", () => {
@@ -80,15 +75,6 @@ describe("AboutBioSection", () => {
       screen.getByText(
         /Outside of coding, I explore creative tech, gaming culture/i
       )
-    ).toBeInTheDocument();
-  });
-
-  it("renders tech stack information", () => {
-    renderWithTheme(<AboutBioSection portfolioData={mockPortfolioData} />);
-
-    // Check for tech stack details
-    expect(
-      screen.getByText(/React, TypeScript, Vite, and Material-UI/i)
     ).toBeInTheDocument();
   });
 
