@@ -5,6 +5,7 @@ import SEO from "../../components/SEO/SEO";
 import { useDevpostProjects } from "../../hooks/useDevpostProjects";
 import { useGithubRepos } from "../../hooks/useGithubRepos";
 import { useNpmPackages } from "../../hooks/useNpmPackages";
+import type { NpmStatus } from "./types/NpmStatus";
 import { useProjects } from "../../hooks/usePortfolioData";
 import { useStarredProjects } from "../../hooks/useStarredProjects";
 import { formatRelativeTime } from "../../utils/formatRelativeTime";
@@ -55,7 +56,16 @@ const ProjectsPage: React.FC = () => {
     refresh: refreshGithub,
     lastUpdated: githubLastUpdated,
   } = useGithubRepos();
-  const { packages: npmPackages, loading: npmLoading } = useNpmPackages();
+  const {
+    packages: npmPackages,
+    loading: npmLoading,
+    error: npmError,
+  } = useNpmPackages();
+  const npmStatus: NpmStatus = npmLoading
+    ? "loading"
+    : npmError && npmPackages.length === 0
+      ? "failed"
+      : "ok";
   const { projects: devpostProjects, loading: devpostLoading } =
     useDevpostProjects();
   const { toggleStar, isStarred, canModifyStars } = useStarredProjects();
@@ -421,6 +431,7 @@ const ProjectsPage: React.FC = () => {
               projects={unifiedProjects}
               activeLanguage={filters.languageFilter}
               onSelectLanguage={view.setLanguageFilter}
+              npmStatus={npmStatus}
             />
 
             <ProjectsToolbar
@@ -432,6 +443,7 @@ const ProjectsPage: React.FC = () => {
               statusCounts={statusCounts}
               categoryCounts={categoryCounts}
               npmCount={npmCount}
+              npmStatus={npmStatus}
               featuredCount={featuredCount}
               devpostCount={devpostCount}
               resultCount={filteredProjects.length}

@@ -36,6 +36,13 @@ export const sortProjects = (
       }
       case "activity":
       default: {
+        // Archived repositories sort after live ones in the default (newest first) order.
+        if (
+          sortOrder === "desc" &&
+          Boolean(a.archived) !== Boolean(b.archived)
+        ) {
+          return a.archived ? 1 : -1;
+        }
         const aTime = a.lastActivityAt
           ? new Date(a.lastActivityAt).getTime()
           : 0;

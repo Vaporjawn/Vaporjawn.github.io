@@ -76,6 +76,7 @@ export const FooterNowStrip: React.FC = () => {
           sx={{
             color: "common.white",
             fontWeight: 600,
+            minHeight: { xs: 44, md: 24 },
             bgcolor: "rgba(255,255,255,0.16)",
             "& .MuiChip-icon": { color: "common.white" },
             "&:hover": { bgcolor: "rgba(255,255,255,0.28)" },

@@ -19,4 +19,9 @@ export const tagChipSx =
       backgroundColor: `color-mix(in srgb, ${color} 26%, transparent)`,
     },
     ...(pressed && { borderWidth: 2 }),
+    // Pressable chips are 24 px tall by default, too small for a finger; the real size grows on
+    // touch-sized screens (a pseudo-element hit area would overlap the neighbouring chips).
+    [theme.breakpoints.down("md")]: {
+      "&.MuiChip-clickable": { height: 32, minWidth: 44 },
+    },
   });

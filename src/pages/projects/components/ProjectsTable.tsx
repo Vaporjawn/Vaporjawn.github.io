@@ -182,9 +182,7 @@ const ProjectsTable: React.FC<ProjectsTableProps> = ({
                     lineHeight: 1.4,
                   }}
                 >
-                  {hasRealDescription
-                    ? project.description
-                    : "No description yet"}
+                  {hasRealDescription ? project.description : "\u2014"}
                 </Typography>
               </TableCell>
               <TableCell>

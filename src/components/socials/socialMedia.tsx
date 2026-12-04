@@ -31,6 +31,8 @@ const IconLink = styled("a")(({ theme }) => ({
     outline: `2px solid ${theme.palette.primary.main}`,
     outlineOffset: 3,
   },
+  // 44 px hit area on touch-sized screens (the icons themselves are 32 px).
+  [theme.breakpoints.down("md")]: { minWidth: 44, minHeight: 44 },
 }));
 
 // Internal helper for internal route link styling parity
@@ -53,6 +55,8 @@ const InternalIconLink = styled(Link)(({ theme }) => ({
     outline: `2px solid ${theme.palette.primary.main}`,
     outlineOffset: 3,
   },
+  // 44 px hit area on touch-sized screens (the icons themselves are 32 px).
+  [theme.breakpoints.down("md")]: { minWidth: 44, minHeight: 44 },
 }));
 
 interface SocialMediaProps {

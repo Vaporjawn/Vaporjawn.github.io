@@ -33,6 +33,7 @@ import type { ProjectsViewState } from "../hooks/useProjectsViewState";
 import { useSlashToFocus } from "../hooks/useSlashToFocus";
 import ProjectsFiltersPopover from "./ProjectsFiltersPopover";
 import TagChip from "../../../components/TagChip/TagChip";
+import type { NpmStatus } from "../types/NpmStatus";
 
 interface ProjectsToolbarProps {
   view: ProjectsViewState;
@@ -44,6 +45,8 @@ interface ProjectsToolbarProps {
   statusCounts: Record<string, number>;
   categoryCounts: Record<string, number>;
   npmCount: number;
+  /** Whether the npm data has arrived; the npm chip drops its count until then and hides if it failed. */
+  npmStatus: NpmStatus;
   featuredCount: number;
   devpostCount: number;
   resultCount: number;
@@ -71,6 +74,7 @@ const ProjectsToolbar: React.FC<ProjectsToolbarProps> = ({
   statusCounts,
   categoryCounts,
   npmCount,
+  npmStatus,
   featuredCount,
   devpostCount,
   resultCount,
@@ -93,14 +97,18 @@ const ProjectsToolbar: React.FC<ProjectsToolbarProps> = ({
   const isSort = (key: string, order: string) =>
     filters.sortBy === key && filters.sortOrder === order;
 
-  // 40px tall on touch-sized screens, compact on larger ones.
+  // 44px tall on touch-sized screens, compact on larger ones.
   const toggleChipSx = {
-    height: { xs: 40, sm: 32 },
+    height: { xs: 44, sm: 32 },
     "&:focus-visible": { outline: "2px solid currentColor", outlineOffset: 2 },
   } as const;
   // Unselected toggle text is #717171 on #f5f5f5 (4.47:1) by default, just under 4.5:1.
   const toggleGroupSx = {
-    "& .MuiToggleButton-root": { minHeight: 40, color: "text.secondary" },
+    "& .MuiToggleButton-root": {
+      minHeight: 44,
+      minWidth: 44,
+      color: "text.secondary",
+    },
     "& .MuiToggleButton-root.Mui-selected": { color: "text.primary" },
   } as const;
 
@@ -301,12 +309,15 @@ const ProjectsToolbar: React.FC<ProjectsToolbarProps> = ({
             isSort("stars", "desc"),
             () => view.setSort("stars", "desc")
           )}
-          {renderQuickChip(
-            `npm packages (${npmCount})`,
-            <Code />,
-            filters.showOnlyNpm,
-            () => view.setShowOnlyNpm(!filters.showOnlyNpm)
-          )}
+          {(npmStatus !== "failed" || filters.showOnlyNpm) &&
+            renderQuickChip(
+              npmStatus === "ok"
+                ? `npm packages (${npmCount})`
+                : "npm packages",
+              <Code />,
+              filters.showOnlyNpm,
+              () => view.setShowOnlyNpm(!filters.showOnlyNpm)
+            )}
           {renderQuickChip(
             `Featured (${featuredCount})`,
             <PushPin />,

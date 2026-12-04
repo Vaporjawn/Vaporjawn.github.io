@@ -126,7 +126,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             width: { xs: "100%", md: "33.333%" },
             maxWidth: { xs: "100%", md: "33.333%" },
             flexBasis: { xs: "100%", md: "33.333%" },
-            order: { xs: 1, md: 2 },
+            // On phones the photo comes first, above the name.
+            order: { xs: -1, md: 2 },
             alignSelf: { xs: "flex-start", md: "center" },
           }}
         >

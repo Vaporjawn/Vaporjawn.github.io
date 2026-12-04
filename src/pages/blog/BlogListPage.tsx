@@ -21,6 +21,7 @@ import {
   type SelectChangeEvent,
 } from "@mui/material";
 import TagChip from "../../components/TagChip/TagChip";
+import TopicChipRow from "./components/TopicChipRow";
 import { Search as SearchIcon, CalendarToday, AccessTime, Article as ArticleIcon } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -216,24 +217,11 @@ const BlogListPage: React.FC = () => {
                     }}>
                     Filter by topic:
                   </Typography>
-                  <Stack direction="row" spacing={0.75} useFlexGap sx={{
-                    flexWrap: "wrap"
-                  }}>
-                    {allTags.map(tag => (
-                      <TagChip
-                        key={tag}
-                        label={tag}
-                        pressed={filter.tag === tag}
-                        onClick={() => handleTagClick(tag)}
-                        sx={{
-                          transition: "all 0.2s",
-                          "&:hover": {
-                            transform: "translateY(-2px)",
-                          },
-                        }}
-                      />
-                    ))}
-                  </Stack>
+                  <TopicChipRow
+                    tags={allTags}
+                    selectedTag={filter.tag}
+                    onTagClick={handleTagClick}
+                  />
                 </Box>
               )}
             </Box>

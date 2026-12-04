@@ -72,8 +72,8 @@ export const HeroProfile: React.FC<HeroProfileProps> = ({ src, alt, srcWebP }) =
           // that pushed content below the fold. clamp() scales it down
           // continuously as the viewport narrows, capping at 280px once
           // there's room for it.
-          width="clamp(140px, 42vw, 280px)"
-          height="clamp(140px, 42vw, 280px)"
+          width="clamp(112px, 30vw, 280px)"
+          height="clamp(112px, 30vw, 280px)"
           sx={{
             borderRadius: "50%",
             objectFit: "cover",

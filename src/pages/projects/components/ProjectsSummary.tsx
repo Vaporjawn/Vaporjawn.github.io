@@ -4,6 +4,7 @@ import { buildLanguageBreakdown } from "../functions/buildLanguageBreakdown";
 import { getFreshness } from "../functions/getFreshness";
 import { getLanguageColor } from "../functions/getLanguageColor";
 import { shortNumber } from "../functions/shortNumber";
+import type { NpmStatus } from "../types/NpmStatus";
 import type { UnifiedProject } from "../types/UnifiedProject";
 
 interface ProjectsSummaryProps {
@@ -12,6 +13,8 @@ interface ProjectsSummaryProps {
   activeLanguage: string;
   /** Sets the language filter (toggling off with "all"). */
   onSelectLanguage: (language: string) => void;
+  /** Whether the npm data has arrived; the downloads tile shows a dash until it has. */
+  npmStatus: NpmStatus;
 }
 
 /**
@@ -23,6 +26,7 @@ const ProjectsSummary: React.FC<ProjectsSummaryProps> = ({
   projects,
   activeLanguage,
   onSelectLanguage,
+  npmStatus,
 }) => {
   const stats = useMemo(() => {
     const fresh = { active: 0, maintained: 0, dormant: 0 };
@@ -44,12 +48,21 @@ const ProjectsSummary: React.FC<ProjectsSummaryProps> = ({
 
   if (projects.length === 0) return null;
 
-  const tiles: { label: string; value: string }[] = [
+  const downloadsValue =
+    npmStatus === "ok" ? (shortNumber(stats.downloads) ?? "0") : "\u2014";
+  const downloadsHint =
+    npmStatus === "loading"
+      ? "Loading npm download counts"
+      : npmStatus === "failed"
+        ? "npm download counts are unavailable right now"
+        : undefined;
+  const tiles: { label: string; value: string; hint?: string }[] = [
     { label: "Projects", value: String(projects.length) },
     { label: "GitHub stars", value: shortNumber(stats.stars) ?? "0" },
     {
       label: "npm downloads / week",
-      value: shortNumber(stats.downloads) ?? "0",
+      value: downloadsValue,
+      hint: downloadsHint,
     },
     { label: "Active (30 days)", value: String(stats.fresh.active) },
     { label: "Maintained (1 year)", value: String(stats.fresh.maintained) },
@@ -73,6 +86,7 @@ const ProjectsSummary: React.FC<ProjectsSummaryProps> = ({
         {tiles.map((tile) => (
           <Box
             key={tile.label}
+            title={tile.hint}
             sx={{
               border: "1px solid",
               borderColor: "divider",
@@ -98,7 +112,7 @@ const ProjectsSummary: React.FC<ProjectsSummaryProps> = ({
       <Box
         sx={{
           display: "flex",
-          height: 28,
+          height: { xs: 44, md: 28 },
           borderRadius: 1,
           overflow: "hidden",
           gap: "2px",
@@ -127,7 +141,7 @@ const ProjectsSummary: React.FC<ProjectsSummaryProps> = ({
               sx={{
                 flexGrow: segment.count,
                 flexBasis: 0,
-                minWidth: 6,
+                minWidth: { xs: 44, md: 6 },
                 border: 0,
                 cursor: "pointer",
                 backgroundColor: color,

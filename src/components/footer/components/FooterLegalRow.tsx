@@ -51,7 +51,7 @@ export const FooterLegalRow: React.FC<FooterLegalRowProps> = ({ name }) => {
               sx={{
                 color: "common.white",
                 fontWeight: 500,
-                height: 36,
+                height: { xs: 44, md: 36 },
                 px: 0.5,
                 bgcolor: "rgba(255,255,255,0.08)",
                 border: "1px solid rgba(255,255,255,0.14)",

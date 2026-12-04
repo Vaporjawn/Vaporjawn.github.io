@@ -1,4 +1,4 @@
-import { Typography } from "@mui/material";
+import { lighten, Typography } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
 import HomePath from "../../../../routes/homePath";
 import { ROOMY_QUERY } from "../../constants/headerLayout";
@@ -16,7 +16,11 @@ const HeaderLogo = () => (
       [ROOMY_QUERY]: { mr: 4 },
       flexGrow: { xs: 1, lg: 0 },
       textDecoration: "none",
-      background: `linear-gradient(45deg, ${theme.palette.vaporwave.green}, ${theme.palette.vaporwave.blueGreen}, ${theme.palette.vaporwave.pink})`,
+      display: "inline-flex",
+      alignItems: "center",
+      minHeight: 44,
+      // The gradient ends on a lightened pink: the plain pink end disappeared into the pink end of the header.
+      background: `linear-gradient(45deg, ${theme.palette.vaporwave.green}, ${theme.palette.vaporwave.blueGreen}, ${lighten(theme.palette.vaporwave.pink, 0.65)})`,
       backgroundClip: "text",
       WebkitBackgroundClip: "text",
       WebkitTextFillColor: "transparent",

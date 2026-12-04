@@ -43,7 +43,7 @@ const ProjectTagChips: React.FC<ProjectTagChipsProps> = ({
   };
 
   return (
-    <Box sx={{ display: "flex", gap: 0.5, flexWrap: "wrap" }}>
+    <Box sx={{ display: "flex", gap: { xs: 1, md: 0.5 }, flexWrap: "wrap" }}>
       {labels.slice(0, max).map(renderChip)}
       {rest.length > 0 && (
         <>
@@ -55,7 +55,13 @@ const ProjectTagChips: React.FC<ProjectTagChipsProps> = ({
             aria-label={`Show ${rest.length} more tags`}
             aria-haspopup="dialog"
             onClick={(event) => setAnchor(event.currentTarget)}
-            sx={{ fontSize: "0.7rem", position: "relative", zIndex: 1 }}
+            sx={{
+              fontSize: "0.7rem",
+              position: "relative",
+              zIndex: 1,
+              height: { xs: 32, md: 24 },
+              minWidth: { xs: 44, md: 0 },
+            }}
           />
           <Popover
             open={Boolean(anchor)}

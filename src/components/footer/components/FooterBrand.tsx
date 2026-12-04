@@ -38,6 +38,7 @@ export const FooterBrand: React.FC<FooterBrandProps> = ({ bio, email }) => (
         display: "flex",
         alignItems: "center",
         gap: 1,
+        minHeight: { xs: 44, md: "auto" },
         color: "common.white",
         textDecoration: "none",
         fontSize: "0.9rem",

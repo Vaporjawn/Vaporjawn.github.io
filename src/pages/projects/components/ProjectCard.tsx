@@ -144,27 +144,29 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 
         <ProjectMetaLine project={project} />
 
-        <Typography
-          variant="body2"
-          sx={{
-            color: "text.secondary",
-            fontStyle: hasRealDescription ? "normal" : "italic",
-            display: "-webkit-box",
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: "vertical",
-            overflow: "hidden",
-            minHeight: "2.86em",
-          }}
-        >
-          {hasRealDescription ? (
-            <HighlightedText
-              text={project.description}
-              terms={highlightTerms}
-            />
-          ) : (
-            getDescriptionFallback(project)
-          )}
-        </Typography>
+        {(hasRealDescription || getDescriptionFallback(project) !== "") && (
+          <Typography
+            variant="body2"
+            sx={{
+              color: "text.secondary",
+              fontStyle: hasRealDescription ? "normal" : "italic",
+              display: "-webkit-box",
+              WebkitLineClamp: 2,
+              WebkitBoxOrient: "vertical",
+              overflow: "hidden",
+              minHeight: "2.86em",
+            }}
+          >
+            {hasRealDescription ? (
+              <HighlightedText
+                text={project.description}
+                terms={highlightTerms}
+              />
+            ) : (
+              getDescriptionFallback(project)
+            )}
+          </Typography>
+        )}
 
         <Box sx={{ mt: "auto", pt: 0.5 }}>
           <ProjectTagChips

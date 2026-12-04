@@ -24,6 +24,7 @@ import { useTheme } from "@mui/material/styles";
 import SocialMedia from "../../../../components/socials/socialMedia";
 import type { HeroContentProps } from "./types";
 import { containerVariants, itemVariants } from "./animations";
+import { HeroBio } from "./HeroBio";
 
 /**
  * HeroContent Component
@@ -105,36 +106,7 @@ export const HeroContent: React.FC<HeroContentProps> = ({
       </motion.div>
 
       <motion.div variants={itemVariants}>
-        <Typography
-          variant="body1"
-          sx={{
-            fontSize: "clamp(0.9rem, 3vw, 1.15rem)",
-            lineHeight: 1.55,
-            mb: "clamp(1.25rem, 4vw, 2rem)",
-            maxWidth: "640px",
-            position: "relative",
-            zIndex: 10,
-            color:
-              theme.palette.mode === "dark"
-                ? theme.palette.grey[200]
-                : theme.palette.text.primary,
-            // The full bio runs ~450 characters — plenty of room on desktop,
-            // but on the narrowest phones (≲340px) it wraps to 12-13 lines
-            // and single-handedly pushes the social links below the first
-            // screenful, forcing a scroll just to reach them. Clamping to 5
-            // lines there (full text stays intact everywhere else — the
-            // About page and footer both show it unclamped) keeps the hero
-            // itself compact without cutting the bio anywhere it already fit.
-            "@media (max-width: 340px)": {
-              display: "-webkit-box",
-              WebkitBoxOrient: "vertical",
-              WebkitLineClamp: 5,
-              overflow: "hidden",
-            },
-          }}
-        >
-          {bio}
-        </Typography>
+        <HeroBio bio={bio} />
       </motion.div>
 
       <motion.div

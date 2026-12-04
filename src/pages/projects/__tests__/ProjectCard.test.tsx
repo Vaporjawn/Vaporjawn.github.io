@@ -83,14 +83,14 @@ describe("ProjectCard", () => {
     expect(screen.queryByText("No description yet")).not.toBeInTheDocument();
   });
 
-  it("falls back to 'No description yet' with no description, topics or language", () => {
+  it("shows no description line at all with no description, topics or language", () => {
     renderCard({
       ...githubOnly,
       description: "",
       topics: undefined,
       language: undefined,
     });
-    expect(screen.getByText("No description yet")).toBeInTheDocument();
+    expect(screen.queryByText("No description yet")).not.toBeInTheDocument();
   });
 
   it("only offers the pin toggle when featured status can be changed", () => {
