@@ -17,6 +17,11 @@
 import React from "react";
 import { Box, Chip, Link, Typography, Paper, useTheme } from "@mui/material";
 import { PortfolioData } from "../../../contexts/PortfolioContext";
+import {
+  VaporwaveBlueGreen,
+  VaporwavePink,
+  VaporwavePurple,
+} from "../../../colors";
 
 /**
  * Props interface for AboutBioSection component
@@ -211,13 +216,31 @@ export const AboutBioSection: React.FC<AboutBioSectionProps> = ({
         p: { xs: 2.5, sm: 4, md: 5 },
         background: (theme) =>
           theme.palette.mode === "dark"
-            ? "linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02))"
-            : "linear-gradient(145deg, rgba(0,0,0,0.04), rgba(0,0,0,0.015))",
-        backdropFilter: "blur(4px)",
+            ? `linear-gradient(145deg, ${VaporwavePurple}22, rgba(26,26,46,0.8) 45%, ${VaporwaveBlueGreen}14)`
+            : `linear-gradient(145deg, ${VaporwavePurple}14, rgba(255,255,255,0.9) 45%, ${VaporwaveBlueGreen}10)`,
+        backdropFilter: "blur(10px)",
         borderRadius: 4,
-        border: (theme) => `1px solid ${theme.palette.divider}`,
+        border: (theme) =>
+          `1px solid ${VaporwavePurple}${theme.palette.mode === "dark" ? "66" : "44"}`,
+        boxShadow: (theme) =>
+          `0 8px 32px ${VaporwavePurple}${theme.palette.mode === "dark" ? "30" : "20"}`,
         position: "relative",
         overflow: "hidden",
+        // Vaporwave accent bar across the top of the card
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 4,
+          background: `linear-gradient(90deg, ${VaporwavePink}, ${VaporwavePurple}, ${VaporwaveBlueGreen})`,
+        },
+        "& a:not(.MuiChip-root)": {
+          color: VaporwavePink,
+          textDecorationColor: `${VaporwavePink}80`,
+          "&:hover": { color: VaporwaveBlueGreen },
+        },
       }}
     >
       <Box sx={{ position: "relative", zIndex: 2, textAlign: "center" }}>
@@ -228,10 +251,11 @@ export const AboutBioSection: React.FC<AboutBioSectionProps> = ({
             fontWeight: 700,
             mb: 3,
             fontSize: "clamp(1.75rem, 4vw, 3rem)",
-            background: (theme) =>
-              `linear-gradient(120deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
+            background: `linear-gradient(45deg, ${VaporwavePink}, ${VaporwavePurple}, ${VaporwaveBlueGreen})`,
             WebkitBackgroundClip: "text",
+            backgroundClip: "text",
             color: "transparent",
+            textShadow: `0 0 20px ${VaporwavePurple}50`,
           }}
         >
           About
@@ -274,7 +298,12 @@ export const AboutBioSection: React.FC<AboutBioSectionProps> = ({
                 fontWeight: 600,
                 backgroundColor: badge.background,
                 color: badge.color,
-                "&:hover": { backgroundColor: badge.background, opacity: 0.85 },
+                transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                "&:hover": {
+                  backgroundColor: badge.background,
+                  transform: "translateY(-2px)",
+                  boxShadow: `0 4px 14px ${VaporwavePurple}80`,
+                },
               }}
             />
           ))}
