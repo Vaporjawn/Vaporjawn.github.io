@@ -3,7 +3,7 @@
 // changes, otherwise a browser that already installed this worker keeps
 // serving whatever it cached on day one forever, even after new files are
 // deployed under the same URLs (favicons/icons never change filename).
-const CACHE_NAME = "vaporjawn-v3";
+const CACHE_NAME = "vaporjawn-v4";
 // GitHub Pages returns 404 for SPA routes before the client redirect runs.
 // Precaching those routes rejects the entire install, leaving the old worker active.
 const urlsToCache = ["/", "/index.html"];
@@ -38,6 +38,24 @@ self.addEventListener("activate", (event) => {
 
 // Fetch event - serve from cache, fallback to network
 self.addEventListener("fetch", (event) => {
+  // Page loads go to the network first. The cached index.html names the hashed
+  // bundles of the build it came from, so serving it first pins a returning
+  // visitor to an old build forever. The cache is only the offline fallback.
+  if (event.request.mode === "navigate") {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200 && response.type === "basic") {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put("/index.html", copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match("/index.html"))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((response) => {
       // Cache hit - return response
