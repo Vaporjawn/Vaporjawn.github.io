@@ -154,7 +154,7 @@ first, not `main.tsx`.
 | `/dev-test`                                                                 | Only registered when `import.meta.env.MODE === "development"` |
 | `*`                                                                         | 404 (`pages/error`)                                           |
 
-Dark mode is `useState` lifted into `Router`, persisted to `localStorage["vaporjawn-theme-mode"]`.
+Theme mode is owned by `hooks/useThemeMode` (called in `Router`): the visitor's choice, `"system"`, `"light"` or `"dark"`, is saved to `localStorage["vaporjawn-theme-mode"]`, and `"system"` follows the OS live. `Header` receives the preference and a setter.
 
 ---
 
@@ -321,7 +321,7 @@ so `content/blog/*.mdx` compiles directly, ahead of `@vitejs/plugin-react`.
   `src/pages/resume/resumePage.tsx` (documented PDF-import issue in tests).
 - **Real current count** (2026-08-01, don't trust older "253+"/"236" claims elsewhere):
   ~249 unit/component tests across 34 files, plus 19 separate Playwright e2e tests.
-  `header/header.tsx` (the main nav) has no dedicated test file.
+  `header/header.test.tsx` covers the header (links, active state, breakpoint, mobile sheet, theme menu); `e2e/navigation.spec.ts` covers it in a real browser.
 - **e2e** (`e2e/*.spec.ts`, Playwright, Chromium-only): smoke-level coverage of home,
   blog list, and 404. Targets the **preview/production build** (`localhost:4173`), not the dev server.
   **Not currently run in CI** — local-only today.

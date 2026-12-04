@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router-dom";
-import { useState, useEffect, useMemo, Suspense, lazy } from "react";
+import { useMemo, Suspense, lazy } from "react";
 import { createVaporwaveTheme } from "./theme/theme";
 import { PortfolioProvider } from "./contexts/PortfolioContext";
 import { ThemeProvider } from "@mui/material/styles";
@@ -7,6 +7,8 @@ import ErrorBoundary from "./components/errorBoundary/errorBoundary";
 import CssBaseline from "@mui/material/CssBaseline";
 import SkipNavigation from "./components/a11y/SkipNavigation";
 import Header from "./components/header/header";
+import MobileNavSpacer from "./components/header/components/MobileNavSpacer/MobileNavSpacer";
+import { useThemeMode } from "./hooks/useThemeMode";
 import { Box } from "@mui/material";
 import HomePath from "./routes/homePath";
 import Footer from "./components/footer";
@@ -43,33 +45,19 @@ const BlogListPage = lazy(() => import("./pages/blog/BlogListPage"));
 
 const BlogPostPage = lazy(() => import("./pages/blog/BlogPostPage"));
 
-const THEME_STORAGE_KEY = "vaporjawn-theme-mode";
-
 /**
  * Main Router Component
  */
 const Router = () => {
 
-  // Initialize theme from localStorage or system preference
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    const stored = localStorage.getItem(THEME_STORAGE_KEY);
-    if (stored) {
-      return stored === "dark";
-    }
-    // Check system preference
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
-
-  // Persist theme changes to localStorage
-  useEffect(() => {
-    localStorage.setItem(THEME_STORAGE_KEY, darkMode ? "dark" : "light");
-  }, [darkMode]);
+  // The visitor's choice (system, light or dark) is saved; "system" follows the OS live
+  const { preference, resolvedMode, setPreference } = useThemeMode();
 
   // Rebuilding the theme on every render would hand every styled component a new object.
   // The smooth mode-switch transition lives in the theme's MuiCssBaseline override.
   const theme = useMemo(
-    () => createVaporwaveTheme(darkMode ? "dark" : "light"),
-    [darkMode],
+    () => createVaporwaveTheme(resolvedMode),
+    [resolvedMode],
   );
 
   return (
@@ -78,13 +66,13 @@ const Router = () => {
           <ErrorBoundary>
             <CssBaseline />
             <SkipNavigation />
-            <Header darkMode={darkMode} setDarkMode={setDarkMode} />
+            <Header themePreference={preference} onThemePreferenceChange={setPreference} />
             <Box
               component="main"
               id="main-content"
               tabIndex={-1}
               sx={{
-                pt: { xs: "80px", md: "100px" }, // Add padding top for fixed header
+                pt: "calc(var(--header-height, 80px) + 24px)", // Offset for the fixed header; the header publishes its height
                 minHeight: "100vh",
                 outline: "none", // Remove focus outline on main
               }}
@@ -113,6 +101,7 @@ const Router = () => {
               </Suspense>
             </Box>
             <Footer />
+            <MobileNavSpacer />
           </ErrorBoundary>
         </ThemeProvider>
     </PortfolioProvider>

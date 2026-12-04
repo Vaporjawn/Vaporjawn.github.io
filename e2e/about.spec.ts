@@ -115,7 +115,7 @@ test("About wraps an unbroken heading and remains reachable by keyboard", async 
 for (const [width, height] of [
   [320, 740],
   [844, 390],
-  [1279, 900],
+  [1023, 900],
 ]) {
   test(`navigation and theme controls stay usable at ${width}x${height}`, async ({
     page,
@@ -125,26 +125,29 @@ for (const [width, height] of [
       localStorage.setItem("vaporjawn-theme-mode", "dark")
     );
     await page.goto("/about");
-    await page.getByRole("button", { name: "open drawer" }).click();
+    await page.getByRole("button", { name: "More" }).click();
     await expect(
-      page.getByRole("button", { name: "Close navigation menu" })
+      page.getByRole("navigation", { name: "More pages" })
     ).toBeInViewport();
-    const toggle = page.getByRole("button", { name: "Switch to light mode" });
-    await toggle.scrollIntoViewIfNeeded();
-    await toggle.click();
+    await page.keyboard.press("Escape");
+    await expect(
+      page.getByRole("navigation", { name: "More pages" })
+    ).toBeHidden();
+    await page.getByRole("button", { name: "Theme: Dark" }).click();
+    await page.getByRole("menuitemradio", { name: "Light" }).click();
     await expect
       .poll(() =>
         page.evaluate(() => localStorage.getItem("vaporjawn-theme-mode"))
       )
       .toBe("light");
-    const about = page.getByRole("button", { name: "About", exact: true });
-    await about.focus();
-    await page.keyboard.press("Enter");
+    await page.getByRole("button", { name: "More" }).click();
+    await page
+      .getByRole("navigation", { name: "More pages" })
+      .getByRole("link", { name: "Resume" })
+      .click();
     await expect(
-      page.getByRole("button", { name: "Close navigation menu" })
+      page.getByRole("navigation", { name: "More pages" })
     ).toBeHidden();
-    await expect(
-      page.getByRole("heading", { name: /About Victor Williams/i, level: 1 })
-    ).toBeVisible();
+    await expect(page).toHaveURL(/\/resume$/);
   });
 }

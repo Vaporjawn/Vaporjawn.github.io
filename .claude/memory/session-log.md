@@ -515,3 +515,18 @@ importers). Components read `theme.palette.vaporwave.*` instead of importing `sr
 crashes. `src/theme/theme.test.ts` pins contrast ratios (4.5:1 label text, 3:1 rings) and the
 component list. Left alone on purpose: on-image overlay/scrim `rgba` literals (hero, error page,
 header glass buttons) and third-party brand colours in `AboutBioSection`.
+
+## 2026-12-03 — Header overhaul (all eight options)
+Rebuilt `components/header/`: real router links in `<nav>` landmarks with `aria-current` and prefix-match
+active state; desktop bar from the theme's `lg` (1024px); folder-per-function structure with nav data in
+`constants/navItems.ts`; sliding active underline (framer-motion `layoutId`, honours reduced motion); one
+`--header-height` CSS variable (56/64/80) feeding `router.tsx` padding and `scroll-padding-top`;
+slide-off-screen on scroll down; mobile bottom bar (Home, Projects, Blog, Contact) + More sheet; new
+`hooks/useThemeMode` (system/light/dark, follows the OS live); Contact call-to-action and GitHub/LinkedIn
+icons. Gotchas: (1) **this theme overrides MUI's breakpoints (sm 640, md 768, lg 1024, xl 1280)** — read
+`theme.breakpoints.values` before assuming 1200/1536; the old header's switch was at 1280, not 1536.
+(2) The theme makes `MuiDrawer` paper transparent with a blur, so a bottom sheet needs an explicit
+`bgcolor`. (3) MUI `Slide` sets `visibility: hidden`, which makes hidden links unfocusable; use a
+`transform` instead. (4) White text on the pink end of the gradient was 3.5:1; a 20% dark layer gives
+5.0+ (measured from rendered pixels at 7 widths/modes). (5) Pre-existing: all 24 "About stays centered"
+e2e tests fail at HEAD (clipped chips, small links in `main`), unrelated to the header.

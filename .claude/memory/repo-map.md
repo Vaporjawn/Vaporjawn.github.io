@@ -16,8 +16,8 @@ route table live in `router.tsx`, not `main.tsx`.**
 `/blog` · `/blog/:slug` · `/privacy` · `/terms` · `/coming-soon` · `/admin/login`
 (public) · `/admin` (behind `ProtectedRoute` → `useAdminAuth()`) · `/dev-test`
 (dev-mode-only route) · `*` → 404. All lazy-loaded, one shared `<Suspense>`.
-Header swaps to `AdminHeader` when path starts with `/admin`. Dark mode: `useState` in
-`Router`, persisted `localStorage["vaporjawn-theme-mode"]`.
+Theme mode: `hooks/useThemeMode` in `Router` (system/light/dark, saved to
+`localStorage["vaporjawn-theme-mode"]`, "system" follows the OS live).
 
 **Orphaned page** (no route, no imports): `src/pages/AnalyticsDashboard/AnalyticsDashboard.tsx`.
 
@@ -34,8 +34,8 @@ GitHub-contributions section remains — both were removed in the same session (
 gotchas-and-todos.md §In-flight refactor for the full blow-by-blow).
 
 ## Shared components (`src/components/`, 16 subdirs)
-- **Global/layout** (mounted once in `router.tsx`): `header/` (Header + AdminHeader +
-  darkModeToggle), `footer/`, `errorBoundary/`, `a11y/SkipNavigation`,
+- **Global/layout** (mounted once in `router.tsx`): `header/` (Header, desktop bar,
+  mobile bottom bar + More sheet, ThemeModeMenu), `footer/`, `errorBoundary/`, `a11y/SkipNavigation`,
   `ProtectedRoute/`.
 - **Used everywhere**: `SEO/SEO.tsx` (13 pages).
 - **`charts/`** (barrel: `CareerTimeline`, `GitHubStatsChart` only) — internal helpers in

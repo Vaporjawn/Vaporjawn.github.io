@@ -110,8 +110,9 @@ per-route-boundary).
   `AdminHeader` and `Footer` bracket a `<Box component="main" id="main-content" tabIndex={-1}>`
   containing the routed content; `SkipNavigation` sits just under `CssBaseline`, jumping
   focus to `#main-content`.
-- Dark mode is `useState` lifted into `Router`, persisted to `localStorage` under
-  `vaporjawn-theme-mode`, defaulting to `window.matchMedia("(prefers-color-scheme: dark)")`.
+- Theme mode is owned by `hooks/useThemeMode`, called in `Router`. The saved value is the visitor's
+  choice (`"system"`, `"light"` or `"dark"`) under `localStorage["vaporjawn-theme-mode"]`; while it is
+  `"system"` the mode follows `prefers-color-scheme` live. Older saved `"light"`/`"dark"` values stay valid.
 - **Orphaned page**: `src/pages/AnalyticsDashboard/AnalyticsDashboard.tsx` (394 lines)
   exists on disk with zero route and zero imports anywhere — dead code, distinct from
   the real admin dashboard at `/admin`.
@@ -219,9 +220,17 @@ component level.
 ### 5.1 Universally used
 - **`SEO/SEO.tsx`** — `react-helmet-async` wrapper: meta tags, OG, Twitter Card, hardcoded
   `schema.org/Person` JSON-LD. Imported by all 13 content pages.
-- **`header/header.tsx`** (`Header`) + **`header/AdminHeader.tsx`** — site nav vs. admin
-  nav (session countdown timer, logout confirmation dialog), both using
-  **`header/components/darkModeToggle.tsx`**.
+- **`header/header.tsx`** (`Header`) — thin composition. From the theme's `lg` breakpoint (1024px) it is a
+  bar: logo, `DesktopNav` (real router links in a `<nav aria-label="Primary">`, active page by prefix
+  match, sliding underline), social icons, `ThemeModeMenu` (System/Light/Dark) and a Contact button.
+  Icons, larger text and the social icons need 1440px (`ROOMY_QUERY`). Below `lg` the top bar is
+  logo + theme menu and navigation is `MobileBottomNav` (Home, Projects, Blog, Contact) plus a More
+  `SwipeableDrawer` sheet (About, Services, Resume, Activity). The bar slides off-screen on scroll
+  down (not `visibility: hidden`, so tabbing into it brings it back), publishes its height as the
+  `--header-height` CSS variable that `router.tsx` uses for the page offset and `html`
+  `scroll-padding-top`, and its background comes from `helpers/createHeaderBackground` (a 20% dark layer
+  keeps white text above 4.5:1). `MobileNavSpacer` after the footer keeps the bottom bar off it.
+  Nav data lives in `header/constants/navItems.ts`.
 - **`footer/footer.tsx`** (`Footer`) — brand blurb from `usePortfolio()`, nav link columns
   from local `constants.ts`, full social icon row via `socials/`.
 - **`errorBoundary/errorBoundary.tsx`** — class component (required for
@@ -298,7 +307,7 @@ Flagged for cleanup or intentional archival — see §10:
 - `testimonials/TestimonialsCarousel.tsx` (despite `src/data/testimonials.json` existing
   as ready-to-use content for it)
 - `Skeleton/SkeletonLoader.tsx`
-- `ThemeToggle/ThemeToggle.tsx` (functionally superseded by `header/components/darkModeToggle.tsx`)
+- `ThemeToggle/ThemeToggle.tsx` (functionally superseded by `header/components/ThemeModeMenu`)
 
 ## 6. Hooks, Contexts, Utils, Data — the glue layer
 
@@ -563,7 +572,7 @@ Documenting these explicitly so future sessions don't have to rediscover them:
    same list, not derived from each other.
 6. **Dead components** (§5.7): `illustrations/*`, `testimonials/TestimonialsCarousel.tsx`
    (despite ready `testimonials.json` content existing for it), `Skeleton/SkeletonLoader.tsx`,
-   `ThemeToggle/ThemeToggle.tsx` (superseded by `header/components/darkModeToggle.tsx`).
+   `ThemeToggle/ThemeToggle.tsx` (superseded by `header/components/ThemeModeMenu`).
    Plus the orphaned `pages/AnalyticsDashboard/AnalyticsDashboard.tsx` page (§3).
 7. **`TestimonialsCarousel`'s `autoPlay` mode calls `setTimeout` directly in the render
    body** rather than inside a `useEffect` — a likely bug/anti-pattern, moot only because

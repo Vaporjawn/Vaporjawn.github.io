@@ -129,7 +129,7 @@ note blindly past its own snapshot date.
   calls `setTimeout` directly in the render body instead of inside a `useEffect`.
 - `components/Skeleton/SkeletonLoader.tsx`
 - `components/ThemeToggle/ThemeToggle.tsx` — superseded by
-  `components/header/components/darkModeToggle.tsx`, which is the one actually wired in.
+  `components/header/components/ThemeModeMenu`, which is the one actually wired in.
 - `pages/AnalyticsDashboard/AnalyticsDashboard.tsx` — a whole orphaned page, no route.
 
 None of these are broken, they're just not reachable from any route/import. Safe
