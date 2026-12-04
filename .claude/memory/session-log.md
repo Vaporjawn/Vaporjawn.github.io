@@ -547,3 +547,12 @@ dark band in both modes on purpose (option "keep dark" from the suggestions; its
 Gotchas: (1) in light mode `MuiTypography` h1/h2 gradients must not use the neon cyan/pink stops; (2) a
 white-on-gradient button needs the gradient's own stops measured (my first scan only looked at the ancestor);
 (3) the About tests (`AboutBioSection`, `aboutPage` "email button") fail at HEAD and are unrelated.
+
+## 2026-12-04 - Activity page overhaul (18 suggestions implemented)
+Commit graph replaced by a day-grouped timeline; filters in the URL; summary strip; blog posts and npm per-version
+releases as sources; heatmap/streaks; build-time snapshot (`scripts/build-activity-snapshot`, needs `GITHUB_TOKEN`,
+`deploy-pages.yml` now also runs every 6 h); both data hooks moved to TanStack Query with real refresh promises.
+Gotchas: GitHub PushEvent payloads no longer carry commits (old "N commits" text was always 0, so pushes read
+"Pushed to <branch>" with a compare link); `<Toaster />` was only mounted inside ContactForm, so the activity page
+mounts its own; `SEO` appends the site name itself, so pass a title without it and no `url`; the snapshot is untrusted
+input and is validated in `parseActivitySnapshot`; npm packages without a date must never be given `now`.

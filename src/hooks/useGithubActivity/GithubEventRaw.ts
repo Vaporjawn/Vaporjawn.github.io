@@ -7,9 +7,11 @@ export interface GithubEventRaw {
   actor?: { login: string; avatar_url?: string; url?: string };
   // Partial payload shape for event types we normalize; unknown fields ignored.
   payload?: {
-    // PushEvent
+    // PushEvent. GitHub's public events feed no longer includes `commits`, only the refs and shas.
     commits?: { message?: string }[];
     ref?: string;
+    head?: string;
+    before?: string;
     // PR
     action?: string;
     number?: number;

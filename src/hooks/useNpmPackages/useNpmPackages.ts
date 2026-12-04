@@ -1,36 +1,42 @@
-import { useState, useRef, useCallback, useEffect } from "react";
+import { useCallback } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { describeActivityError } from "../activityFetch/describeActivityError";
+import { fetchNpmPackages } from "./fetchNpmPackages";
 import type { NpmPackageNormalized } from "./NpmPackageNormalized";
-import { fetchNpmWeeklyDownloads } from "./fetchNpmWeeklyDownloads";
-import type { RawNpmSearchResultItem } from "./RawNpmSearchResultItem";
-import { normalizeNpmSearchResult } from "./normalizeNpmSearchResult";
+import { readNpmPackagesCache } from "./readNpmPackagesCache";
+import { writeNpmPackagesCache } from "./writeNpmPackagesCache";
 
 interface UseNpmPackagesOptions {
   maintainer?: string; // default: vaporjawn
-  size?: number; // limit results (npm search default 20). We'll default to 20 to capture new packages automatically.
+  size?: number; // limit results (npm search default 20)
   cacheTtlMs?: number; // default 12h
   fetchDownloads?: boolean; // default true - enrich with weekly downloads
+  retry?: number | false; // retries after a failed request (default 1)
 }
 
 interface UseNpmPackagesState {
   packages: NpmPackageNormalized[];
+  /** True only while there is no data to show yet */
   loading: boolean;
+  /** True during any fetch, including a background refresh over cached data */
+  refreshing: boolean;
+  /** Banner text for the latest failure, null when the last fetch worked */
   error: string | null;
-  refresh: () => void;
+  /** When the data on screen was fetched (ms), 0 when there is none */
+  dataUpdatedAt: number;
+  /** Refetches; resolves when fresh data arrived and rejects when the fetch failed */
+  refresh: () => Promise<void>;
 }
 
 const DEFAULT_CACHE_KEY = "npm_packages_vaporjawn_v1";
 
 const DEFAULT_TTL = 1000 * 60 * 60 * 12;
 
-interface CachedData {
-  fetchedAt: number;
-  data: NpmPackageNormalized[];
-}
-
 /**
- * Hook to fetch & cache npm packages by maintainer. Implements stale-while-revalidate style:
- * - Returns cached data immediately if present & fresh
- * - Always triggers background revalidation (unless a fetch already running)
+ * Loads npm packages by maintainer with TanStack Query. The last good result is kept in localStorage so a repeat visit paints at once and revalidates in the background; cached data stays available while a refetch runs or fails.
+ *
+ * @param options - Maintainer, result size, cache lifetime, download enrichment and retry count
+ * @returns Packages, loading flags, error text and an awaitable refresh
  */
 export const useNpmPackages = (options: UseNpmPackagesOptions = {}): UseNpmPackagesState => {
   const {
@@ -38,116 +44,34 @@ export const useNpmPackages = (options: UseNpmPackagesOptions = {}): UseNpmPacka
     size = 20,
     cacheTtlMs = DEFAULT_TTL,
     fetchDownloads = true,
+    retry = 1,
   } = options;
-
-  const [packages, setPackages] = useState<NpmPackageNormalized[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string | null>(null);
-  const inFlightRef = useRef<boolean>(false);
-
   const cacheKey = `${DEFAULT_CACHE_KEY}_${maintainer}_${size}`;
 
-  const readCache = useCallback((): CachedData | null => {
-    try {
-      const raw = localStorage.getItem(cacheKey);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw) as CachedData;
-      if (!parsed.fetchedAt || !Array.isArray(parsed.data)) return null;
-      return parsed;
-  } catch {
-      return null;
-    }
-  }, [cacheKey]);
-
-  const writeCache = useCallback(
-    (data: NpmPackageNormalized[]) => {
-      try {
-        const payload: CachedData = { fetchedAt: Date.now(), data };
-        localStorage.setItem(cacheKey, JSON.stringify(payload));
-  } catch {
-        // ignore quota errors
-      }
+  const query = useQuery<NpmPackageNormalized[], Error>({
+    queryKey: ["npm-packages", maintainer, size, fetchDownloads],
+    queryFn: async () => {
+      const data = await fetchNpmPackages(maintainer, size, fetchDownloads);
+      writeNpmPackagesCache(cacheKey, data);
+      return data;
     },
-    [cacheKey]
-  );
+    staleTime: cacheTtlMs,
+    retry,
+    initialData: () => readNpmPackagesCache(cacheKey)?.data,
+    initialDataUpdatedAt: () => readNpmPackagesCache(cacheKey)?.fetchedAt,
+  });
 
-  const enrichDownloads = useCallback(async (items: NpmPackageNormalized[]) => {
-    if (!fetchDownloads) return items;
-    // Limit concurrent fetches to avoid hammering API (max 10 packages)
-    const slice = items.slice(0, 10);
-    const enriched = await Promise.all(
-      slice.map(async (p) => {
-        const weeklyDownloads = await fetchNpmWeeklyDownloads(p.name);
-        return { ...p, weeklyDownloads };
-      })
-    );
-    // Merge enriched slice back
-    return items.map((p) => {
-      const enrichedMatch = enriched.find((e) => e.name === p.name);
-      return enrichedMatch || p;
-    });
-  }, [fetchDownloads]);
+  const { refetch } = query;
+  const refresh = useCallback(async () => {
+    await refetch({ throwOnError: true });
+  }, [refetch]);
 
-  const fetchData = useCallback(async (force = false) => {
-    if (inFlightRef.current) return; // prevent duplicate fetches
-    inFlightRef.current = true;
-    setLoading(true);
-    setError(null);
-    try {
-      const url = `https://registry.npmjs.org/-/v1/search?text=maintainer:${encodeURIComponent(
-        maintainer
-      )}&size=${size}`;
-      const resp = await fetch(url);
-      if (!resp.ok) throw new Error(`npm search failed (${resp.status})`);
-      const json = await resp.json();
-      const items: RawNpmSearchResultItem[] = json.objects || [];
-      let normalized = items.map(normalizeNpmSearchResult);
-
-      // Sort newest first (by published date)
-      normalized.sort((a, b) => {
-        const da = a.publishedAt ? new Date(a.publishedAt).getTime() : 0;
-        const db = b.publishedAt ? new Date(b.publishedAt).getTime() : 0;
-        return db - da;
-      });
-
-      normalized = await enrichDownloads(normalized);
-
-      setPackages(normalized);
-      writeCache(normalized);
-    } catch (e: unknown) {
-      if (!force) {
-        // Only set error if no usable cached data
-        if (e instanceof Error) {
-          setError(e.message);
-        } else {
-          setError("Failed to load npm packages");
-        }
-      }
-    } finally {
-      setLoading(false);
-      inFlightRef.current = false;
-    }
-  }, [maintainer, size, enrichDownloads, writeCache]);
-
-  // Initial load (cache + revalidate)
-  useEffect(() => {
-    const cached = readCache();
-    if (cached) {
-      const isFresh = Date.now() - cached.fetchedAt < cacheTtlMs;
-      setPackages(cached.data);
-      // Revalidate if stale
-      if (!isFresh) {
-        fetchData();
-      }
-    } else {
-      fetchData();
-    }
-  }, [cacheTtlMs, readCache, fetchData]);
-
-  const refresh = useCallback(() => {
-    // Force bypass cache and fetch fresh data
-    fetchData(true);
-  }, [fetchData]);
-
-  return { packages, loading, error, refresh };
+  return {
+    packages: query.data ?? [],
+    loading: query.isLoading,
+    refreshing: query.isFetching,
+    error: query.error ? describeActivityError(query.error, query.dataUpdatedAt || undefined, "npm") : null,
+    dataUpdatedAt: query.dataUpdatedAt,
+    refresh,
+  };
 };

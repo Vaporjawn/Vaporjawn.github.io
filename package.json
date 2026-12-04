@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "vite --host",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run snapshot:activity && npm run typecheck && vite build",
+    "snapshot:activity": "node scripts/build-activity-snapshot/build-activity-snapshot.mjs",
     "lint": "eslint . --format stylish --report-unused-disable-directives --max-warnings 4",
     "lint:fix": "eslint . --fix --format stylish --report-unused-disable-directives",
     "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,md}\"",

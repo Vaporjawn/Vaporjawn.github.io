@@ -6,6 +6,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ['main']
+  # Rebuild every 6 hours so the build-time activity snapshot (public/data/activity.json) stays current.
+  schedule:
+    - cron: '17 */6 * * *'
   # Allow manual workflow dispatch
   workflow_dispatch:
 
@@ -51,6 +54,8 @@ jobs:
           VITE_HOTJAR_SITE_ID: ${{ secrets.VITE_HOTJAR_SITE_ID }}
           VITE_HOTJAR_VERSION: ${{ secrets.VITE_HOTJAR_VERSION }}
           VITE_FORM_ENDPOINT: ${{ secrets.VITE_FORM_ENDPOINT }}
+          # Read by scripts/build-activity-snapshot (public data only); not exposed to the client bundle.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run build
 
       - name: Setup Pages

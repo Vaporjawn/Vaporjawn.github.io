@@ -80,8 +80,10 @@ src/
   components/          # Shared, reusable components (16 subdirs)
     OptimizedImage/    # Lazy-load wrapper with <picture>/WebP support (only used once)
     SEO/               # react-helmet-async wrapper — used by all 13 content pages
-    activity/          # Commit-graph + npm-activity subsystem (most sophisticated;
-                        # page-scoped to /activity)
+    activity/          # Day-grouped activity timeline, filters, summary strip, npm section,
+                        # contribution heatmap (page-scoped to /activity). Data: build-time
+                        # snapshot public/data/activity.json (scripts/build-activity-snapshot,
+                        # rebuilt every 6 h by deploy-pages.yml) + live GitHub/npm fallback.
     charts/            # CareerTimeline, GitHubStatsChart (barrel exports); internal
                         # helpers in charts/components/ (StatCard, TimelineItem) and
                         # charts/utils/ (timelineUtils, githubStatsUtils). GitHubStatsChart

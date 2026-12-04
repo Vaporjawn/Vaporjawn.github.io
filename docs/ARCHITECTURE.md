@@ -263,17 +263,34 @@ component level.
   bucketing keeps the top N by repo count and folds the rest into "Other"; unknown
   languages fall back to a rotating color palette rather than a hardcoded map miss.
 
-### 5.3 `activity/` — most sophisticated subsystem, page-scoped to `/activity`
-"GitKraken-inspired" commit-graph renderer:
-- **`CommitGraph.tsx`** — groups `CommitGraphEvent[]` into lanes (GitHub trunk +
-  per-repo branches + an npm lane), renders glyph nodes (push/PR/merge/release/fork/
-  star/issue/comment/npm-publish) with connector lines, plus an offscreen `<ol>`
-  mirroring the graph for screen readers.
-- **`ActivityLegend.tsx`**, **`GitHubSection.tsx`** (graph/list toggle, refresh, loading/
-  error states), **`NpmSection.tsx`** (recent package list) — Paper-card wrappers.
-- **`constants.ts`**, **`utils.ts`** (`relativeTime`, `colorForLane`), **`types.ts`**.
-- Consumed only by `pages/activity/activityPage.tsx`, alongside
-  **`PullToRefresh/PullToRefresh.tsx`** (raw touch-event pull-to-refresh, no library).
+### 5.3 `activity/` — day-grouped timeline, page-scoped to `/activity`
+(Replaced the GitKraken-style commit graph on 2026-12-04; the graph, its lane colours,
+graph/list toggle, `maxRepos` and `heightPerNode` are gone.)
+- **Page** (`pages/activity/activityPage.tsx`): intro, one page-level Refresh button plus
+  GitHub/npm profile chips, `FreshnessLine`, `SummaryStrip`, `ContributionCalendar`,
+  `NpmSection`, `ActivityFeed`. Filters live in the URL (`kinds`, `src`, `repo`, `q`).
+- **Timeline** (`Timeline/`): sticky day headers, one icon per kind from `kindMeta.ts`
+  (the single source for label, icon, colour and default visibility), repo badges,
+  relative time with exact-time tooltip, and runs of same day/kind/repo collapsed into
+  one expandable row (`utils/collapseRuns`). Low-signal kinds (star, fork, issue-comment,
+  pr-close, issue-close, other) are hidden by default with a "+N hidden" hint.
+- **Sources**: GitHub events, npm per-version publishes (registry packument `time` map;
+  undated packages are never given a date), and blog posts (`utils/blogLoader`).
+  `utils/mergeActivityEvents` merges them.
+- **Data flow**: `useGithubActivity` reads `public/data/activity.json` first (built by
+  `scripts/build-activity-snapshot/` from GitHub GraphQL when `GITHUB_TOKEN` is present;
+  gitignored; ignored when older than 48 h), then adds live public events newer than the
+  snapshot, and falls back to live events alone. The snapshot is untrusted input
+  (`parseActivitySnapshot` validates and caps it). `deploy-pages.yml` rebuilds every
+  6 hours (GitHub disables scheduled workflows after 60 days of repo inactivity).
+  Both hooks use TanStack Query; `refresh()` is a real promise that rejects on failure and
+  cached data stays on screen during a refetch or error. Errors are typed in
+  `hooks/activityFetch` (offline, rate-limit with reset time, http).
+- **Heatmap**: `ContributionCalendar/` draws the year, current and longest streak from the
+  snapshot's contributions only (shows nothing without a snapshot).
+- Consumed only by the activity page, alongside **`PullToRefresh/PullToRefresh.tsx`**.
+- Tests: `components/activity/__tests__/`, `hooks/__tests__/`, `pages/activity/activityPage.test.tsx`,
+  `scripts/build-activity-snapshot/**/*.test.mjs`, `e2e/activity.spec.ts` (network mocked).
 
 ### 5.4 GitHub contributions graph — REMOVED (2026-08-01, §3.1 step 4)
 This subsection used to document a 3-tier fallback chain (`github/GitHubContributions.tsx`
@@ -352,8 +369,8 @@ demands `.tsx` files export only components).
 |---|---|---|
 | `useIntersectionObserver` | `[ref, isVisible]` | Thin native `IntersectionObserver` wrapper; powers scroll animations and `OptimizedImage`. |
 | `usePortfolioData` | `usePortfolio()`, `useProjects()`, `useSkills()`, `useSocial()` | Consumer hooks over `PortfolioContext`. `useSkills` flattens the 10 fixed categories into `allSkills` + per-category getters. |
-| `useNpmPackages` | `{packages, loading, error, refresh}` | Hits `registry.npmjs.org` client-side; localStorage stale-while-revalidate cache, 12h TTL. |
-| `useGithubActivity` | `{events, loading, error, refresh}` | Hits `api.github.com/users/{user}/events/public` (unauthenticated, 60 req/hr limit); 10-min cache TTL. |
+| `useNpmPackages` | `{packages, loading, error, refresh, refreshing, dataUpdatedAt}` | TanStack Query over `registry.npmjs.org`; localStorage seeds the first paint (12h TTL); `refresh()` rejects on failure. Companion hooks: `useNpmVersionEvents`, `useNpmDownloadsRange`. |
+| `useGithubActivity` | `{events, contributions, loading, refreshing, error, dataUpdatedAt, snapshotGeneratedAt, refresh}` | Build-time snapshot first, live `events/public` supplement or fallback (60 req/hr unauthenticated); TanStack Query; see §5.3. |
 | `useGithubRepos` | `{repos, loading, error, refresh, lastUpdated}` | Hits `api.github.com/users/{user}/repos`; 3h cache TTL, filters forks by default. As of 2026-08-01 called from **both** `pages/activity/activityPage.tsx` and `pages/home/homePage.tsx` (the latter feeds `GitHubStatsChart` via `charts/utils/githubStatsUtils.ts` — §3.1 step 5, §5.2). |
 | `useDevpostProjects` | `{projects, loading, error, lastUpdated, refresh}` | **Scrapes** the public Devpost profile HTML via `fetch` + `DOMParser` (no official API); 6h cache TTL. |
 | `useSwipeGesture` | `ref` | Raw touch-event swipe detection, no library. |

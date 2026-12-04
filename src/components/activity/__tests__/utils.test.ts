@@ -4,7 +4,7 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { relativeTime, colorForLane } from "../utils";
+import { relativeTime } from "../utils";
 
 describe("relativeTime", () => {
   beforeEach(() => {
@@ -100,48 +100,5 @@ describe("relativeTime", () => {
 
     // The function would need to add date.getTime() !== NaN check to return ""
     // For now, documenting actual behavior
-  });
-});
-
-describe("colorForLane", () => {
-  it("returns colors from PALETTE in sequence", () => {
-    // PALETTE has 8 colors
-    const color0 = colorForLane(0);
-    const color1 = colorForLane(1);
-    const color7 = colorForLane(7);
-
-    expect(color0).toBeTruthy();
-    expect(color1).toBeTruthy();
-    expect(color7).toBeTruthy();
-    expect(color0).not.toBe(color1);
-  });
-
-  it("wraps around for indices beyond palette length", () => {
-    const color0 = colorForLane(0);
-    const color8 = colorForLane(8); // Should wrap to index 0
-    const color16 = colorForLane(16); // Should wrap to index 0 again
-
-    expect(color8).toBe(color0);
-    expect(color16).toBe(color0);
-  });
-
-  it("handles negative indices by wrapping correctly", () => {
-    // PALETTE has 8 colors, so -1 should map to 7
-    const colorNeg1 = colorForLane(-1);
-
-    // JavaScript modulo with negative numbers: -1 % 8 = -1, not 7
-    // So our implementation uses: PALETTE[index % PALETTE.length]
-    // -1 % 8 = -1 in JS, so PALETTE[-1] = undefined
-    // This documents the current edge case behavior
-
-    // Current implementation doesn't handle negative indices
-    expect(colorNeg1).toBeUndefined();
-  });
-
-  it("returns consistent colors for the same index", () => {
-    const color1 = colorForLane(3);
-    const color2 = colorForLane(3);
-
-    expect(color1).toBe(color2);
   });
 });

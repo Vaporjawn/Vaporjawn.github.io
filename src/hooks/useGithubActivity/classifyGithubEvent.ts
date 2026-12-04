@@ -3,7 +3,7 @@ import type { GithubActivityItem } from "./GithubActivityItem";
 import type { GithubActivityKind } from "./GithubActivityKind";
 
 /**
- * Maps one raw GitHub events API entry to the activity item shown on the activity page, picking its kind and label from the event type.
+ * Maps one raw GitHub events API entry to the activity item shown on the activity page, picking its kind and label from the event type. Push events are labelled by branch only, because the public events feed no longer lists commits.
  *
  * @param e - Raw event from the GitHub API
  * @returns The normalized activity item
@@ -27,10 +27,13 @@ export const classifyGithubEvent = (e: GithubEventRaw): GithubActivityItem => {
   switch (type) {
     case "PushEvent": {
       kind = "push";
-      const commits = Array.isArray(e.payload?.commits) ? e.payload!.commits.length : 0;
-      const ref = e.payload?.ref?.split("/").pop();
-      message = `Pushed ${commits} commit${commits === 1 ? "" : "s"} to ${ref || "main"}`;
-      url = `https://github.com/${repo}/commits/${ref || "main"}`;
+      const branch = e.payload?.ref?.replace(/^refs\/heads\//, "") || "main";
+      const { before, head } = e.payload ?? {};
+      message = `Pushed to ${branch}`;
+      url =
+        before && head
+          ? `https://github.com/${repo}/compare/${before}...${head}`
+          : `https://github.com/${repo}/commits/${branch}`;
       break;
     }
     case "PullRequestEvent": {
@@ -43,6 +46,9 @@ export const classifyGithubEvent = (e: GithubEventRaw): GithubActivityItem => {
       } else if (action === "closed" && e.payload?.pull_request?.merged) {
         kind = "pr-merge";
         message = `Merged PR #${prNumber} in ${repo}`;
+      } else if (action === "closed") {
+        kind = "pr-close";
+        message = `Closed PR #${prNumber} in ${repo}`;
       } else {
         kind = "other";
         message = `PR ${action} #${prNumber} in ${repo}`;
@@ -75,6 +81,9 @@ export const classifyGithubEvent = (e: GithubEventRaw): GithubActivityItem => {
       if (action === "opened") {
         kind = "issue-open";
         message = `Opened issue #${issueNumber} in ${repo}`;
+      } else if (action === "closed") {
+        kind = "issue-close";
+        message = `Closed issue #${issueNumber} in ${repo}`;
       } else {
         kind = "other";
         message = `Issue ${action} #${issueNumber} in ${repo}`;

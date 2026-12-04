@@ -6,35 +6,35 @@
 
 // Type exports
 export type {
-  CommitGraphEvent,
-  CommitGraphProps,
-  GitHubSectionProps,
-  LaneInfo,
-  LegendItem,
+  ActivityEvent,
+  ActivityFeedProps,
+  ActivityFilters,
+  ActivityKind,
+  ActivitySource,
+  ActivitySummary,
+  ContributionDay,
+  KindMeta,
   NpmSectionProps,
-  Row,
+  TimelineDay,
+  TimelineItem,
 } from "./types";
 
 // Constant exports
-export {
-  GITHUB_PROFILE_URL,
-  KIND_ITEMS,
-  KIND_LABELS,
-  LANE_WIDTH,
-  LEFT_PAD,
-  NODE_SIZE_BRANCH,
-  NODE_SIZE_TRUNK,
-  NPM_PROFILE_URL,
-  PALETTE,
-  RADIUS_BRANCH,
-  RADIUS_TRUNK,
-} from "./constants";
+export { FEED_PAGE_SIZE, GITHUB_PROFILE_URL, NPM_PROFILE_URL } from "./constants";
+export { ALL_KINDS, KIND_META } from "./kindMeta";
 
 // Utility exports
-export { colorForLane, relativeTime } from "./utils";
+export { relativeTime } from "./utils";
 
 // Component exports
-export { ActivityLegend } from "./ActivityLegend";
-export { CommitGraph } from "./CommitGraph";
-export { GitHubSection } from "./GitHubSection";
+export { ActivityErrorBanner } from "./ActivityErrorBanner";
+export { ActivityFeed } from "./ActivityFeed";
+export { ActivityFilterBar } from "./ActivityFilterBar";
+export { ActivitySkeletonRows } from "./ActivitySkeletonRows";
+export { ContributionCalendar } from "./ContributionCalendar";
+export { FreshnessLine } from "./FreshnessLine";
+export { NpmDownloadsSparkline } from "./NpmDownloadsSparkline";
 export { NpmSection } from "./NpmSection";
+export { SummaryStrip } from "./SummaryStrip";
+export { SummaryTile } from "./SummaryTile";
+export { Timeline } from "./Timeline";

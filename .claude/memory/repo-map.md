@@ -43,8 +43,9 @@ gotchas-and-todos.md §In-flight refactor for the full blow-by-blow).
   **live** `useGithubRepos()` data via `homePage.tsx` + `charts/utils/githubStatsUtils.ts`
   (2026-08-01) — no more hard-coded mock stats; see gotchas-and-todos.md §In-flight
   refactor for the full story, including the broken-CI root cause it surfaced.
-- **`activity/`** — most sophisticated subsystem (commit-graph renderer, GitHub+npm
-  sections), page-scoped to `/activity` only.
+- **`activity/`** — day-grouped timeline (GitHub + npm versions + blog), filters in the URL,
+  summary strip, heatmap, npm section; page-scoped to `/activity`. Snapshot built by
+  `scripts/build-activity-snapshot/` (gitignored `public/data/activity.json`). Commit graph removed 2026-12-04.
 - **`github/` + `contribs/` — DELETED** (2026-08-01). Used to be a 3-tier
   contribution-graph fallback chain; removed along with the homepage section that used
   it. `contribs.yml` (CI) + `scripts/fetch-contribs.mjs` still run daily and still write

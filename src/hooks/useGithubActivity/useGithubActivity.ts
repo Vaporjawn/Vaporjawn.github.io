@@ -1,21 +1,36 @@
-import { useState, useRef, useCallback, useEffect } from "react";
+import { useCallback, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { describeActivityError } from "../activityFetch/describeActivityError";
+import type { ActivityData } from "./ActivityData";
+import type { ContributionDay } from "./ContributionDay";
+import { fetchGithubActivityData } from "./fetchGithubActivityData";
 import type { GithubActivityItem } from "./GithubActivityItem";
-import type { GithubEventRaw } from "./GithubEventRaw";
-import { classifyGithubEvent } from "./classifyGithubEvent";
 import type { GithubActivityKind } from "./GithubActivityKind";
+import { readGithubActivityCache } from "./readGithubActivityCache";
+import { writeGithubActivityCache } from "./writeGithubActivityCache";
 
 interface UseGithubActivityOptions {
   username?: string; // default vaporjawn
   perPage?: number; // default 30 (GitHub API default)
   cacheTtlMs?: number; // default 10m (events change more frequently than npm packages)
   includeTypes?: GithubActivityKind[]; // optional filter after normalization
+  retry?: number | false; // retries after a failed request (default 1)
 }
 
 interface UseGithubActivityState {
   events: GithubActivityItem[];
+  contributions: ContributionDay[];
+  snapshotGeneratedAt: string | null;
+  /** True only while there is no data to show yet */
   loading: boolean;
+  /** True during any fetch, including a background refresh over cached data */
+  refreshing: boolean;
+  /** Banner text for the latest failure, null when the last fetch worked */
   error: string | null;
-  refresh: () => void;
+  /** When the data on screen was fetched (ms), 0 when there is none */
+  dataUpdatedAt: number;
+  /** Refetches; resolves when fresh data arrived and rejects when the fetch failed */
+  refresh: () => Promise<void>;
 }
 
 const DEFAULT_USER = "vaporjawn";
@@ -24,16 +39,11 @@ const DEFAULT_TTL = 1000 * 60 * 10;
 
 const DEFAULT_CACHE_KEY = "gh_activity_v1";
 
-interface CachedData {
-  fetchedAt: number;
-  data: GithubActivityItem[];
-}
-
 /**
- * Loads recent public GitHub activity for a user, with a localStorage cache so repeat visits do not refetch.
+ * Loads recent GitHub activity with TanStack Query. The last good result is kept in localStorage so a repeat visit paints at once and revalidates in the background; cached data stays available while a refetch runs or fails.
  *
- * @param options - Username, cache lifetime and event limit
- * @returns Loading, error and activity item state
+ * @param options - Username, cache lifetime, event limit and retry count
+ * @returns Events, contributions, loading flags, error text and an awaitable refresh
  */
 export const useGithubActivity = (options: UseGithubActivityOptions = {}): UseGithubActivityState => {
   const {
@@ -41,86 +51,41 @@ export const useGithubActivity = (options: UseGithubActivityOptions = {}): UseGi
     perPage = 30,
     cacheTtlMs = DEFAULT_TTL,
     includeTypes,
+    retry = 1,
   } = options;
-
-  const [events, setEvents] = useState<GithubActivityItem[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string | null>(null);
-  const inFlightRef = useRef<boolean>(false);
-
   const cacheKey = `${DEFAULT_CACHE_KEY}_${username}_${perPage}`;
 
-  const readCache = useCallback((): CachedData | null => {
-    try {
-      const raw = localStorage.getItem(cacheKey);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw) as CachedData;
-      if (!parsed.fetchedAt || !Array.isArray(parsed.data)) return null;
-      return parsed;
-    } catch {
-      return null;
-    }
-  }, [cacheKey]);
-
-  const writeCache = useCallback(
-    (data: GithubActivityItem[]) => {
-      try {
-        const payload: CachedData = { fetchedAt: Date.now(), data };
-        localStorage.setItem(cacheKey, JSON.stringify(payload));
-      } catch {
-        // ignore
-      }
+  const query = useQuery<ActivityData, Error>({
+    queryKey: ["github-activity", username, perPage],
+    queryFn: async () => {
+      const data = await fetchGithubActivityData(username, perPage);
+      writeGithubActivityCache(cacheKey, data);
+      return data;
     },
-    [cacheKey]
-  );
+    staleTime: cacheTtlMs,
+    retry,
+    initialData: () => readGithubActivityCache(cacheKey)?.data,
+    initialDataUpdatedAt: () => readGithubActivityCache(cacheKey)?.fetchedAt,
+  });
 
-  const fetchData = useCallback(async (force = false) => {
-    if (inFlightRef.current) return;
-    inFlightRef.current = true;
-    setLoading(true);
-    setError(null);
-    try {
-      const url = `https://api.github.com/users/${encodeURIComponent(username)}/events/public?per_page=${perPage}`;
-      const resp = await fetch(url, {
-        headers: {
-          // Accept header for potential future compatibility
-          Accept: "application/vnd.github+json",
-        },
-      });
-      if (!resp.ok) throw new Error(`GitHub activity failed (${resp.status})`);
-      const json: GithubEventRaw[] = await resp.json();
-      let normalized = json.map(classifyGithubEvent);
-      if (includeTypes && includeTypes.length) {
-        normalized = normalized.filter((e) => includeTypes.includes(e.kind));
-      }
-      // Sort newest first (API returns newest first already, but ensure)
-      normalized.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-      setEvents(normalized);
-      writeCache(normalized);
-    } catch (e: unknown) {
-      if (!force) {
-        if (e instanceof Error) setError(e.message); else setError("Failed to load GitHub activity");
-      }
-    } finally {
-      setLoading(false);
-      inFlightRef.current = false;
-    }
-  }, [username, perPage, includeTypes, writeCache]);
+  const { refetch } = query;
+  const refresh = useCallback(async () => {
+    await refetch({ throwOnError: true });
+  }, [refetch]);
 
-  useEffect(() => {
-    const cached = readCache();
-    if (cached) {
-      const isFresh = Date.now() - cached.fetchedAt < cacheTtlMs;
-      setEvents(cached.data);
-      if (!isFresh) fetchData();
-    } else {
-      fetchData();
-    }
-  }, [cacheTtlMs, readCache, fetchData]);
+  const events = useMemo(() => {
+    const all = query.data?.events ?? [];
+    return includeTypes && includeTypes.length ? all.filter((e) => includeTypes.includes(e.kind)) : all;
+  }, [query.data, includeTypes]);
 
-  const refresh = useCallback(() => {
-    fetchData(true);
-  }, [fetchData]);
-
-  return { events, loading, error, refresh };
+  return {
+    events,
+    contributions: query.data?.contributions ?? [],
+    snapshotGeneratedAt: query.data?.snapshotGeneratedAt ?? null,
+    loading: query.isLoading,
+    refreshing: query.isFetching,
+    error: query.error ? describeActivityError(query.error, query.dataUpdatedAt || undefined, "GitHub") : null,
+    dataUpdatedAt: query.dataUpdatedAt,
+    refresh,
+  };
 };

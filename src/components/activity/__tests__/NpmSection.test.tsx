@@ -3,10 +3,12 @@
  * @module components/activity/__tests__/NpmSection.test
  */
 
-import { render, screen } from "@testing-library/react";
-import { describe, it, expect, vi } from "vitest";
+import type { ComponentProps } from "react";
+import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NpmSection } from "../NpmSection";
+import { renderWithProviders } from "./renderWithProviders";
 
 describe("NpmSection", () => {
   const mockPackages = [
@@ -28,201 +30,71 @@ describe("NpmSection", () => {
     },
   ];
 
-  const mockProfileUrl = "https://www.npmjs.com/~vaporjawn";
-  const mockRefresh = vi.fn();
+  const profileUrl = "https://www.npmjs.com/~vaporjawn";
+  const onRetry = vi.fn();
 
-  it("renders npm packages section heading", () => {
-    render(
-      <NpmSection
-        packages={mockPackages}
-        loading={false}
-        error={null}
-        refresh={mockRefresh}
-        profileUrl={mockProfileUrl}
-      />
+  beforeEach(() => {
+    // The sparkline rows request a month of downloads; answer with a small series.
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ downloads: [{ downloads: 1 }, { downloads: 4 }, { downloads: 2 }] }) }))
+    );
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    onRetry.mockClear();
+  });
+
+  /** Renders the section with default props. */
+  const renderSection = (props: Partial<ComponentProps<typeof NpmSection>> = {}) =>
+    renderWithProviders(
+      <NpmSection packages={mockPackages} loading={false} error={null} onRetry={onRetry} profileUrl={profileUrl} {...props} />
     );
 
+  it("renders the heading, package rows and the profile button", () => {
+    renderSection();
     expect(screen.getByRole("heading", { name: /npm Packages/i })).toBeInTheDocument();
+    expect(screen.getByText("@vaporjawn/test-package @ 1.2.3")).toBeInTheDocument();
+    expect(screen.getByText("another-package @ 2.0.0")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /View All on npm/i })).toHaveAttribute("href", profileUrl);
   });
 
-  it("displays loading state when loading is true", () => {
-    render(
-      <NpmSection
-        packages={[]}
-        loading={true}
-        error={null}
-        refresh={mockRefresh}
-        profileUrl={mockProfileUrl}
-      />
-    );
-
-    expect(screen.getByRole("progressbar")).toBeInTheDocument();
-  });
-
-  it("displays error message when error is present", () => {
-    const errorMessage = "Failed to fetch packages";
-    render(
-      <NpmSection
-        packages={[]}
-        loading={false}
-        error={errorMessage}
-        refresh={mockRefresh}
-        profileUrl={mockProfileUrl}
-      />
-    );
-
-    expect(screen.getByText(/Failed to load npm packages/i)).toBeInTheDocument();
-    expect(screen.getByText(new RegExp(errorMessage))).toBeInTheDocument();
-  });
-
-  it("displays package list when packages are provided", () => {
-    render(
-      <NpmSection
-        packages={mockPackages}
-        loading={false}
-        error={null}
-        refresh={mockRefresh}
-        profileUrl={mockProfileUrl}
-      />
-    );
-
-    expect(screen.getByText(/@vaporjawn\/test-package @ 1.2.3/)).toBeInTheDocument();
-    expect(screen.getByText(/another-package @ 2.0.0/)).toBeInTheDocument();
-  });
-
-  it("displays package descriptions and metadata", () => {
-    render(
-      <NpmSection
-        packages={mockPackages}
-        loading={false}
-        error={null}
-        refresh={mockRefresh}
-        profileUrl={mockProfileUrl}
-      />
-    );
-
-    expect(screen.getByText(/A test package for unit tests/)).toBeInTheDocument();
+  it("shows weekly downloads and an open-package link per row", () => {
+    renderSection();
     expect(screen.getByText(/1,250 downloads\/week/)).toBeInTheDocument();
-    expect(screen.getByText(/500 downloads\/week/)).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "open package" })).toHaveLength(2);
   });
 
-  it("displays \"No published packages\" when packages array is empty", () => {
-    render(
-      <NpmSection
-        packages={[]}
-        loading={false}
-        error={null}
-        refresh={mockRefresh}
-        profileUrl={mockProfileUrl}
-      />
-    );
-
-    expect(screen.getByText(/No published packages/i)).toBeInTheDocument();
+  it("draws a downloads sparkline once the month of downloads arrives", async () => {
+    renderSection();
+    await waitFor(() => expect(screen.getAllByRole("img", { name: "7 downloads in the last 30 days" })).toHaveLength(2));
   });
 
-  it("limits display to 8 packages", () => {
-    const manyPackages = Array.from({ length: 15 }, (_, i) => ({
-      name: `package-${i}`,
-      version: "1.0.0",
-      description: `Package ${i}`,
-      publishedAt: "2024-01-01T00:00:00Z",
-      npmUrl: `https://www.npmjs.com/package/package-${i}`,
-      weeklyDownloads: 100,
-    }));
-
-    render(
-      <NpmSection
-        packages={manyPackages}
-        loading={false}
-        error={null}
-        refresh={mockRefresh}
-        profileUrl={mockProfileUrl}
-      />
-    );
-
-    // Should only show first 8 packages
-    expect(screen.getByText(/package-0 @ 1.0.0/)).toBeInTheDocument();
-    expect(screen.getByText(/package-7 @ 1.0.0/)).toBeInTheDocument();
-    expect(screen.queryByText(/package-8 @ 1.0.0/)).not.toBeInTheDocument();
+  it("has no per-section refresh or profile icon buttons any more", () => {
+    renderSection();
+    expect(screen.queryByRole("button", { name: /refresh npm packages/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /open npm profile/i })).not.toBeInTheDocument();
   });
 
-  it("calls refresh function when refresh button is clicked", async () => {
-    const user = userEvent.setup();
-    render(
-      <NpmSection
-        packages={mockPackages}
-        loading={false}
-        error={null}
-        refresh={mockRefresh}
-        profileUrl={mockProfileUrl}
-      />
-    );
-
-    const refreshButton = screen.getByLabelText(/refresh npm packages/i);
-    await user.click(refreshButton);
-
-    expect(mockRefresh).toHaveBeenCalledTimes(1);
+  it("shows skeleton rows while loading with no data, not over existing data", () => {
+    const { unmount } = renderSection({ packages: [], loading: true });
+    expect(screen.getByRole("status", { name: "Loading npm packages" })).toBeInTheDocument();
+    unmount();
+    renderSection({ loading: true });
+    expect(screen.queryByRole("status", { name: "Loading npm packages" })).not.toBeInTheDocument();
+    expect(screen.getByText("another-package @ 2.0.0")).toBeInTheDocument();
   });
 
-  it("disables refresh button when loading", () => {
-    render(
-      <NpmSection
-        packages={[]}
-        loading={true}
-        error={null}
-        refresh={mockRefresh}
-        profileUrl={mockProfileUrl}
-      />
-    );
-
-    const refreshButton = screen.getByLabelText(/refresh npm packages/i);
-    expect(refreshButton).toBeDisabled();
+  it("shows an error banner with Retry and keeps the packages visible", async () => {
+    renderSection({ error: "npm request failed (500). Showing saved results from 3:00 PM." });
+    expect(screen.getByText(/npm request failed \(500\)/)).toBeInTheDocument();
+    expect(screen.getByText("another-package @ 2.0.0")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
   });
 
-  it("renders link to npm profile", () => {
-    render(
-      <NpmSection
-        packages={mockPackages}
-        loading={false}
-        error={null}
-        refresh={mockRefresh}
-        profileUrl={mockProfileUrl}
-      />
-    );
-
-    const profileLink = screen.getByRole("link", { name: /open npm profile/i });
-    expect(profileLink).toHaveAttribute("href", mockProfileUrl);
-    expect(profileLink).toHaveAttribute("target", "_blank");
-  });
-
-  it("renders View All on npm button", () => {
-    render(
-      <NpmSection
-        packages={mockPackages}
-        loading={false}
-        error={null}
-        refresh={mockRefresh}
-        profileUrl={mockProfileUrl}
-      />
-    );
-
-    const viewAllButton = screen.getByRole("link", { name: /View All on npm/i });
-    expect(viewAllButton).toHaveAttribute("href", mockProfileUrl);
-  });
-
-  it("renders package links when npmUrl is provided", () => {
-    render(
-      <NpmSection
-        packages={mockPackages}
-        loading={false}
-        error={null}
-        refresh={mockRefresh}
-        profileUrl={mockProfileUrl}
-      />
-    );
-
-    const packageLinks = screen.getAllByLabelText(/open package/i);
-    expect(packageLinks.length).toBe(2);
-    expect(packageLinks[0]).toHaveAttribute("href", mockPackages[0].npmUrl);
+  it("shows an empty message when there are no packages", () => {
+    renderSection({ packages: [] });
+    expect(screen.getByText("No published packages.")).toBeInTheDocument();
   });
 });
