@@ -10,7 +10,7 @@ describe("getDemoPreviewImage", () => {
   });
 
   it("returns undefined for projects without a screenshot and for prototype keys", () => {
-    expect(getDemoPreviewImage("Android-Image-Resizer")).toBeUndefined();
+    expect(getDemoPreviewImage("No-Such-Repo")).toBeUndefined();
     expect(getDemoPreviewImage("constructor")).toBeUndefined();
   });
 

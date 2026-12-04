@@ -60,6 +60,8 @@ describe("buildUnifiedProjects", () => {
       githubRepos: [
         {
           ...repo,
+          // A name with no captured screenshot, so the GitHub social image is the fallback.
+          name: "unlisted-repo",
           forksCount: 4,
           createdAt: "2024-03-01T00:00:00Z",
           archived: true,
