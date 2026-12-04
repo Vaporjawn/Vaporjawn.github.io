@@ -110,6 +110,24 @@ describe("Footer component", () => {
       }
     });
 
+    test("every quick link and service shows its own icon", () => {
+      renderFooter();
+      for (const [name, links] of [["Quick Links", quickLinks], ["Services", services]] as const) {
+        const nav = screen.getByRole("navigation", { name });
+        for (const link of links) {
+          expect(link.icon).toBeTruthy();
+          expect(within(nav).getByRole("link", { name: link.label }).querySelector("svg")).toBeTruthy();
+        }
+      }
+    });
+
+    test("each icon is unique within its column", () => {
+      for (const links of [quickLinks, services]) {
+        const icons = links.map((link) => link.icon);
+        expect(new Set(icons).size).toBe(icons.length);
+      }
+    });
+
     test("links to the RSS feed and the contact page", () => {
       renderFooter();
       expect(screen.getByRole("link", { name: "RSS feed" }).getAttribute("href")).toBe("/rss.xml");

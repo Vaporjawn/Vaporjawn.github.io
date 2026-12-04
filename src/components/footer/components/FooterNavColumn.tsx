@@ -33,7 +33,13 @@ export const FooterNavColumn: React.FC<FooterNavColumnProps> = ({ title, links }
   const idBase = useId();
 
   const linkNodes = links.map((link) => (
-    <FooterLink key={link.label} component={RouterLink} to={link.path}>
+    <FooterLink
+      key={link.label}
+      component={RouterLink}
+      to={link.path}
+      sx={{ display: "flex", alignItems: "center", gap: 1.25 }}
+    >
+      {link.icon && <link.icon aria-hidden="true" fontSize="small" sx={{ flexShrink: 0 }} />}
       {link.label}
     </FooterLink>
   ));

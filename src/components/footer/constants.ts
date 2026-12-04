@@ -4,6 +4,23 @@
  * @module components/footer/constants
  */
 
+import type { SvgIconComponent } from "@mui/icons-material";
+import ApiIcon from "@mui/icons-material/Api";
+import ArticleIcon from "@mui/icons-material/Article";
+import BusinessCenterIcon from "@mui/icons-material/BusinessCenter";
+import CloudIcon from "@mui/icons-material/Cloud";
+import CodeIcon from "@mui/icons-material/Code";
+import ContactMailIcon from "@mui/icons-material/ContactMail";
+import DataObjectIcon from "@mui/icons-material/DataObject";
+import DescriptionIcon from "@mui/icons-material/Description";
+import HandymanIcon from "@mui/icons-material/Handyman";
+import HomeIcon from "@mui/icons-material/Home";
+import InsightsIcon from "@mui/icons-material/Insights";
+import LanguageIcon from "@mui/icons-material/Language";
+import PaletteIcon from "@mui/icons-material/Palette";
+import PersonIcon from "@mui/icons-material/Person";
+import PsychologyIcon from "@mui/icons-material/Psychology";
+import WorkIcon from "@mui/icons-material/Work";
 import type { SocialLinkGroup } from "../../data/socialLinks";
 
 /** Contact address used when the portfolio data has none. */
@@ -24,6 +41,8 @@ export interface NavLink {
   label: string;
   /** Route path */
   path: string;
+  /** Icon shown before the label, when the link has one */
+  icon?: SvgIconComponent;
 }
 
 /**
@@ -31,14 +50,14 @@ export interface NavLink {
  * Links to main sections of the application
  */
 export const quickLinks: NavLink[] = [
-  { label: "Home", path: "/" },
-  { label: "About", path: "/about" },
-  { label: "Projects", path: "/projects" },
-  { label: "Blog", path: "/blog" },
-  { label: "Services", path: "/services" },
-  { label: "Contact", path: "/contact" },
-  { label: "Resume", path: "/resume" },
-  { label: "Activity", path: "/activity" },
+  { label: "Home", path: "/", icon: HomeIcon },
+  { label: "About", path: "/about", icon: PersonIcon },
+  { label: "Projects", path: "/projects", icon: WorkIcon },
+  { label: "Blog", path: "/blog", icon: ArticleIcon },
+  { label: "Services", path: "/services", icon: HandymanIcon },
+  { label: "Contact", path: "/contact", icon: ContactMailIcon },
+  { label: "Resume", path: "/resume", icon: DescriptionIcon },
+  { label: "Activity", path: "/activity", icon: InsightsIcon },
 ];
 
 /**
@@ -46,14 +65,14 @@ export const quickLinks: NavLink[] = [
  * Each entry links to the package card on /services that covers it
  */
 export const services: NavLink[] = [
-  { label: "Web Development", path: "/services#development" },
-  { label: "React Development", path: "/services#development" },
-  { label: "TypeScript Solutions", path: "/services#development" },
-  { label: "Cloud Solutions", path: "/services#development" },
-  { label: "API Development", path: "/services#development" },
-  { label: "Technical Consulting", path: "/services#consultation" },
-  { label: "UI/UX Design", path: "/services#development" },
-  { label: "Portfolio Development", path: "/services#development" },
+  { label: "Web Development", path: "/services#development", icon: LanguageIcon },
+  { label: "React Development", path: "/services#development", icon: CodeIcon },
+  { label: "TypeScript Solutions", path: "/services#development", icon: DataObjectIcon },
+  { label: "Cloud Solutions", path: "/services#development", icon: CloudIcon },
+  { label: "API Development", path: "/services#development", icon: ApiIcon },
+  { label: "Technical Consulting", path: "/services#consultation", icon: PsychologyIcon },
+  { label: "UI/UX Design", path: "/services#development", icon: PaletteIcon },
+  { label: "Portfolio Development", path: "/services#development", icon: BusinessCenterIcon },
 ];
 
 /**
