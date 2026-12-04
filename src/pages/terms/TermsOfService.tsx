@@ -86,7 +86,7 @@ const TermsOfService: React.FC = () => {
         url="https://vaporjawn.dev/terms"
       />
 
-      <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Container maxWidth="lg" sx={{ py: 2 }}>
         <MainTitle variant="h3" component="h1">
           Terms of Service
         </MainTitle>

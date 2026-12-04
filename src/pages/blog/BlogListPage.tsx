@@ -108,8 +108,8 @@ const BlogListPage: React.FC = () => {
         component="main"
         sx={{
           minHeight: "100vh",
-          pt: { xs: 12, md: 16 },
-          pb: 8,
+          pt: 0,
+          pb: 4,
           background:
             theme.palette.mode === "dark"
               ? `linear-gradient(180deg, ${alpha(theme.palette.primary.main, 0.05)} 0%, ${theme.palette.background.default} 100%)`
@@ -126,14 +126,14 @@ const BlogListPage: React.FC = () => {
             <Box
               sx={{
                 textAlign: "center",
-                mb: 6
+                mb: 3
               }}>
               <Typography
                 variant="h1"
                 sx={{
-                  fontSize: { xs: "2.5rem", md: "3.5rem" },
+                  fontSize: { xs: "2rem", md: "2.5rem" },
                   fontWeight: 800,
-                  mb: 2,
+                  mb: 0.5,
                   background: `linear-gradient(135deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
                   backgroundClip: "text",
                   WebkitBackgroundClip: "text",
@@ -143,7 +143,7 @@ const BlogListPage: React.FC = () => {
                 Technical Blog
               </Typography>
               <Typography
-                variant="h5"
+                variant="body1"
                 sx={{
                   color: "text.secondary",
                   maxWidth: 600,
@@ -161,14 +161,15 @@ const BlogListPage: React.FC = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <Box sx={{
-              mb: 6
+              mb: 3
             }}>
-              <Grid container spacing={3} sx={{
-                mb: 3
+              <Grid container spacing={2} sx={{
+                mb: 1.5
               }}>
                 <Grid size={{ xs: 12, md: 8 }}>
                   <TextField
                     fullWidth
+                    size="small"
                     placeholder="Search articles..."
                     value={filter.searchQuery}
                     onChange={handleSearchChange}
@@ -187,7 +188,7 @@ const BlogListPage: React.FC = () => {
                   />
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>
-                  <FormControl fullWidth>
+                  <FormControl fullWidth size="small">
                     <InputLabel>Sort By</InputLabel>
                     <Select
                       value={filter.sortBy}
@@ -210,22 +211,22 @@ const BlogListPage: React.FC = () => {
                     variant="subtitle2"
                     sx={{
                       color: "text.secondary",
-                      mb: 1.5
+                      mb: 0.5
                     }}>
                     Filter by topic:
                   </Typography>
-                  <Stack direction="row" spacing={1} useFlexGap sx={{
+                  <Stack direction="row" spacing={0.75} useFlexGap sx={{
                     flexWrap: "wrap"
                   }}>
                     {allTags.map(tag => (
                       <Chip
                         key={tag}
                         label={tag}
+                        size="small"
                         onClick={() => handleTagClick(tag)}
                         color={filter.tag === tag ? "primary" : "default"}
                         variant={filter.tag === tag ? "filled" : "outlined"}
                         sx={{
-                          mb: 1,
                           transition: "all 0.2s",
                           "&:hover": {
                             transform: "translateY(-2px)",
@@ -258,9 +259,9 @@ const BlogListPage: React.FC = () => {
               </Typography>
             </Box>
           ) : (
-            <Grid container spacing={4}>
+            <Grid container spacing={2.5}>
               {filteredPosts.map((post, index) => (
-                <Grid size={{ xs: 12, md: 6 }} key={post.slug}>
+                <Grid size={{ xs: 12, sm: 6, lg: 4 }} key={post.slug}>
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -288,7 +289,7 @@ const BlogListPage: React.FC = () => {
                           transition: "none",
                         },
                         "&:hover": {
-                          transform: "translateY(-12px)",
+                          transform: "translateY(-4px)",
                           borderColor: alpha(theme.palette.primary.main, 0.4),
                           boxShadow: `0 20px 40px ${alpha(theme.palette.primary.main, 0.25)},
                                      0 0 0 1px ${alpha(theme.palette.primary.main, 0.1)}`,
@@ -308,7 +309,7 @@ const BlogListPage: React.FC = () => {
                         <Box
                           sx={{
                             position: "relative",
-                            height: 240,
+                            height: 130,
                             overflow: "hidden",
                             background: post.image
                               ? "transparent"
@@ -342,7 +343,7 @@ const BlogListPage: React.FC = () => {
                           {post.image ? (
                             <CardMedia
                               component="img"
-                              height="240"
+                              height="130"
                               image={post.image}
                               alt={post.title}
                               sx={{
@@ -357,7 +358,7 @@ const BlogListPage: React.FC = () => {
                           ) : (
                             <ArticleIcon
                               sx={{
-                                fontSize: 80,
+                                fontSize: 48,
                                 color: alpha(theme.palette.primary.main, 0.4),
                                 transition: "all 0.4s ease",
                                 zIndex: 1,
@@ -369,23 +370,23 @@ const BlogListPage: React.FC = () => {
                             />
                           )}
                         </Box>
-                        <CardContent sx={{ flexGrow: 1, p: 3 }}>
+                        <CardContent sx={{ flexGrow: 1, p: 2 }}>
                           <Box sx={{
-                            mb: 2.5
+                            mb: 1
                           }}>
                             <Stack
                               direction="row"
-                              spacing={1}
+                              spacing={0.75}
                               useFlexGap
                               sx={{
-                                mb: 2,
+                                mb: 0,
                                 flexWrap: "wrap"
                               }}>
-                              {post.tags.slice(0, 3).map((tag, tagIndex) => (
+                              {post.tags.slice(0, 2).map((tag, tagIndex) => (
                                 <Chip
                                   key={tag}
                                   label={tag}
-                                  size={tagIndex === 0 ? "medium" : "small"}
+                                  size="small"
                                   sx={tagIndex === 0 ? {
                                     background: `linear-gradient(135deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
                                     color: "#fff",
@@ -411,9 +412,9 @@ const BlogListPage: React.FC = () => {
                                   }}
                                 />
                               ))}
-                              {post.tags.length > 3 && (
+                              {post.tags.length > 2 && (
                                 <Chip
-                                  label={`+${post.tags.length - 3}`}
+                                  label={`+${post.tags.length - 2}`}
                                   size="small"
                                   sx={{
                                     bgcolor: alpha(theme.palette.text.secondary, 0.08),
@@ -431,8 +432,8 @@ const BlogListPage: React.FC = () => {
                             gutterBottom
                             sx={{
                               fontWeight: 700,
-                              mb: 2,
-                              fontSize: "1.5rem",
+                              mb: 1,
+                              fontSize: "1.1rem",
                               lineHeight: 1.3,
                               display: "-webkit-box",
                               WebkitLineClamp: 2,
@@ -454,10 +455,10 @@ const BlogListPage: React.FC = () => {
                             variant="body2"
                             sx={{
                               color: "text.secondary",
-                              mb: 3,
-                              lineHeight: 1.7,
+                              mb: 1.5,
+                              lineHeight: 1.5,
                               display: "-webkit-box",
-                              WebkitLineClamp: 3,
+                              WebkitLineClamp: 2,
                               WebkitBoxOrient: "vertical",
                               overflow: "hidden"
                             }}>
@@ -466,11 +467,11 @@ const BlogListPage: React.FC = () => {
 
                           <Stack
                             direction="row"
-                            spacing={3}
+                            spacing={2}
                             sx={{
                               alignItems: "center",
                               mt: "auto",
-                              pt: 2,
+                              pt: 1,
                               borderTop: `1px solid ${alpha(theme.palette.divider, 0.5)}`
                             }}>
                             <Stack direction="row" spacing={0.75} sx={{

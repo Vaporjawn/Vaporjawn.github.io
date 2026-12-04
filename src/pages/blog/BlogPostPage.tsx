@@ -161,8 +161,8 @@ const BlogPostPage: React.FC = () => {
         component="article"
         sx={{
           minHeight: "100vh",
-          pt: { xs: 10, md: 12 },
-          pb: 8,
+          pt: 0,
+          pb: 4,
         }}
       >
         {/* Header */}

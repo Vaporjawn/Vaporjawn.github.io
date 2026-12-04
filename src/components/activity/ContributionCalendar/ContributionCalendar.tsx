@@ -62,7 +62,7 @@ export const ContributionCalendar: React.FC<ContributionCalendarProps> = ({ days
       : alpha(theme.palette.success.main, LEVEL_ALPHA[levelForCount(count, max)]);
 
   return (
-    <Paper variant="outlined" component="section" aria-labelledby="contributions-heading" sx={{ p: { xs: 2, md: 3 }, borderRadius: 2 }}>
+    <Paper variant="outlined" component="section" aria-labelledby="contributions-heading" sx={{ p: { xs: 1.5, md: 2 }, borderRadius: 2 }}>
       <Typography id="contributions-heading" variant="h5" component="h2" sx={{ fontWeight: 600, mb: 1 }}>
         Contributions
       </Typography>

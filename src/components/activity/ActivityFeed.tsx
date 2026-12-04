@@ -43,7 +43,7 @@ export const ActivityFeed: React.FC<ActivityFeedProps> = ({
   const remaining = items.length - limit;
 
   return (
-    <Paper variant="outlined" component="section" aria-labelledby="activity-feed-heading" sx={{ p: { xs: 2, md: 3 }, borderRadius: 2 }}>
+    <Paper variant="outlined" component="section" aria-labelledby="activity-feed-heading" sx={{ p: { xs: 1.5, md: 2 }, borderRadius: 2 }}>
       <Stack direction="row" sx={{ alignItems: "baseline", justifyContent: "space-between", mb: 1 }}>
         <Typography id="activity-feed-heading" variant="h5" component="h2" sx={{ fontWeight: 600 }}>
           Activity

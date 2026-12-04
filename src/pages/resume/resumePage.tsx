@@ -62,7 +62,7 @@ const ResumePage: React.FC = () => {
         sx={{
           minHeight: "100vh",
           backgroundColor: theme.palette.background.default,
-          py: 4,
+          py: 2,
           px: 2,
         }}
       >

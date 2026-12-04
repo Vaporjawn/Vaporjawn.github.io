@@ -120,7 +120,7 @@ const ContactPage: React.FC = () => {
           sx={{
             position: "relative",
             zIndex: 1,
-            py: 4,
+            py: 2,
           }}
         >
           <ContactMethods

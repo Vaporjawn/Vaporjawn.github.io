@@ -41,7 +41,7 @@ export const NpmSection: React.FC<NpmSectionProps> = ({
   profileUrl,
 }) => {
   return (
-    <Paper variant="outlined" sx={{ p: { xs: 2, md: 3 }, borderRadius: 2 }}>
+    <Paper variant="outlined" sx={{ p: { xs: 1.5, md: 2 }, borderRadius: 2 }}>
       <Stack spacing={2}>
         <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
           npm Packages

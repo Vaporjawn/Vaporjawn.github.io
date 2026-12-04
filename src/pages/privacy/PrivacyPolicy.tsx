@@ -76,7 +76,7 @@ const PrivacyPolicy: React.FC = () => {
         url="https://vaporjawn.dev/privacy"
       />
 
-      <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Container maxWidth="lg" sx={{ py: 2 }}>
         <MainTitle variant="h3" component="h1">
           Privacy Policy
         </MainTitle>

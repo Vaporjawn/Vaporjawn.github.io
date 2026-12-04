@@ -73,7 +73,7 @@ const HomePage: React.FC = () => {
         url="https://vaporjawn.dev/"
       />
 
-      <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Container maxWidth="lg" sx={{ py: 2 }}>
         <Fade in timeout={1000}>
           <Box>
             {/* Hero Section with profile and social links */}

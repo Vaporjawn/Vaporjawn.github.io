@@ -90,16 +90,16 @@ const ActivityPage: React.FC = () => {
         type="website"
         keywords="GitHub activity, npm packages, open source, releases, contributions"
       />
-      <Box sx={{ maxWidth: 1200, mx: "auto", px: { xs: 2, md: 3 }, py: { xs: 4, md: 6 } }}>
-        <Typography variant="h3" component="h1" gutterBottom sx={{ fontWeight: 700 }}>
+      <Box sx={{ maxWidth: 1200, mx: "auto", px: { xs: 2, md: 3 }, py: { xs: 1.5, md: 2 } }}>
+        <Typography variant="h4" component="h1" sx={{ fontWeight: 700, mb: 0.5 }}>
           Activity
         </Typography>
-        <Typography variant="body1" sx={{ opacity: 0.75, mb: 2 }}>
+        <Typography variant="body1" sx={{ opacity: 0.75, mb: 1.5 }}>
           What I have shipped and worked on lately: releases, merged pull requests, npm publishes
           and posts, newest first.
         </Typography>
 
-        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", alignItems: "center", mb: 3 }}>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", alignItems: "center", mb: 2 }}>
           <Button
             variant="contained"
             size="small"
@@ -132,7 +132,7 @@ const ActivityPage: React.FC = () => {
           <FreshnessLine updatedAt={updatedAt} />
         </Stack>
 
-        <Stack spacing={3}>
+        <Stack spacing={2}>
           <SummaryStrip
             events={events}
             packages={npm.packages}

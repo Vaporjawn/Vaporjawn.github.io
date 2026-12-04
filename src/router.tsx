@@ -72,7 +72,7 @@ const Router = () => {
               id="main-content"
               tabIndex={-1}
               sx={{
-                pt: "calc(var(--header-height, 80px) + 24px)", // Offset for the fixed header; the header publishes its height
+                pt: "calc(var(--header-height, 80px) + 12px)", // Offset for the fixed header; the header publishes its height
                 minHeight: "100vh",
                 outline: "none", // Remove focus outline on main
               }}

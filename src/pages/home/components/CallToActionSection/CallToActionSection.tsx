@@ -63,7 +63,7 @@ export const CallToActionSection: React.FC<CallToActionSectionProps> = ({
     <Box
       sx={{
         textAlign: "center",
-        py: 8,
+        py: 5,
         px: 4,
         mt: 10,
         position: "relative",

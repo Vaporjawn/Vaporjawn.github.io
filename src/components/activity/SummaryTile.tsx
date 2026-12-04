@@ -18,7 +18,7 @@ interface SummaryTileProps {
  * @param props - Label, value, optional caption and loading flag
  */
 export const SummaryTile: React.FC<SummaryTileProps> = ({ label, value, caption, loading }) => (
-  <Paper variant="outlined" sx={{ p: 1.5, height: "100%", borderRadius: 2 }}>
+  <Paper variant="outlined" sx={{ p: 1, height: "100%", borderRadius: 2 }}>
     <Typography variant="caption" color="text.secondary" component="div">
       {label}
     </Typography>
