@@ -31,7 +31,7 @@ Production uses Node 24 LTS and `npm ci` with the committed lockfile. See
 `docs/deployment/resume-updates.md` for PDF updates and the publication checks.
 
 ```bash
-npm start              # Dev server on :5173 (vite --host)
+npm start              # Dev server on :5817 (vite --host)
 npm run build           # tsc && vite build → dist/
 npm run preview          # Serve the production build on :4173 (what Playwright targets)
 npm run lint             # ESLint (--max-warnings 4 — keep it below 4, it's a hard ceiling)

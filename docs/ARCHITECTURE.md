@@ -433,7 +433,7 @@ frontmatter (not a full YAML parser) to build `public/rss.xml` via `npm run gene
   (@mui/material, @mui/icons-material), `animation-vendor` (framer-motion),
   `charts-vendor` (recharts), `firebase-vendor` (firebase/app, /auth, /firestore,
   /storage, /analytics). `chunkSizeWarningLimit: 600` (kB).
-- Dev server `host: true, port: 5173`; preview `port: 4173` (what Playwright targets).
+- Dev server `host: true, port: 5817, strictPort: true`; preview `port: 4173` (what Playwright targets).
 - **No `resolve.alias`** — the `@assets/*` path alias only exists in `tsconfig.app.json`,
   not mirrored in Vite, so it's TS-only today (would need a matching Vite alias to
   actually resolve at build/runtime if ever used in an import).

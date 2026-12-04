@@ -157,7 +157,7 @@ The portfolio includes a password-protected admin dashboard at `/admin` for view
 #### `npm start`
 
 Runs the app in development mode with hot reload.
-Open [http://localhost:5173](http://localhost:5173) to view it in your browser.
+Open [http://localhost:5817](http://localhost:5817) to view it in your browser.
 
 The page will automatically reload when you make changes.
 Lint errors will be displayed in the console.
