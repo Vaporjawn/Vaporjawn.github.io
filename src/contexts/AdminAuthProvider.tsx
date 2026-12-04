@@ -5,43 +5,14 @@
  * and both satisfy react-refresh/only-export-components.
  * @module contexts/AdminAuthProvider
  */
-
 import React, { useState, useEffect, useCallback } from "react";
-import { AdminAuthContext } from "./AdminAuthContext";
 import { verifyPassword } from "../utils/passwordHash";
+import { AdminAuthContext } from "./AdminAuthContext";
+import { readSession } from "./readSession";
+import { SESSION_KEY } from "./SESSION_KEY";
+import type { SessionData } from "./SessionData";
 
-const SESSION_KEY = "admin-auth-session";
-const SESSION_DURATION_MS = 60 * 60 * 1000; // 1 hour
-
-interface SessionData {
-  authenticated: boolean;
-  expiresAt: number;
-}
-
-/**
- * Read the stored session synchronously.
- *
- * @returns Seconds remaining when a valid session exists, otherwise null
- */
-const readSession = (): number | null => {
-  try {
-    const sessionData = sessionStorage.getItem(SESSION_KEY);
-    if (!sessionData) return null;
-
-    const session: SessionData = JSON.parse(sessionData);
-    const now = Date.now();
-
-    if (session.authenticated && session.expiresAt > now) {
-      return Math.floor((session.expiresAt - now) / 1000);
-    }
-    // Session expired
-    sessionStorage.removeItem(SESSION_KEY);
-    return null;
-  } catch (error) {
-    console.error("[AdminAuth] Failed to restore session:", error);
-    return null;
-  }
-};
+const SESSION_DURATION_MS = 60 * 60 * 1000;
 
 /**
  * Admin Authentication Provider

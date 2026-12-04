@@ -7,6 +7,11 @@ interface PullToRefreshProps {
   threshold?: number;
 }
 
+/**
+ * Wraps content with a touch pull-to-refresh gesture. Dragging down from the top of the page past `threshold` pixels calls `onRefresh` and shows a spinner until it resolves.
+ *
+ * @param props - Refresh callback, content and pull distance threshold
+ */
 const PullToRefresh: React.FC<PullToRefreshProps> = ({
   onRefresh,
   children,

@@ -45,6 +45,9 @@ interface ChartData {
   [key: string]: string | number | undefined;
 }
 
+/**
+ * Standalone analytics dashboard page (currently not routed).
+ */
 const AnalyticsDashboard: React.FC = () => {
   const [timeRange, setTimeRange] = useState<string>("7days");
   const [loading, setLoading] = useState<boolean>(true);

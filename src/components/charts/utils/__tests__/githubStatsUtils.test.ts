@@ -12,6 +12,9 @@ import {
 } from "../githubStatsUtils";
 import type { GithubRepo } from "../../../../hooks/useGithubRepos";
 
+/**
+ * Builds a test GitHub repository record, applying the given overrides to sensible defaults.
+ */
 const makeRepo = (overrides: Partial<GithubRepo>): GithubRepo => ({
   id: Math.random(),
   name: "repo",

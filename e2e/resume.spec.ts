@@ -23,6 +23,9 @@ for (const width of [320, 390, 768, 1440]) {
     const expected = await readFile(
       new URL("../src/assets/Resume.pdf", import.meta.url)
     );
+    /**
+     * Returns the SHA-256 hex digest of a buffer, used to compare the served PDF with the source file.
+     */
     const hash = (data: Buffer) =>
       createHash("sha256").update(data).digest("hex");
     expect(hash(await response.body())).toBe(hash(expected));

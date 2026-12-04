@@ -73,6 +73,11 @@ const ContactForm: React.FC = () => {
     defaultValues: DEFAULT_FORM_VALUES,
   });
 
+  /**
+   * Posts the validated form as JSON to the form endpoint, shows a success or error toast, records the outcome in analytics and resets the form on success.
+   *
+   * @param data - The validated form values
+   */
   const onSubmit = async (data: ContactFormData) => {
     setSubmitting(true);
 

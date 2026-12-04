@@ -12,68 +12,11 @@
  * @component
  */
 import React from "react";
-import { Box, Typography, Paper, useTheme, alpha, Chip } from "@mui/material";
-import type { Theme } from "@mui/material/styles";
+import { useTheme, Box, Paper, alpha, Typography, Chip } from "@mui/material";
 import { motion } from "framer-motion";
-import WorkIcon from "@mui/icons-material/Work";
-import SchoolIcon from "@mui/icons-material/School";
-import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
-
-interface TimelineItemProps {
-  /** Unique identifier for the timeline event */
-  id: string;
-  /** Display date or date range */
-  date: string;
-  /** Event title (job position, degree, achievement name) */
-  title: string;
-  /** Organization or institution name */
-  organization: string;
-  /** Detailed description of the event */
-  description: string;
-  /** Type of timeline event determining icon and color */
-  type: "work" | "education" | "achievement";
-  /** Optional array of technology tags to display */
-  technologies?: string[];
-  /** Animation delay multiplier for staggered entrance */
-  delay: number;
-}
-
-/**
- * Helper function to get icon based on timeline event type
- * @param type - Timeline event type
- * @returns React icon component
- */
-const getIcon = (type: TimelineItemProps["type"]) => {
-  switch (type) {
-    case "work":
-      return <WorkIcon />;
-    case "education":
-      return <SchoolIcon />;
-    case "achievement":
-      return <EmojiEventsIcon />;
-    default:
-      return <WorkIcon />;
-  }
-};
-
-/**
- * Helper function to get theme color based on timeline event type
- * @param type - Timeline event type
- * @param theme - MUI theme object
- * @returns Hex color string
- */
-const getColor = (type: TimelineItemProps["type"], theme: Theme) => {
-  switch (type) {
-    case "work":
-      return theme.palette.primary.main;
-    case "education":
-      return theme.palette.secondary.main;
-    case "achievement":
-      return theme.palette.success.main;
-    default:
-      return theme.palette.primary.main;
-  }
-};
+import type { TimelineItemProps } from "./TimelineItemProps";
+import { getTimelineItemColor } from "./getTimelineItemColor";
+import { getTimelineItemIcon } from "./getTimelineItemIcon";
 
 /**
  * TimelineItem renders a single career timeline entry with animations
@@ -103,7 +46,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
   delay,
 }) => {
   const theme = useTheme();
-  const color = getColor(type, theme);
+  const color = getTimelineItemColor(type, theme);
 
   return (
     <motion.div
@@ -146,7 +89,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
         >
           <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
             <Box sx={{ color: color, mr: 1 }}>
-              {getIcon(type)}
+              {getTimelineItemIcon(type)}
             </Box>
             <Typography
               variant="caption"

@@ -11,6 +11,11 @@ import { HelmetProvider } from "react-helmet-async";
 import { PortfolioProvider } from "../../../../../contexts/PortfolioContext";
 import { HeroContent } from "../HeroContent";
 
+/**
+ * Renders a component inside the router and theme providers.
+ *
+ * @param component - The element to render
+ */
 const renderWithProviders = (component: React.ReactElement) => {
   return render(
     <HelmetProvider>

@@ -2,8 +2,11 @@ import { useCallback, useState } from "react";
 
 const FEATURED_OVERRIDES_KEY = "featured-status-overrides";
 
-// Since starred should be the same as featured, we implement localStorage overrides
-// This allows users to star/unstar projects while treating starred === featured
+/**
+ * Keeps the featured-status overrides the owner sets in development in localStorage, so projects can be starred or unstarred while curating the featured list.
+ *
+ * @returns `toggleStar`, `isStarred`, `getFeaturedStatus` and `canModifyStars` (true only in development)
+ */
 export const useStarredProjects = () => {
   // Lazy initializer reads localStorage once on mount — avoids synchronous setState in an effect.
   const [featuredOverrides, setFeaturedOverrides] = useState<Record<string, boolean>>(() => {

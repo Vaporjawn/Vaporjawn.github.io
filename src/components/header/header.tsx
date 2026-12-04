@@ -35,6 +35,11 @@ import {
   VaporwaveGreen,
 } from "../../colors";
 
+/**
+ * Site navigation bar with a drawer on narrower screens and the dark mode toggle.
+ *
+ * @param args - Whether dark mode is on, and its setter
+ */
 const Header = (args: {
   darkMode: boolean;
   setDarkMode: React.Dispatch<React.SetStateAction<boolean>>;
@@ -57,10 +62,18 @@ const Header = (args: {
     { label: "Contact", path: "/contact", icon: <ContactMailIcon /> },
   ];
 
+  /**
+   * Opens or closes the mobile navigation drawer.
+   */
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
   };
 
+  /**
+   * Navigates to a route and closes the mobile drawer.
+   *
+   * @param path - Route to open
+   */
   const handleNavigation = (path: string) => {
     navigate(path);
     if (isMobile) {
@@ -68,6 +81,12 @@ const Header = (args: {
     }
   };
 
+  /**
+   * Tells whether the given path is the current route, so its navigation item can be highlighted.
+   *
+   * @param path - Route path to compare
+   * @returns True when it is the current path
+   */
   const isActivePath = (path: string) => {
     return location.pathname === path;
   };

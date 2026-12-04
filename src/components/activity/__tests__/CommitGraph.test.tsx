@@ -2,8 +2,10 @@ import { render, screen } from "@testing-library/react";
 import { CommitGraph } from "../CommitGraph";
 import type { CommitGraphEvent } from "../types";
 
-// Helper to build ISO dates increasing
-function daysAgo(n: number) { return new Date(Date.now() - n * 24*60*60*1000).toISOString(); }
+/**
+ * Returns the ISO timestamp for a moment the given number of days before now.
+ */
+const daysAgo = (n: number) => { return new Date(Date.now() - n * 24*60*60*1000).toISOString(); };
 
 describe("CommitGraph", () => {
   const baseEvents: CommitGraphEvent[] = [

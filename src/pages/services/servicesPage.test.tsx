@@ -7,6 +7,11 @@ import { createVaporwaveTheme } from "../../theme/theme";
 import { PortfolioProvider } from "../../contexts/PortfolioContext";
 import ServicesPage from "./servicesPage";
 
+/**
+ * Provides the theme and router the services page needs.
+ *
+ * @param props - The page under test
+ */
 const TestWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const theme = createVaporwaveTheme("dark");
   return (

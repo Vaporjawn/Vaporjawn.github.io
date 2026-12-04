@@ -6,6 +6,12 @@ interface UseIntersectionObserverOptions {
   root?: Element | null;
 }
 
+/**
+ * Tracks whether an element is in view using `IntersectionObserver`.
+ *
+ * @param options - Observer `threshold`, `rootMargin` and `root`
+ * @returns A tuple of a ref to attach to the element and whether it is currently intersecting
+ */
 export const useIntersectionObserver = (
   options: UseIntersectionObserverOptions = {}
 ): [React.RefObject<HTMLElement | null>, boolean] => {

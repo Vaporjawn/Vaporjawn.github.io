@@ -91,11 +91,19 @@ export const brandColors: Record<SocialBrandKey, BrandColorSpec> = {
   },
 };
 
-export function getBrandColor(
+/**
+ * Looks up a social platform's brand color for the current theme mode.
+ *
+ * @param key - The platform
+ * @param mode - Light or dark theme
+ * @param hover - True to prefer the hover variant when the platform defines one
+ * @returns The color, or `undefined` for an unknown platform
+ */
+export const getBrandColor = (
   key: SocialBrandKey,
   mode: "light" | "dark",
   hover = false
-): string | undefined {
+): string | undefined => {
   const spec = brandColors[key];
   if (!spec) return undefined;
   if (hover) {
@@ -103,4 +111,4 @@ export function getBrandColor(
     if (mode === "dark" && spec.hoverDark) return spec.hoverDark;
   }
   return mode === "dark" ? spec.dark : spec.light;
-}
+};

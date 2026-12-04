@@ -23,6 +23,9 @@ import { useAdminAuth } from "../../contexts/AdminAuthContext";
 import SEO from "../../components/SEO/SEO";
 import { useTheme } from "@mui/material/styles";
 
+/**
+ * Admin sign-in page with a password form that redirects to the dashboard on success.
+ */
 const AdminLogin: React.FC = () => {
   const theme = useTheme();
   const navigate = useNavigate();
@@ -51,6 +54,11 @@ const AdminLogin: React.FC = () => {
     }
   }, [isAuthenticated, navigate, redirectTo]);
 
+  /**
+   * Checks the entered password and shows an error or redirects.
+   *
+   * @param e - The form submit event
+   */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);

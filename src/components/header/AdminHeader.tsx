@@ -72,10 +72,19 @@ const AdminHeader: React.FC<AdminHeaderProps> = ({ darkMode, setDarkMode }) => {
     { label: "Settings", path: "/admin/settings", icon: <SettingsIcon />, disabled: true },
   ];
 
+  /**
+   * Opens or closes the mobile navigation drawer.
+   */
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
   };
 
+  /**
+   * Navigates to an admin route unless that item is disabled, and closes the mobile drawer.
+   *
+   * @param path - Route to open
+   * @param disabled - True when the item cannot be used
+   */
   const handleNavigation = (path: string, disabled?: boolean) => {
     if (disabled) return;
     navigate(path);
@@ -84,20 +93,35 @@ const AdminHeader: React.FC<AdminHeaderProps> = ({ darkMode, setDarkMode }) => {
     }
   };
 
+  /**
+   * Opens the logout confirmation dialog.
+   */
   const handleLogoutClick = () => {
     setLogoutDialogOpen(true);
   };
 
+  /**
+   * Closes the dialog, logs the admin out and returns to the login page.
+   */
   const handleLogoutConfirm = () => {
     setLogoutDialogOpen(false);
     logout();
     navigate("/");
   };
 
+  /**
+   * Closes the logout dialog without logging out.
+   */
   const handleLogoutCancel = () => {
     setLogoutDialogOpen(false);
   };
 
+  /**
+   * Tells whether the given path is the current route, so its navigation item can be highlighted.
+   *
+   * @param path - Route path to compare
+   * @returns True when it is the current path
+   */
   const isActivePath = (path: string) => {
     return location.pathname === path;
   };

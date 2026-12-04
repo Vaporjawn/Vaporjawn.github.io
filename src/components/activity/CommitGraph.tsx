@@ -20,6 +20,11 @@ import {
 } from "./constants";
 import { colorForLane } from "./utils";
 
+/**
+ * Draws GitHub activity events as a commit-style graph with one lane per repository, a trunk lane, tooltips and an accessible text list.
+ *
+ * @param props - Events plus lane count, row height, ordering and date display options
+ */
 export const CommitGraph: React.FC<CommitGraphProps> = ({
   events,
   maxRepos = 12,

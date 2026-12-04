@@ -23,7 +23,13 @@ const SkipLink = styled(Button)(({ theme }) => ({
   },
 }));
 
+/**
+ * Visually hidden "skip to main content" link that appears on keyboard focus, so keyboard and screen reader users can jump past the header.
+ */
 const SkipNavigation: React.FC = () => {
+  /**
+   * Moves focus to the main content region and scrolls it into view.
+   */
   const handleSkipToContent = () => {
     const mainContent = document.getElementById("main-content");
     if (mainContent) {

@@ -4,6 +4,11 @@ import HomePage from "../homePage";
 import { PortfolioProvider } from "../../../contexts/PortfolioContext";
 import { HelmetProvider } from "react-helmet-async";
 
+/**
+ * Renders a component inside a router.
+ *
+ * @param component - The element to render
+ */
 const renderWithRouter = (component: React.ReactElement) => {
   return render(
     <HelmetProvider>

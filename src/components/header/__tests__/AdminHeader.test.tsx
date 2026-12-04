@@ -43,6 +43,11 @@ describe("AdminHeader", () => {
     sessionTimeRemaining: 1800, // 30 minutes
   };
 
+  /**
+   * Renders the admin header inside the router and theme providers it needs.
+   *
+   * @param darkMode - Whether to render with the dark theme
+   */
   const renderAdminHeader = (
     darkMode = false,
     adminAuthValue = defaultAdminAuthValue

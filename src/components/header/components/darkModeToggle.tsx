@@ -3,6 +3,11 @@ import { IconButton, Tooltip, Box } from "@mui/material";
 import { DarkMode, LightMode } from "@mui/icons-material";
 import { VaporwaveGreen, VaporwavePink } from "../../../colors";
 
+/**
+ * Icon button that switches between light and dark mode, with a tooltip and accessible label.
+ *
+ * @param args - Whether dark mode is on, and its setter
+ */
 const DarkModeToggle = (args: {
   darkMode: boolean;
   setDarkMode: React.Dispatch<React.SetStateAction<boolean>>;

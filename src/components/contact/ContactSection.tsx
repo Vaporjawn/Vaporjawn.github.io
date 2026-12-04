@@ -19,10 +19,10 @@
  * <ContactSection darkMode={theme.palette.mode === "dark"} />
  * ```
  */
-
 import React from "react";
-import { Box, Typography, Button, useTheme, Paper, Fade } from "@mui/material";
+import { useTheme, Fade, Paper, Box, Typography, Button } from "@mui/material";
 import SocialMedia from "../socials/socialMedia";
+import { handleMailTo } from "./handleMailTo";
 
 /**
  * Props interface for ContactSection component
@@ -36,23 +36,6 @@ interface ContactSectionProps {
    */
   darkMode: boolean;
 }
-
-/**
- * Opens default email client with pre-filled subject and body
- *
- * @function handleMailTo
- * @returns {void}
- *
- * @example
- * ```tsx
- * <Button onClick={handleMailTo}>Email Me</Button>
- * ```
- */
-const handleMailTo = () => {
-  const subject = encodeURIComponent("Inquiry from your portfolio site");
-  const body = encodeURIComponent("Hi Victor,\n\n");
-  window.location.href = `mailto:victor.williams.dev@gmail.com?subject=${subject}&body=${body}`;
-};
 
 /**
  * ContactSection Component

@@ -48,6 +48,9 @@ import type { FirestoreBlogPost, BlogPostStatus } from "../../../types/blog";
 import { getAllBlogPosts, deleteBlogPost } from "../../../services/blogPostService";
 import { BlogPostForm } from "./BlogPostForm";
 
+/**
+ * Admin list of blog posts with search, status filter, and create, edit and delete actions.
+ */
 export const BlogPostsList: React.FC = () => {
   const [posts, setPosts] = useState<FirestoreBlogPost[]>([]);
   const [filteredPosts, setFilteredPosts] = useState<FirestoreBlogPost[]>([]);
@@ -61,7 +64,9 @@ export const BlogPostsList: React.FC = () => {
   const [postToDelete, setPostToDelete] = useState<FirestoreBlogPost | null>(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
 
-  // Load blog posts
+  /**
+   * Loads all posts from Firestore into state.
+   */
   const loadPosts = async () => {
     try {
       setLoading(true);
@@ -106,32 +111,54 @@ export const BlogPostsList: React.FC = () => {
     setFilteredPosts(filtered);
   }, [posts, searchQuery, statusFilter]);
 
+  /**
+   * Opens the form to write a new post.
+   */
   const handleCreateNew = () => {
     setEditingPost(null);
     setFormOpen(true);
   };
 
+  /**
+   * Opens the form to edit a post.
+   *
+   * @param post - The post to edit
+   */
   const handleEdit = (post: FirestoreBlogPost) => {
     setEditingPost(post);
     setFormOpen(true);
   };
 
+  /**
+   * Closes the post form without saving.
+   */
   const handleFormClose = () => {
     setFormOpen(false);
     setEditingPost(null);
   };
 
+  /**
+   * Closes the post form and reloads the list after a save.
+   */
   const handleFormSuccess = () => {
     setFormOpen(false);
     setEditingPost(null);
     loadPosts();
   };
 
+  /**
+   * Opens the delete confirmation for a post.
+   *
+   * @param post - The post to delete
+   */
   const handleDeleteClick = (post: FirestoreBlogPost) => {
     setPostToDelete(post);
     setDeleteDialogOpen(true);
   };
 
+  /**
+   * Deletes the chosen post and its images, then reloads the list.
+   */
   const handleDeleteConfirm = async () => {
     if (!postToDelete) return;
 
@@ -149,11 +176,20 @@ export const BlogPostsList: React.FC = () => {
     }
   };
 
+  /**
+   * Closes the delete confirmation without deleting.
+   */
   const handleDeleteCancel = () => {
     setDeleteDialogOpen(false);
     setPostToDelete(null);
   };
 
+  /**
+   * Formats a Firestore timestamp or date value for display.
+   *
+   * @param timestamp - A Firestore timestamp, Date, string, number or empty value
+   * @returns The formatted date, or `N/A` when missing
+   */
   const formatDate = (timestamp: Timestamp | Date | string | number | null | undefined): string => {
     if (!timestamp) return "N/A";
     const date =

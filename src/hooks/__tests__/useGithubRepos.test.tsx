@@ -1,25 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderHook, waitFor } from "@testing-library/react";
 import { useGithubRepos } from "../useGithubRepos";
-
-const apiRepo = (id: number, fork = false) => ({
-  id,
-  name: `repo-${id}`,
-  full_name: `me/repo-${id}`,
-  description: null,
-  html_url: `https://github.com/me/repo-${id}`,
-  homepage: null,
-  stargazers_count: 1,
-  forks_count: 0,
-  language: "TypeScript",
-  topics: [],
-  updated_at: "2026-01-01T00:00:00Z",
-  pushed_at: "2026-01-01T00:00:00Z",
-  fork,
-});
-
-const jsonResponse = (body: unknown, ok = true, status = 200) =>
-  Promise.resolve({ ok, status, json: () => Promise.resolve(body) } as Response);
+import { buildApiRepo } from "./buildApiRepo";
+import { buildJsonResponse } from "./buildJsonResponse";
 
 describe("useGithubRepos", () => {
   beforeEach(() => {
@@ -37,7 +20,7 @@ describe("useGithubRepos", () => {
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
       throw new DOMException("blocked", "SecurityError");
     });
-    vi.stubGlobal("fetch", vi.fn(() => jsonResponse([apiRepo(1)])));
+    vi.stubGlobal("fetch", vi.fn(() => buildJsonResponse([buildApiRepo(1)])));
 
     const { result } = renderHook(() => useGithubRepos({ username: "me" }));
     await waitFor(() => expect(result.current.repos).toHaveLength(1));
@@ -45,13 +28,13 @@ describe("useGithubRepos", () => {
   });
 
   it("paginates past the first page and filters forks", async () => {
-    const page1 = Array.from({ length: 2 }, (_, i) => apiRepo(i + 1));
-    const page2 = [apiRepo(3), apiRepo(4, true)];
+    const page1 = Array.from({ length: 2 }, (_, i) => buildApiRepo(i + 1));
+    const page2 = [buildApiRepo(3), buildApiRepo(4, true)];
     const fetchMock = vi
       .fn()
-      .mockImplementationOnce(() => jsonResponse(page1))
-      .mockImplementationOnce(() => jsonResponse(page2))
-      .mockImplementationOnce(() => jsonResponse([]));
+      .mockImplementationOnce(() => buildJsonResponse(page1))
+      .mockImplementationOnce(() => buildJsonResponse(page2))
+      .mockImplementationOnce(() => buildJsonResponse([]));
     vi.stubGlobal("fetch", fetchMock);
 
     const { result } = renderHook(() => useGithubRepos({ username: "me", perPage: 2 }));
@@ -62,7 +45,7 @@ describe("useGithubRepos", () => {
   });
 
   it("fetches only once on mount (no refetch loop after state updates)", async () => {
-    const fetchMock = vi.fn(() => jsonResponse([apiRepo(1)]));
+    const fetchMock = vi.fn(() => buildJsonResponse([buildApiRepo(1)]));
     vi.stubGlobal("fetch", fetchMock);
 
     const { result } = renderHook(() => useGithubRepos({ username: "me" }));
@@ -72,7 +55,7 @@ describe("useGithubRepos", () => {
   });
 
   it("surfaces an error when the first load fails", async () => {
-    vi.stubGlobal("fetch", vi.fn(() => jsonResponse({}, false, 403)));
+    vi.stubGlobal("fetch", vi.fn(() => buildJsonResponse({}, false, 403)));
     const { result } = renderHook(() => useGithubRepos({ username: "me" }));
     await waitFor(() => expect(result.current.error).toContain("403"));
   });

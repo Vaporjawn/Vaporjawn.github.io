@@ -1,22 +1,12 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { MemoryRouter, Routes, Route, useLocation } from "react-router-dom";
+import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { AdminAuthProvider } from "./AdminAuthProvider";
-import { useAdminAuth } from "./AdminAuthContext";
+import { AuthStateProbe } from "./AuthStateProbe";
+import { LoginRedirectProbe } from "./LoginRedirectProbe";
 import ProtectedRoute from "../components/ProtectedRoute/ProtectedRoute";
 
 const SESSION_KEY = "admin-auth-session";
-
-const Probe = () => {
-  const { isAuthenticated } = useAdminAuth();
-  return <div>{isAuthenticated ? "signed-in" : "signed-out"}</div>;
-};
-
-const LoginProbe = () => {
-  const location = useLocation();
-  const from = (location.state as { from?: { pathname: string } } | null)?.from?.pathname;
-  return <div>login-from:{from}</div>;
-};
 
 describe("AdminAuthProvider session restore", () => {
   beforeEach(() => sessionStorage.clear());
@@ -28,7 +18,7 @@ describe("AdminAuthProvider session restore", () => {
     );
     render(
       <AdminAuthProvider>
-        <Probe />
+        <AuthStateProbe />
       </AdminAuthProvider>
     );
     // Synchronous assertion: no effect/timer has had a chance to run.
@@ -42,7 +32,7 @@ describe("AdminAuthProvider session restore", () => {
     );
     render(
       <AdminAuthProvider>
-        <Probe />
+        <AuthStateProbe />
       </AdminAuthProvider>
     );
     expect(screen.getByText("signed-out")).toBeInTheDocument();
@@ -59,7 +49,7 @@ describe("AdminAuthProvider session restore", () => {
         <AdminAuthProvider>
           <Routes>
             <Route path="/admin" element={<ProtectedRoute><div>secret</div></ProtectedRoute>} />
-            <Route path="/admin/login" element={<LoginProbe />} />
+            <Route path="/admin/login" element={<LoginRedirectProbe />} />
           </Routes>
         </AdminAuthProvider>
       </MemoryRouter>
@@ -73,7 +63,7 @@ describe("AdminAuthProvider session restore", () => {
         <AdminAuthProvider>
           <Routes>
             <Route path="/admin" element={<ProtectedRoute><div>secret</div></ProtectedRoute>} />
-            <Route path="/admin/login" element={<LoginProbe />} />
+            <Route path="/admin/login" element={<LoginRedirectProbe />} />
           </Routes>
         </AdminAuthProvider>
       </MemoryRouter>

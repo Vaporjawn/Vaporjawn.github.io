@@ -53,7 +53,11 @@ if (import.meta.env.PROD) {
   setupInstallPrompt();
 }
 
-// Analytics wrapper to track page views
+/**
+ * Reports a page view to analytics on every route change.
+ *
+ * @param props - The app tree to render
+ */
 const AnalyticsWrapper = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
 

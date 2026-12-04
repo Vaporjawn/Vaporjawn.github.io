@@ -76,6 +76,11 @@ interface PortfolioProviderProps {
   children: ReactNode;
 }
 
+/**
+ * Provides the static portfolio data from `portfolio.json` to the component tree.
+ *
+ * @param props - The children to render
+ */
 export const PortfolioProvider: React.FC<PortfolioProviderProps> = ({
   children,
 }) => {

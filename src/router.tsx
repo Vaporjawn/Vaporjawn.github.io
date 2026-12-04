@@ -1,52 +1,53 @@
-import { Route, Routes, useLocation } from "react-router-dom";
-import { Suspense, lazy, useState, useEffect } from "react";
-import Footer from "./components/footer";
-import Header from "./components/header/header";
-import AdminHeader from "./components/header/AdminHeader";
-import ErrorBoundary from "./components/errorBoundary/errorBoundary";
-import CssBaseline from "@mui/material/CssBaseline";
-import { ThemeProvider } from "@mui/material/styles";
+import { useLocation, Routes, Route } from "react-router-dom";
+import { useState, useEffect, Suspense, lazy } from "react";
 import { createVaporwaveTheme } from "./theme/theme";
-import { Box, CircularProgress } from "@mui/material";
-import HomePath from "./routes/homePath";
 import { PortfolioProvider } from "./contexts/PortfolioContext";
 import { AdminAuthProvider } from "./contexts/AdminAuthProvider";
+import { ThemeProvider } from "@mui/material/styles";
+import ErrorBoundary from "./components/errorBoundary/errorBoundary";
+import CssBaseline from "@mui/material/CssBaseline";
 import SkipNavigation from "./components/a11y/SkipNavigation";
+import AdminHeader from "./components/header/AdminHeader";
+import Header from "./components/header/header";
+import { Box } from "@mui/material";
+import HomePath from "./routes/homePath";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
-
-/**
- * Shared Suspense fallback spinner — defined at module scope so React does not
- * create a new component type on every render of AppRouter.
- */
-const LoadingSpinner = () => (
-  <Box
-    sx={{
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      minHeight: "50vh"
-    }}>
-    <CircularProgress />
-  </Box>
-);
+import Footer from "./components/footer";
+import { LoadingSpinner } from "./LoadingSpinner";
 
 // Lazy load components for better performance
 const HomePage = lazy(() => import("./pages/home/homePage"));
+
 const AboutPage = lazy(() => import("./pages/about"));
+
 const ErrorPage = lazy(() => import("./pages/error"));
+
 const ErrorStatusPage = lazy(() => import("./pages/error/errorStatusPage"));
+
 const ComingSoon = lazy(() => import("./pages/comingSoon"));
+
 const ProjectsPage = lazy(() => import("./pages/projects/projectsPage"));
+
 const ResumePage = lazy(() => import("./pages/resume/resumePage"));
+
 const ActivityPage = lazy(() => import("./pages/activity/activityPage"));
+
 const ServicesPage = lazy(() => import("./pages/services/servicesPage"));
+
 const ContactPage = lazy(() => import("./pages/contact/contactPage"));
+
 const PrivacyPage = lazy(() => import("./pages/privacy/PrivacyPolicy"));
+
 const TermsPage = lazy(() => import("./pages/terms/TermsOfService"));
+
 const DevTestPage = lazy(() => import("./pages/dev-test"));
+
 const BlogListPage = lazy(() => import("./pages/blog/BlogListPage"));
+
 const BlogPostPage = lazy(() => import("./pages/blog/BlogPostPage"));
+
 const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"));
+
 const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
 
 const THEME_STORAGE_KEY = "vaporjawn-theme-mode";

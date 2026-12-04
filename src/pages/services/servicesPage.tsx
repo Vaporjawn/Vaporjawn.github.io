@@ -31,11 +31,19 @@ import SEO from "../../components/SEO/SEO";
 import { usePortfolio } from "../../hooks/usePortfolioData";
 // import heroBanner from "../../assets/banner.jpg";
 
+/**
+ * Services page: what Victor offers, the work process and a call to action.
+ */
 const ServicesPage: React.FC = () => {
   const theme = useTheme();
   const portfolioData = usePortfolio();
 
-  // Reusable background generator matching home page style
+  /**
+   * Builds the gradient background used by the sections, matching the home page style.
+   *
+   * @param dark - Whether the dark theme is active
+   * @returns A CSS `linear-gradient` value
+   */
   const parallaxBackground = (dark: boolean) =>
     dark
       ? `linear-gradient(135deg, rgba(8,8,18,0.55) 0%, rgba(18,0,36,0.65) 55%, ${theme.palette.primary.main}20 100%)`

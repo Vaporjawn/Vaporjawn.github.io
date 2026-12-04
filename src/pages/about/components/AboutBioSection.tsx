@@ -13,28 +13,11 @@
  * />
  * ```
  */
-
 import React from "react";
-import { Box, Chip, Link, Typography, Paper, useTheme } from "@mui/material";
-import { PortfolioData } from "../../../contexts/PortfolioContext";
-import {
-  VaporwaveBlueGreen,
-  VaporwavePink,
-  VaporwavePurple,
-} from "../../../colors";
-
-/**
- * Props interface for AboutBioSection component
- *
- * @interface AboutBioSectionProps
- */
-export interface AboutBioSectionProps {
-  /**
-   * Portfolio data containing personal information and bio
-   * @type {PortfolioData | null}
-   */
-  portfolioData: PortfolioData | null;
-}
+import { useTheme, Paper, Box, Typography, Chip, Link } from "@mui/material";
+import { VaporwavePurple, VaporwaveBlueGreen, VaporwavePink } from "../../../colors";
+import type { AboutBioSectionProps } from "./AboutBioSectionProps";
+import { githubSearchUrl } from "./githubSearchUrl";
 
 /**
  * A tech badge shown under the bio, mirroring the GitHub profile README badges.
@@ -45,15 +28,6 @@ interface TechBadge {
   color: string;
   href: string;
 }
-
-/**
- * Builds a GitHub repository-search link for a topic or language, matching the
- * links the GitHub profile README uses on its badges.
- */
-const githubSearchUrl = (query: string): string =>
-  `https://github.com/search?q=${encodeURIComponent(
-    `user:Vaporjawn fork:false is:public ${query}`
-  )}&type=repositories`;
 
 /** Tech badges, in the order they appear on the GitHub profile README. */
 const TECH_BADGES: TechBadge[] = [

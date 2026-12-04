@@ -6,7 +6,15 @@ interface SkeletonLoaderProps {
   count?: number;
 }
 
+/**
+ * Shows a placeholder skeleton shaped like the section that is loading.
+ *
+ * @param props - Which section variant to draw and how many repeated items
+ */
 const SkeletonLoader: React.FC<SkeletonLoaderProps> = ({ variant, count = 3 }) => {
+  /**
+   * Draws the hero section placeholder.
+   */
   const renderHeroSkeleton = () => (
     <Box sx={{ mb: 6 }}>
       <Grid container spacing={4} sx={{
@@ -29,6 +37,9 @@ const SkeletonLoader: React.FC<SkeletonLoaderProps> = ({ variant, count = 3 }) =
     </Box>
   );
 
+  /**
+   * Draws the skills section placeholder.
+   */
   const renderSkillsSkeleton = () => (
     <Box sx={{ mb: 6 }}>
       <Skeleton variant="text" width="30%" height={60} sx={{ mx: "auto", mb: 4 }} />
@@ -47,6 +58,9 @@ const SkeletonLoader: React.FC<SkeletonLoaderProps> = ({ variant, count = 3 }) =
     </Box>
   );
 
+  /**
+   * Draws a grid of project card placeholders.
+   */
   const renderProjectsSkeleton = () => (
     <Grid container spacing={3}>
       {[...Array(count)].map((_, i) => (
@@ -73,6 +87,9 @@ const SkeletonLoader: React.FC<SkeletonLoaderProps> = ({ variant, count = 3 }) =
     </Grid>
   );
 
+  /**
+   * Draws the experience timeline placeholder.
+   */
   const renderExperienceSkeleton = () => (
     <Box>
       {[...Array(count)].map((_, i) => (
@@ -98,6 +115,9 @@ const SkeletonLoader: React.FC<SkeletonLoaderProps> = ({ variant, count = 3 }) =
     </Box>
   );
 
+  /**
+   * Draws the GitHub statistics placeholder.
+   */
   const renderGitHubSkeleton = () => (
     <Box sx={{ mb: 6 }}>
       <Skeleton variant="text" width="40%" height={60} sx={{ mx: "auto", mb: 3 }} />

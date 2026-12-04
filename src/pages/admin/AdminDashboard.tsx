@@ -3,60 +3,15 @@
  * Protected analytics and administration dashboard
  * @module pages/admin/AdminDashboard
  */
-
 import React, { useState, useEffect } from "react";
-import {
-  Box,
-  Container,
-  Typography,
-  Paper,
-  Grid,
-  Card,
-  CardContent,
-  Button,
-  Select,
-  MenuItem,
-  FormControl,
-  InputLabel,
-  Chip,
-  Alert,
-  AlertTitle,
-  LinearProgress,
-  CircularProgress,
-  Skeleton,
-  Tabs,
-  Tab,
-} from "@mui/material";
-import {
-  TrendingUp,
-  Visibility,
-  Schedule,
-  TouchApp,
-  People,
-  Language,
-  AccountTree,
-  Assignment,
-  Refresh,
-  BarChart as BarChartIcon,
-  EditNote,
-} from "@mui/icons-material";
-import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend, ResponsiveContainer } from "recharts";
+import { type DashboardMetrics, fetchDashboardMetrics } from "../../services/analytics";
+import { Visibility, People, Schedule, TrendingUp, Assignment, AccountTree, TouchApp, Language, BarChart as BarChartIcon, EditNote, Refresh } from "@mui/icons-material";
 import SEO from "../../components/SEO/SEO";
-import { fetchDashboardMetrics, type DashboardMetrics } from "../../services/analytics";
+import { Container, Box, Typography, Tabs, Tab, FormControl, InputLabel, Select, MenuItem, Button, Chip, Alert, AlertTitle, LinearProgress, Grid, Card, CardContent, Skeleton, Paper, CircularProgress } from "@mui/material";
 import { TabPanel } from "./components/TabPanel";
+import { ResponsiveContainer, LineChart, CartesianGrid, XAxis, YAxis, Tooltip as RechartsTooltip, Legend, Line, PieChart, Pie, Cell, BarChart, Bar } from "recharts";
 import { BlogPostsList } from "./components/BlogPostsList";
-
-/**
- * a11yProps — accessibility attributes for MUI Tab / TabPanel pairs.
- * Defined here (not exported from TabPanel.tsx) so TabPanel.tsx satisfies the
- * react-refresh/only-export-components rule (component-only exports).
- */
-function a11yProps(index: number) {
-  return {
-    id: `admin-tab-${index}`,
-    "aria-controls": `admin-tabpanel-${index}`,
-  };
-}
+import { getAdminTabAccessibilityProps } from "./getAdminTabAccessibilityProps";
 
 // Types
 interface MetricCard {
@@ -73,6 +28,9 @@ interface ChartData {
   [key: string]: string | number | undefined;
 }
 
+/**
+ * Admin dashboard with analytics and blog management tabs.
+ */
 const AdminDashboard: React.FC = () => {
   const [activeTab, setActiveTab] = useState<number>(0);
   const [timeRange, setTimeRange] = useState<string>("30");
@@ -81,7 +39,11 @@ const AdminDashboard: React.FC = () => {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [lastUpdated, setLastUpdated] = useState<Date>(new Date());
 
-  // Fetch dashboard data
+  /**
+   * Fetches the dashboard metrics for a period and stores them in state.
+   *
+   * @param days - Number of days to include
+   */
   const loadDashboardData = async (days: number) => {
     setLoading(true);
     setError(null);
@@ -113,24 +75,38 @@ const AdminDashboard: React.FC = () => {
     loadDashboardData(parseInt(timeRange));
   }, [timeRange]);
 
-  // Manual refresh
+  /**
+   * Reloads the dashboard data for the selected period.
+   */
   const handleRefresh = () => {
     loadDashboardData(parseInt(timeRange));
   };
 
-  // Format number with commas
+  /**
+   * Formats a count with thousands separators.
+   *
+   * @param num - The number
+   * @returns The formatted text
+   */
   const formatNumber = (num: number): string => {
     return num.toLocaleString();
   };
 
-  // Format duration from minutes to readable string
+  /**
+   * Formats minutes as a short readable duration.
+   *
+   * @param minutes - Duration in minutes
+   * @returns For example `2m 30s`
+   */
   const formatDuration = (minutes: number): string => {
     const mins = Math.floor(minutes);
     const secs = Math.floor((minutes - mins) * 60);
     return `${mins}m ${secs}s`;
   };
 
-  // Calculate change percentage (placeholder - would need historical data)
+  /**
+   * Placeholder for the change versus the previous period; returns `N/A` until previous-period data exists.
+   */
   const calculateChange = (): string => {
     return "N/A"; // Would require comparing to previous period
   };
@@ -252,13 +228,13 @@ const AdminDashboard: React.FC = () => {
               label="Analytics Dashboard"
               icon={<BarChartIcon />}
               iconPosition="start"
-              {...a11yProps(0)}
+              {...getAdminTabAccessibilityProps(0)}
             />
             <Tab
               label="Blog Posts"
               icon={<EditNote />}
               iconPosition="start"
-              {...a11yProps(1)}
+              {...getAdminTabAccessibilityProps(1)}
             />
           </Tabs>
         </Box>

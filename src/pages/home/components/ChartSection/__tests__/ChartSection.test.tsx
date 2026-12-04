@@ -150,6 +150,9 @@ describe("ChartSection", () => {
   });
 
   it("handles complex chart components", () => {
+    /**
+     * Stand-in chart component with a test id.
+     */
     const MockChart = () => (
       <div data-testid="mock-chart">
         <h3>Chart Title</h3>

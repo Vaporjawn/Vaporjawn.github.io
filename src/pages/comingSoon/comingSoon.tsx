@@ -1,6 +1,9 @@
 import { Box, Typography, Button, useTheme } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
+/**
+ * Placeholder page for sections that are not published yet.
+ */
 const ComingSoon = () => {
   const theme = useTheme();
   const navigate = useNavigate();

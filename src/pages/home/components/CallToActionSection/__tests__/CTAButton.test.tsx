@@ -22,6 +22,11 @@ vi.mock("react-router-dom", async () => {
   };
 });
 
+/**
+ * Renders a component inside the router and theme providers.
+ *
+ * @param component - The element to render
+ */
 const renderWithProviders = (component: React.ReactElement) => {
   return render(
     <HelmetProvider>

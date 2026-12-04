@@ -10,7 +10,7 @@
  * @example
  * slugify("Hello World! This is a Test") // "hello-world-this-is-a-test"
  */
-export function slugify(text: string): string {
+export const slugify = (text: string): string => {
   return text
     .toString()
     .normalize("NFKD") // split accented letters into base letter + combining mark
@@ -22,4 +22,4 @@ export function slugify(text: string): string {
     .replace(/--+/g, "-")           // Replace multiple - with single -
     .replace(/^-+/, "")             // Trim - from start of text
     .replace(/-+$/, "");            // Trim - from end of text
-}
+};

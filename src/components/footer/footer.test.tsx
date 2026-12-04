@@ -9,7 +9,7 @@ import { vi } from "vitest";
 vi.mock("./index", () => {
   return {
     __esModule: true,
-    default: function MockFooter() {
+    default: () => {
       return (
         <footer role="contentinfo" data-testid="footer">
           <div data-testid="brand-section">
@@ -77,6 +77,9 @@ import Footer from "./index";
 
 const theme = createVaporwaveTheme("dark");
 
+/**
+ * Test wrapper that provides the router and theme the footer needs.
+ */
 const FooterWrapper: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => (

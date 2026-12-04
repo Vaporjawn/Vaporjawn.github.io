@@ -97,6 +97,11 @@ describe("useParallaxBackground", () => {
   it("generates background based on theme mode", () => {
     const darkTheme = createTheme({ palette: { mode: "dark" } });
 
+    /**
+     * Hook test wrapper that provides the dark theme.
+     *
+     * @param props - The hook's children
+     */
     const wrapper = ({ children }: { children: ReactNode }) => (
       <ThemeProvider theme={darkTheme}>{children}</ThemeProvider>
     );
@@ -117,6 +122,11 @@ describe("useParallaxBackground", () => {
     const darkTheme = createTheme({ palette: { mode: "dark" } });
     const lightTheme = createTheme({ palette: { mode: "light" } });
 
+    /**
+     * Hook test wrapper that provides the dark theme.
+     *
+     * @param props - The hook's children
+     */
     const darkWrapper = ({ children }: { children: ReactNode }) => (
       <ThemeProvider theme={darkTheme}>{children}</ThemeProvider>
     );
@@ -132,7 +142,11 @@ describe("useParallaxBackground", () => {
 
     expect(result.current).toContain("rgba(8,8,18,0.55)");
 
-    // Rerender with light theme
+    /**
+     * Hook test wrapper that provides the light theme.
+     *
+     * @param props - The hook's children
+     */
     const lightWrapper = ({ children }: { children: ReactNode }) => (
       <ThemeProvider theme={lightTheme}>{children}</ThemeProvider>
     );
@@ -152,6 +166,11 @@ describe("useParallaxBackground", () => {
   it("includes skyline when path provided", () => {
     const darkTheme = createTheme({ palette: { mode: "dark" } });
 
+    /**
+     * Hook test wrapper that provides the dark theme.
+     *
+     * @param props - The hook's children
+     */
     const wrapper = ({ children }: { children: ReactNode }) => (
       <ThemeProvider theme={darkTheme}>{children}</ThemeProvider>
     );
@@ -172,6 +191,11 @@ describe("useParallaxBackground", () => {
   it("omits skyline when path not provided", () => {
     const darkTheme = createTheme({ palette: { mode: "dark" } });
 
+    /**
+     * Hook test wrapper that provides the dark theme.
+     *
+     * @param props - The hook's children
+     */
     const wrapper = ({ children }: { children: ReactNode }) => (
       <ThemeProvider theme={darkTheme}>{children}</ThemeProvider>
     );

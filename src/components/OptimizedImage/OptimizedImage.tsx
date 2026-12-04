@@ -118,10 +118,16 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
 
   const shouldLoad = priority || isVisible;
 
+  /**
+   * Marks the image as loaded so the placeholder can be removed.
+   */
   const handleLoad = () => {
     setIsLoaded(true);
   };
 
+  /**
+   * Marks the image as failed so the error fallback is shown.
+   */
   const handleError = () => {
     setHasError(true);
     setIsLoaded(true);

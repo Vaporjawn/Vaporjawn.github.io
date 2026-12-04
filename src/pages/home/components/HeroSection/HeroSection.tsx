@@ -59,6 +59,11 @@ const DEFAULT_TITLE = "Senior Full Stack Software Engineer";
 const DEFAULT_BIO =
   "Senior Full Stack Software Engineer with 9+ years building and leading full-stack platforms across fintech, legal tech, and marketplace industries.";
 
+/**
+ * Home page hero section.
+ *
+ * @param props - Background style, and optional name, title and bio text overriding the defaults
+ */
 export const HeroSection: React.FC<HeroSectionProps> = ({
   background,
   name = DEFAULT_NAME,

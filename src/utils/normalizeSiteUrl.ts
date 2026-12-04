@@ -15,7 +15,7 @@
  * https. Any URL on an unrelated host (npm homepages, Vercel/Surge
  * deployments, the Chrome Web Store, etc.) is returned unchanged.
  */
-export function normalizeSiteUrl(url?: string | null): string | undefined {
+export const normalizeSiteUrl = (url?: string | null): string | undefined => {
   if (!url) return undefined;
 
   let parsed: URL;
@@ -41,6 +41,6 @@ export function normalizeSiteUrl(url?: string | null): string | undefined {
   }
 
   return parsed.toString();
-}
+};
 
 export default normalizeSiteUrl;

@@ -59,6 +59,9 @@ const ImportantNotice = styled(Alert)(({ theme }) => ({
   },
 }));
 
+/**
+ * Terms of service page.
+ */
 const TermsOfService: React.FC = () => {
   const theme = useTheme();
 

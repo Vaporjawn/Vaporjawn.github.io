@@ -49,6 +49,9 @@ const MainTitle = styled(Typography)<{ component?: React.ElementType }>(({ theme
   textShadow: `0 0 20px ${theme.palette.vaporwave.blueGreen}50`,
 }));
 
+/**
+ * Privacy policy page.
+ */
 const PrivacyPolicy: React.FC = () => {
   const theme = useTheme();
 

@@ -34,6 +34,9 @@ import { formatDate } from "../../utils/blogUtils";
 import { getBlogPostBySlug } from "../../utils/blogLoader";
 import BlueskyIcon from "../../assets/logos/Bluesky_Logo.svg";
 
+/**
+ * Single blog post page, rendered from the Markdown or MDX post that matches the route slug, with share buttons.
+ */
 const BlogPostPage: React.FC = () => {
   const theme = useTheme();
   const navigate = useNavigate();
@@ -48,6 +51,11 @@ const BlogPostPage: React.FC = () => {
   );
   const loading = false; // All data is synchronous (build-time loaded), nothing to await
 
+  /**
+   * Shares the post on a social network or copies its link.
+   *
+   * @param platform - Where to share
+   */
   const handleShare = (platform: "twitter" | "linkedin" | "bluesky" | "copy") => {
     if (!post) return;
 

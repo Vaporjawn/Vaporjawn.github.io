@@ -6,6 +6,11 @@ interface RocketIllustrationProps {
   animated?: boolean;
 }
 
+/**
+ * Decorative rocket SVG illustration.
+ *
+ * @param props - Size in pixels and whether to animate it
+ */
 const RocketIllustration: React.FC<RocketIllustrationProps> = ({
   size = 200,
   animated = true,

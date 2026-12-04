@@ -1,38 +1,18 @@
 import { render, screen } from "@testing-library/react";
 import { ThemeProvider } from "@mui/material";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { HelmetProvider } from "react-helmet-async";
 import { vi } from "vitest";
 import createVaporwaveTheme from "../../../theme/theme";
-import ErrorPage from "../errorPage";
-import ErrorStatusPage from "../errorStatusPage";
+import { renderErrorPagesAt } from "./renderErrorPagesAt";
+import { ThrowingComponent } from "./ThrowingComponent";
 import { resolveErrorStatusCode } from "../errorContent";
 import ErrorBoundary from "../../../components/errorBoundary/errorBoundary";
 import { isChunkLoadError } from "../../../utils/isChunkLoadError";
 
 const theme = createVaporwaveTheme("dark");
 
-const renderAt = (path: string) =>
-  render(
-    <HelmetProvider>
-      <ThemeProvider theme={theme}>
-        <MemoryRouter initialEntries={[path]}>
-          <Routes>
-            <Route path="/error/:code" element={<ErrorStatusPage />} />
-            <Route path="*" element={<ErrorPage />} />
-          </Routes>
-        </MemoryRouter>
-      </ThemeProvider>
-    </HelmetProvider>
-  );
-
-const Boom = ({ message }: { message: string }): never => {
-  throw new Error(message);
-};
-
 describe("error pages", () => {
   it("shows the 404 page for unknown routes", () => {
-    renderAt("/nope");
+    renderErrorPagesAt("/nope");
     expect(
       screen.getByRole("heading", { level: 1, name: "Page not found" })
     ).toBeInTheDocument();
@@ -48,14 +28,14 @@ describe("error pages", () => {
     ["500", "Something went wrong"],
     ["503", "Temporarily unavailable"],
   ])("shows the %s page", (code, title) => {
-    renderAt(`/error/${code}`);
+    renderErrorPagesAt(`/error/${code}`);
     expect(
       screen.getByRole("heading", { level: 1, name: title })
     ).toBeInTheDocument();
   });
 
   it("falls back to 404 content for unsupported codes", () => {
-    renderAt("/error/418");
+    renderErrorPagesAt("/error/418");
     expect(
       screen.getByRole("heading", { level: 1, name: "Page not found" })
     ).toBeInTheDocument();
@@ -77,11 +57,16 @@ describe("ErrorBoundary", () => {
     vi.restoreAllMocks();
   });
 
+  /**
+   * Renders a throwing component inside the error boundary.
+   *
+   * @param message - The error message to throw
+   */
   const renderBoundary = (message: string) =>
     render(
       <ThemeProvider theme={theme}>
         <ErrorBoundary>
-          <Boom message={message} />
+          <ThrowingComponent message={message} />
         </ErrorBoundary>
       </ThemeProvider>
     );

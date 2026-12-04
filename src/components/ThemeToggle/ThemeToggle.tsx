@@ -8,6 +8,11 @@ interface ThemeToggleProps {
   toggleTheme: () => void;
 }
 
+/**
+ * Icon button that switches between light and dark mode.
+ *
+ * @param props - Callback that toggles the theme
+ */
 const ThemeToggle: React.FC<ThemeToggleProps> = ({ toggleTheme }) => {
   const theme = useTheme();
   const isDark = theme.palette.mode === "dark";

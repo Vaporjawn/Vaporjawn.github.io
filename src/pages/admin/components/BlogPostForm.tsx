@@ -43,6 +43,11 @@ interface BlogPostFormProps {
   onCancel: () => void;
 }
 
+/**
+ * Dialog form to create or edit a blog post, with validation and featured image upload.
+ *
+ * @param props - The post being edited (if any) and dialog callbacks
+ */
 export const BlogPostForm: React.FC<BlogPostFormProps> = ({
   post,
   onSuccess,
@@ -115,7 +120,11 @@ export const BlogPostForm: React.FC<BlogPostFormProps> = ({
     }
   }, [watchContent]);
 
-  // Handle image selection
+  /**
+   * Validates a chosen image file and stores it with a preview.
+   *
+   * @param event - The file input change event
+   */
   const handleImageSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
@@ -145,13 +154,19 @@ export const BlogPostForm: React.FC<BlogPostFormProps> = ({
     }
   };
 
-  // Remove selected image
+  /**
+   * Clears the selected image and its preview.
+   */
   const handleImageRemove = () => {
     setSelectedImage(null);
     setImagePreview(post?.featuredImage || null);
   };
 
-  // Form submission
+  /**
+   * Saves the post (uploading a selected image first) and calls the success callback.
+   *
+   * @param data - The validated form values
+   */
   const onSubmit = async (data: BlogPostSchemaType) => {
     if (!isAuthenticated) {
       setError("You must be logged in to create or edit blog posts");

@@ -6,6 +6,11 @@ interface CodeIllustrationProps {
   animated?: boolean;
 }
 
+/**
+ * Decorative code-window SVG illustration.
+ *
+ * @param props - Size in pixels and whether to animate it
+ */
 const CodeIllustration: React.FC<CodeIllustrationProps> = ({
   size = 200,
   animated = true,

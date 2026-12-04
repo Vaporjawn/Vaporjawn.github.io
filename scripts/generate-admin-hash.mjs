@@ -1,5 +1,3 @@
-#!/usr/bin/env node
-
 /**
  * Generate Admin Password Hash
  *
@@ -17,22 +15,12 @@
  *
  * @module scripts/generate-admin-hash
  */
-
-import { createHash } from 'crypto';
-
-/**
- * Generate SHA-256 hash from password
- * @param {string} password - The password to hash
- * @returns {string} Hex-encoded SHA-256 hash
- */
-function generateHash(password) {
-  return createHash('sha256').update(password).digest('hex');
-}
+import { generateHash } from "./generateHash.mjs";
 
 /**
  * Main execution
  */
-function main() {
+const main = () => {
   const args = process.argv.slice(2);
 
   if (args.length === 0) {
@@ -75,6 +63,6 @@ function main() {
   console.log('   • This is client-side auth - do not use for highly sensitive data');
   console.log('   • Session expires after 1 hour or when browser tab closes');
   console.log('');
-}
+};
 
 main();

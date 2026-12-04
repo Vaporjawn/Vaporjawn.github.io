@@ -31,6 +31,9 @@ import { getAllBlogPosts } from "../../utils/blogLoader";
 // Real posts loaded from content/blog/*.md(x) at build time — see utils/blogLoader.ts.
 const ALL_POSTS = getAllBlogPosts();
 
+/**
+ * Blog index page with search, tag filter and sort controls.
+ */
 const BlogListPage: React.FC = () => {
   const theme = useTheme();
   const navigate = useNavigate();
@@ -50,10 +53,20 @@ const BlogListPage: React.FC = () => {
     [filter]
   );
 
+  /**
+   * Updates the search text filter.
+   *
+   * @param event - The input change event
+   */
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setFilter(prev => ({ ...prev, searchQuery: event.target.value }));
   };
 
+  /**
+   * Toggles a tag in the active filter.
+   *
+   * @param tag - The tag that was clicked
+   */
   const handleTagClick = (tag: string) => {
     setFilter(prev => ({
       ...prev,
@@ -61,6 +74,11 @@ const BlogListPage: React.FC = () => {
     }));
   };
 
+  /**
+   * Changes the sort order.
+   *
+   * @param event - The select change event
+   */
   const handleSortChange = (event: SelectChangeEvent) => {
     setFilter(prev => ({
       ...prev,
@@ -68,6 +86,11 @@ const BlogListPage: React.FC = () => {
     }));
   };
 
+  /**
+   * Opens a blog post.
+   *
+   * @param slug - Slug of the post
+   */
   const handlePostClick = (slug: string) => {
     navigate(`/blog/${slug}`);
   };

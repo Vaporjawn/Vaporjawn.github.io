@@ -1,4 +1,4 @@
-import { createTheme, Theme } from "@mui/material/styles";
+import { createTheme, lighten, Theme } from "@mui/material/styles";
 import {
   VaporwavePink,
   VaporwavePurple,
@@ -39,6 +39,12 @@ declare module "@mui/material/styles" {
   }
 }
 
+/**
+ * Creates the MUI theme with the site's vaporwave palette and typography.
+ *
+ * @param mode - Light or dark
+ * @returns The theme
+ */
 const createVaporwaveTheme = (mode: "light" | "dark"): Theme => {
   const isDark = mode === "dark";
   return createTheme({
@@ -185,6 +191,10 @@ const createVaporwaveTheme = (mode: "light" | "dark"): Theme => {
               boxShadow: `0 8px 25px ${VaporwavePurple}40`,
             },
           },
+          text: ({ ownerState }) =>
+            ownerState.color === "primary"
+              ? { color: isDark ? lighten(VaporwavePurple, 0.5) : VaporwavePurple }
+              : {},
           contained: {
             background: `linear-gradient(45deg, ${VaporwavePurple}, ${VaporwavePink})`,
             color: "#fff",
@@ -194,7 +204,8 @@ const createVaporwaveTheme = (mode: "light" | "dark"): Theme => {
           },
           outlined: {
             borderColor: VaporwavePurple,
-            color: VaporwavePurple,
+            // #9600FF on the dark surfaces is only about 3.5:1; lighten the label for 4.5:1.
+            color: isDark ? lighten(VaporwavePurple, 0.5) : VaporwavePurple,
             "&:hover": {
               borderColor: VaporwavePink,
               backgroundColor: `${VaporwavePurple}10`,

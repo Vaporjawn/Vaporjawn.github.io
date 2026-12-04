@@ -11,7 +11,7 @@
  * @example
  * calculateReadTime("Lorem ipsum dolor sit amet...") // 5
  */
-export function calculateReadTime(content: string): number {
+export const calculateReadTime = (content: string): number => {
   const wordsPerMinute = 200;
 
   // Remove markdown syntax for more accurate word count
@@ -26,4 +26,4 @@ export function calculateReadTime(content: string): number {
   const readTime = Math.ceil(words / wordsPerMinute);
 
   return readTime || 1; // Minimum 1 minute
-}
+};

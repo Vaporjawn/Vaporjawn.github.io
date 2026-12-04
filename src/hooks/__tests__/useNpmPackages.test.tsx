@@ -2,7 +2,9 @@ import { renderHook, act } from "@testing-library/react";
 import { useNpmPackages } from "../useNpmPackages";
 import { vi } from "vitest";
 
-// Helper to flush microtasks
+/**
+ * Waits one macrotask so pending promises and state updates settle.
+ */
 const flush = () => new Promise((r) => setTimeout(r, 0));
 
 // Mock fetch & localStorage
@@ -29,7 +31,10 @@ describe("useNpmPackages", () => {
   global.fetch = originalFetch as typeof fetch;
   });
 
-  function mockSearchResult(names: string[]) {
+  /**
+   * Builds a fake npm search API response containing the given package names.
+   */
+  const mockSearchResult = (names: string[]) => {
     return {
       objects: names.map((name, idx) => ({
         package: {
@@ -42,7 +47,7 @@ describe("useNpmPackages", () => {
         }
       }))
     };
-  }
+  };
 
   test("fetches and normalizes data (no cache)", async () => {
     (global.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({

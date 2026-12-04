@@ -31,6 +31,11 @@ interface TestimonialsCarouselProps {
   interval?: number;
 }
 
+/**
+ * Carousel that shows one testimonial at a time with previous and next controls.
+ *
+ * @param props - The testimonials, whether to advance automatically, and the interval in milliseconds
+ */
 const TestimonialsCarousel: React.FC<TestimonialsCarouselProps> = ({
   testimonials,
   autoPlay = false,
@@ -40,10 +45,16 @@ const TestimonialsCarousel: React.FC<TestimonialsCarouselProps> = ({
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
+  /**
+   * Moves to the next testimonial, wrapping around at the end.
+   */
   const handleNext = () => {
     setCurrentIndex((prev) => (prev + 1) % testimonials.length);
   };
 
+  /**
+   * Moves to the previous testimonial, wrapping around at the start.
+   */
   const handlePrev = () => {
     setCurrentIndex(
       (prev) => (prev - 1 + testimonials.length) % testimonials.length

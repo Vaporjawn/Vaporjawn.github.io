@@ -41,7 +41,10 @@ const GQL = `
   }
 `;
 
-async function run() {
+/**
+ * Queries the GitHub GraphQL API for the contribution calendar and writes it to `public/data/contributions.json`; exits with a helpful message on authentication errors.
+ */
+const run = async () => {
   const r = await fetch('https://api.github.com/graphql', {
     method: 'POST',
     headers: {
@@ -96,7 +99,7 @@ async function run() {
 
   await fs.writeFile('public/data/contributions.json', JSON.stringify(enriched, null, 2));
   console.log('Wrote public/data/contributions.json for', login, 'total days weeks:', cal.weeks?.length ?? 0);
-}
+};
 
 run().catch(e => {
   console.error(e);
