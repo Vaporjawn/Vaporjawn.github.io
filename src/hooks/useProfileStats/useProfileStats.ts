@@ -32,9 +32,9 @@ export const useProfileStats = (): {
   loading: boolean;
 } => {
   const [state, setState] = useState<{
-    data?: ProfileStats;
+    data: ProfileStats | undefined;
     loading: boolean;
-  }>({ loading: true });
+  }>({ data: undefined, loading: true });
 
   useEffect(() => {
     let cancelled = false;
@@ -43,7 +43,7 @@ export const useProfileStats = (): {
         if (!cancelled) setState({ data, loading: false });
       },
       () => {
-        if (!cancelled) setState({ loading: false });
+        if (!cancelled) setState({ data: undefined, loading: false });
       }
     );
     return () => {
