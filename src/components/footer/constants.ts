@@ -4,6 +4,18 @@
  * @module components/footer/constants
  */
 
+import type { SocialLinkGroup } from "../../data/socialLinks";
+
+/** Contact address used when the portfolio data has none. */
+export const DEFAULT_EMAIL = "victor.williams.dev@gmail.com";
+
+/** Name used in the copyright line when the portfolio data has none. */
+export const DEFAULT_NAME = "Victor Williams";
+
+/** Bio shown in the footer when the portfolio data has none. */
+export const DEFAULT_BIO =
+  "Technology leader and full-stack engineer with a track record of scaling engineering teams and shipping enterprise-grade products.";
+
 /**
  * Navigation link configuration
  */
@@ -31,17 +43,26 @@ export const quickLinks: NavLink[] = [
 
 /**
  * Service offerings displayed in footer
- * Highlights key technical capabilities
+ * Each entry links to the package card on /services that covers it
  */
-export const services: string[] = [
-  "Web Development",
-  "React Development",
-  "TypeScript Solutions",
-  "Cloud Solutions",
-  "API Development",
-  "Technical Consulting",
-  "UI/UX Design",
-  "Portfolio Development",
+export const services: NavLink[] = [
+  { label: "Web Development", path: "/services#development" },
+  { label: "React Development", path: "/services#development" },
+  { label: "TypeScript Solutions", path: "/services#development" },
+  { label: "Cloud Solutions", path: "/services#development" },
+  { label: "API Development", path: "/services#development" },
+  { label: "Technical Consulting", path: "/services#consultation" },
+  { label: "UI/UX Design", path: "/services#development" },
+  { label: "Portfolio Development", path: "/services#development" },
+];
+
+/**
+ * Order and headings of the clusters the footer's social icons are shown in
+ */
+export const socialGroups: { group: SocialLinkGroup; label: string }[] = [
+  { group: "code", label: "Code" },
+  { group: "social", label: "Social" },
+  { group: "connect", label: "Connect" },
 ];
 
 /**

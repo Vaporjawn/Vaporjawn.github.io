@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import {
   Box,
   Typography,
@@ -37,6 +38,25 @@ import { usePortfolio } from "../../hooks/usePortfolioData";
 const ServicesPage: React.FC = () => {
   const theme = useTheme();
   const portfolioData = usePortfolio();
+  const { hash } = useLocation();
+
+  // Footer service links point at a package card (for example /services#development), and
+  // React Router does not scroll to hashes on its own, so scroll once the cards are in the DOM.
+  useEffect(() => {
+    if (!hash) return undefined;
+    const timer = setTimeout(() => {
+      const element = document.getElementById(hash.slice(1));
+      if (!element) return;
+      const headerOffset = 110;
+      window.scrollTo({
+        top: element.getBoundingClientRect().top + window.scrollY - headerOffset,
+        behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+      });
+    }, 100);
+    return () => clearTimeout(timer);
+  }, [hash]);
 
   /**
    * Builds the gradient background used by the sections, matching the home page style.
@@ -77,6 +97,7 @@ const ServicesPage: React.FC = () => {
 
   const servicePackages = [
     {
+      id: "consultation",
       title: "Consultation",
       subtitle: "Perfect for getting expert advice on your project",
       price: "Contact for Pricing",
@@ -92,6 +113,7 @@ const ServicesPage: React.FC = () => {
       recommended: false,
     },
     {
+      id: "development",
       title: "Development",
       subtitle: "Full-stack development services",
       price: "Contact for Quote",
@@ -108,6 +130,7 @@ const ServicesPage: React.FC = () => {
       recommended: true,
     },
     {
+      id: "leadership",
       title: "Project Leadership",
       subtitle: "Complete project management and leadership",
       price: "Enterprise Pricing",
@@ -328,6 +351,7 @@ const ServicesPage: React.FC = () => {
                 {servicePackages.map((pkg, index) => (
                   <Grid size={{ xs: 12, md: 4 }} key={index}>
                     <Card
+                      id={pkg.id}
                       sx={{
                         position: "relative",
                         height: "100%",

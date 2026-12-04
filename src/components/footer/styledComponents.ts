@@ -29,14 +29,15 @@ export const FooterContainer = styled(Box)<{
   component?: React.ElementType;
 }>(({ theme }) => ({
   position: "relative",
-  width: "100vw",
-  marginLeft: "calc(50% - 50vw)",
-  background: `linear-gradient(135deg,
+  width: "100%",
+  // A dark scrim over the gradient keeps white text above WCAG AA contrast in both themes.
+  background: `linear-gradient(rgba(12, 8, 32, 0.6), rgba(12, 8, 32, 0.6)),
+    linear-gradient(135deg,
     ${theme.palette.secondary.main} 0%,
     ${theme.palette.primary.main} 50%,
     ${theme.palette.secondary.dark} 100%)`,
   padding: theme.spacing(4, 2),
-  color: theme.palette.text.primary,
+  color: theme.palette.common.white,
   boxSizing: "border-box",
 }));
 
@@ -72,7 +73,7 @@ export const FooterTitle = styled(Typography)(({ theme }) => ({
  * Includes horizontal slide effect on hover
  */
 export const FooterLink = styled(Link)(({ theme }) => ({
-  color: theme.palette.text.primary,
+  color: theme.palette.common.white,
   textDecoration: "none",
   fontSize: "0.9rem",
   fontWeight: 500,
@@ -102,21 +103,6 @@ export const BrandText = styled(Typography)(({ theme }) => ({
 }));
 
 /**
- * Container for social media icon buttons
- * Responsive layout - centered on mobile, left-aligned on desktop
- */
-export const SocialIconContainer = styled(Box)(({ theme }) => ({
-  display: "flex",
-  flexWrap: "wrap",
-  justifyContent: "center",
-  gap: theme.spacing(1),
-  marginBottom: theme.spacing(3),
-  [theme.breakpoints.up("md")]: {
-    justifyContent: "flex-start",
-  },
-}));
-
-/**
  * Props for styled icon button with brand colors
  * Supports custom brand colors and hover states
  */
@@ -139,21 +125,15 @@ export const StyledIconButton = styled(IconButton, {
 })<StyledIconButtonProps>(
   ({ theme, $brandcolor, $hovercolor, $preserve }) => ({
     color: $preserve
-      ? theme.palette.text.secondary
-      : $brandcolor || theme.palette.text.secondary,
+      ? theme.palette.common.white
+      : $brandcolor || theme.palette.common.white,
     transition: "all 0.3s ease",
-    backgroundColor:
-      theme.palette.mode === "dark"
-        ? "rgba(255,255,255,0.04)"
-        : "rgba(0,0,0,0.04)",
+    backgroundColor: "rgba(255,255,255,0.08)",
     "&:hover": {
       color: $preserve
         ? $brandcolor || theme.palette.vaporwave.pink
         : $hovercolor || $brandcolor || theme.palette.vaporwave.pink,
-      backgroundColor:
-        theme.palette.mode === "dark"
-          ? "rgba(255,255,255,0.1)"
-          : "rgba(0,0,0,0.08)",
+      backgroundColor: "rgba(255,255,255,0.16)",
       transform: "translateY(-2px) scale(1.05)",
       boxShadow: `0 4px 15px ${theme.palette.vaporwave.purple}40`,
     },
