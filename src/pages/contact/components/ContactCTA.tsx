@@ -21,11 +21,6 @@ import {
   Email as EmailIcon,
   Event as EventIcon,
 } from "@mui/icons-material";
-import {
-  VaporwaveBlue,
-  VaporwavePink,
-  VaporwaveGreen,
-} from "../../../colors";
 
 /**
  * Props interface for ContactCTA component
@@ -69,6 +64,7 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({
   onScheduleClick,
 }) => {
   const theme = useTheme();
+  const { blue: VaporwaveBlue, pink: VaporwavePink, green: VaporwaveGreen } = theme.palette.vaporwave;
 
   return (
     <Box

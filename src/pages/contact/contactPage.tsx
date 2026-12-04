@@ -26,11 +26,6 @@ import { PopupModal } from "react-calendly";
 import SEO from "../../components/SEO/SEO";
 import { usePortfolio } from "../../hooks/usePortfolioData";
 import {
-  VaporwavePink,
-  VaporwavePurple,
-  VaporwaveBlue,
-} from "../../colors";
-import {
   ContactMethods,
   ContactFormSection,
   FAQSection,
@@ -54,6 +49,7 @@ import { getContactMethods, FAQ_DATA } from "./constants.tsx";
  */
 const ContactPage: React.FC = () => {
   const theme = useTheme();
+  const { pink: VaporwavePink, purple: VaporwavePurple, blue: VaporwaveBlue } = theme.palette.vaporwave;
   const { personalInfo } = usePortfolio();
   const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
 

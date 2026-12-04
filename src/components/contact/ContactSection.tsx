@@ -20,7 +20,7 @@
  * ```
  */
 import React from "react";
-import { useTheme, Fade, Paper, Box, Typography, Button } from "@mui/material";
+import { alpha, useTheme, Fade, Paper, Box, Typography, Button } from "@mui/material";
 import SocialMedia from "../socials/socialMedia";
 import { handleMailTo } from "./handleMailTo";
 
@@ -67,10 +67,7 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
           mt: 6,
           p: { xs: 3, md: 5 },
           borderRadius: 4,
-          background:
-            theme.palette.mode === "dark"
-              ? "linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02))"
-              : "linear-gradient(145deg, rgba(0,0,0,0.04), rgba(0,0,0,0.02))",
+          background: `linear-gradient(145deg, ${alpha(theme.palette.text.primary, 0.04)}, ${alpha(theme.palette.text.primary, 0.02)})`,
           backdropFilter: "blur(6px)",
           position: "relative",
           overflow: "hidden",

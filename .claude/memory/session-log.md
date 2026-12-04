@@ -494,3 +494,24 @@ never work. Blog posts are only the markdown files in `content/blog/`. Recover a
 file with `git log --diff-filter=D -- <path>`. `docs/ARCHITECTURE.md` carries a banner
 marking its Firebase/admin sections historical. Verified: `npm run typecheck`, `npm run
 build` (no "firebase" string in `dist/`), vitest.
+
+## 2026-12-03 — Theme gaps fixed
+
+Fixed the eight theme gaps from the audit. `src/theme/theme.ts` now only assembles palette,
+typography (`createThemeTypography.ts`) and `components/createThemeComponents.ts`; each MUI
+override is its own file in `src/theme/components/`. Added: status palette (error/warning/
+success/info), a light-mode secondary (`#0069a8`, white-on-cyan was 2.26:1), `MuiAlert`,
+`MuiChip`, `MuiLink`, `MuiTooltip`, `MuiPaper`, `MuiSkeleton`, `MuiDivider`,
+`MuiOutlinedInput` (standalone Select), `MuiCssBaseline` (colour-scheme, anchors, mode-switch
+transition). Typography: Lato/Inter were never loaded, so the stack is now the system stack;
+subtitle1/2, caption, overline added; h1/h2 gradient text has a solid fallback inside
+`@supports` and a forced-colors reset. Button/IconButton honour `prefers-reduced-motion` and
+no longer use `transition: all`; IconButton hover is `alpha(text.primary)` (was white, invisible
+in light mode). `index.css` lost its colour, link, h1 and button rules (the one plain button,
+`.category-button`, got its own rules in `projectPage.css`). `designTokens.ts` deleted (zero
+importers). Components read `theme.palette.vaporwave.*` instead of importing `src/colors`
+(the contact `constants.tsx` data module still imports it). Gotcha: any component that reads
+`theme.palette.vaporwave` needs `createVaporwaveTheme` in its tests; a stock `createTheme()`
+crashes. `src/theme/theme.test.ts` pins contrast ratios (4.5:1 label text, 3:1 rings) and the
+component list. Left alone on purpose: on-image overlay/scrim `rgba` literals (hero, error page,
+header glass buttons) and third-party brand colours in `AboutBioSection`.

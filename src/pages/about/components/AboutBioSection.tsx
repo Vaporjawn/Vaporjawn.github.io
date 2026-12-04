@@ -14,8 +14,7 @@
  * ```
  */
 import React from "react";
-import { useTheme, Paper, Box, Typography, Chip, Link } from "@mui/material";
-import { VaporwavePurple, VaporwaveBlueGreen, VaporwavePink } from "../../../colors";
+import { alpha, useTheme, Paper, Box, Typography, Chip, Link } from "@mui/material";
 import type { AboutBioSectionProps } from "./AboutBioSectionProps";
 import { githubSearchUrl } from "./githubSearchUrl";
 
@@ -29,7 +28,12 @@ interface TechBadge {
   href: string;
 }
 
-/** Tech badges, in the order they appear on the GitHub profile README. */
+/**
+ * Tech badges, in the order they appear on the GitHub profile README.
+ *
+ * The colours are third-party brand colours (TypeScript blue, React cyan, AWS orange, ...), so they
+ * are deliberately literal and do not follow the site palette.
+ */
 const TECH_BADGES: TechBadge[] = [
   {
     label: "TypeScript",
@@ -179,6 +183,7 @@ export const AboutBioSection: React.FC<AboutBioSectionProps> = ({
   portfolioData,
 }) => {
   const theme = useTheme();
+  const { purple: VaporwavePurple, blueGreen: VaporwaveBlueGreen, pink: VaporwavePink } = theme.palette.vaporwave;
 
   return (
     <Paper
@@ -190,8 +195,8 @@ export const AboutBioSection: React.FC<AboutBioSectionProps> = ({
         p: { xs: 2.5, sm: 4, md: 5 },
         background: (theme) =>
           theme.palette.mode === "dark"
-            ? `linear-gradient(145deg, ${VaporwavePurple}22, rgba(26,26,46,0.8) 45%, ${VaporwaveBlueGreen}14)`
-            : `linear-gradient(145deg, ${VaporwavePurple}14, rgba(255,255,255,0.9) 45%, ${VaporwaveBlueGreen}10)`,
+            ? `linear-gradient(145deg, ${VaporwavePurple}22, ${alpha(theme.palette.background.paper, 0.8)} 45%, ${VaporwaveBlueGreen}14)`
+            : `linear-gradient(145deg, ${VaporwavePurple}14, ${alpha(theme.palette.background.paper, 0.9)} 45%, ${VaporwaveBlueGreen}10)`,
         backdropFilter: "blur(10px)",
         borderRadius: 4,
         border: (theme) =>
@@ -202,7 +207,7 @@ export const AboutBioSection: React.FC<AboutBioSectionProps> = ({
         overflow: "hidden",
         // Vaporwave accent bar across the top of the card
         "&::before": {
-          content: '""',
+          content: "\"\"",
           position: "absolute",
           top: 0,
           left: 0,

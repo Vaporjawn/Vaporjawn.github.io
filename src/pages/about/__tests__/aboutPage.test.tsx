@@ -9,6 +9,8 @@ import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import { HelmetProvider } from "react-helmet-async";
 import { BrowserRouter } from "react-router-dom";
+import { ThemeProvider } from "@mui/material/styles";
+import { createVaporwaveTheme } from "../../../theme/theme";
 import AboutPage from "../aboutPage";
 import { PortfolioProvider } from "../../../contexts/PortfolioContext";
 
@@ -19,7 +21,9 @@ const renderWithRouter = (component: React.ReactElement) => {
   return render(
     <HelmetProvider>
       <BrowserRouter>
-        <PortfolioProvider>{component}</PortfolioProvider>
+        <ThemeProvider theme={createVaporwaveTheme("light")}>
+          <PortfolioProvider>{component}</PortfolioProvider>
+        </ThemeProvider>
       </BrowserRouter>
     </HelmetProvider>
   );

@@ -196,7 +196,7 @@ const GitHubStatsChart: React.FC<GitHubStatsChartProps> = ({
                     cx="50%"
                     cy="42%"
                     outerRadius={80}
-                    fill="#8884d8"
+                    fill={theme.palette.primary.main}
                     dataKey="value"
                   >
                     {languageData.map((entry, index) => (

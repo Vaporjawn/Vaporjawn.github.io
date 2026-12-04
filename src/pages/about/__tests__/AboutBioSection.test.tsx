@@ -7,7 +7,8 @@
 
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
-import { ThemeProvider, createTheme } from "@mui/material/styles";
+import { ThemeProvider } from "@mui/material/styles";
+import { createVaporwaveTheme } from "../../../theme/theme";
 import { AboutBioSection } from "../components/AboutBioSection";
 import { PortfolioData } from "../../../contexts/PortfolioContext";
 
@@ -15,11 +16,7 @@ import { PortfolioData } from "../../../contexts/PortfolioContext";
  * Helper to render component with theme provider
  */
 const renderWithTheme = (component: React.ReactElement, darkMode = false) => {
-  const theme = createTheme({
-    palette: {
-      mode: darkMode ? "dark" : "light",
-    },
-  });
+  const theme = createVaporwaveTheme(darkMode ? "dark" : "light");
 
   return render(<ThemeProvider theme={theme}>{component}</ThemeProvider>);
 };

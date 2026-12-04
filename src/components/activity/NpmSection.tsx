@@ -19,6 +19,7 @@ import {
   Stack,
   Tooltip,
   Typography,
+  alpha,
   useTheme,
 } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
@@ -50,10 +51,7 @@ export const NpmSection: React.FC<NpmSectionProps> = ({
       sx={{
         p: { xs: 2, md: 4 },
         borderRadius: 4,
-        background:
-          theme.palette.mode === "dark"
-            ? "linear-gradient(135deg, rgba(255,255,255,0.035), rgba(255,255,255,0.018))"
-            : "linear-gradient(135deg, rgba(0,0,0,0.012), rgba(0,0,0,0.03))",
+        background: `linear-gradient(135deg, ${alpha(theme.palette.text.primary, 0.035)}, ${alpha(theme.palette.text.primary, 0.02)})`,
         backdropFilter: "blur(10px)",
       }}
     >

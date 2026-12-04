@@ -5,7 +5,7 @@
  */
 
 import React from "react";
-import { styled } from "@mui/material/styles";
+import { alpha, styled } from "@mui/material/styles";
 import { Link } from "react-router-dom";
 import { useTheme } from "@mui/material/styles";
 import { socialLinks, UnifiedSocialLink } from "../../data/socialLinks";
@@ -25,9 +25,7 @@ const IconLink = styled("a")(({ theme }) => ({
   "&:hover, &:focus-visible": {
     transform: "translateY(-4px)",
     background:
-      theme.palette.mode === "dark"
-        ? "rgba(255,255,255,0.06)"
-        : "rgba(0,0,0,0.05)",
+      alpha(theme.palette.text.primary, 0.06),
   },
   "&:focus-visible": {
     outline: `2px solid ${theme.palette.primary.main}`,
@@ -49,9 +47,7 @@ const InternalIconLink = styled(Link)(({ theme }) => ({
   "&:hover, &:focus-visible": {
     transform: "translateY(-4px)",
     background:
-      theme.palette.mode === "dark"
-        ? "rgba(255,255,255,0.06)"
-        : "rgba(0,0,0,0.05)",
+      alpha(theme.palette.text.primary, 0.06),
   },
   "&:focus-visible": {
     outline: `2px solid ${theme.palette.primary.main}`,

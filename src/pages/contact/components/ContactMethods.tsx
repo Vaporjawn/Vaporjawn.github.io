@@ -25,12 +25,6 @@ import {
   type Theme,
 } from "@mui/material";
 import { Launch as LaunchIcon } from "@mui/icons-material";
-import {
-  VaporwaveBlue,
-  VaporwaveGreen,
-  VaporwavePurple,
-  VaporwaveBlueGreen,
-} from "../../../colors";
 
 import type { ContactMethod } from "../types";
 
@@ -77,6 +71,7 @@ export const ContactMethods: React.FC<ContactMethodsProps> = ({
   onScheduleClick,
 }) => {
   const theme = useTheme();
+  const { blue: VaporwaveBlue, green: VaporwaveGreen, purple: VaporwavePurple, blueGreen: VaporwaveBlueGreen } = theme.palette.vaporwave;
 
   /**
    * Handles contact method card clicks

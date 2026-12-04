@@ -15,7 +15,6 @@
 import React from "react";
 import { Box, Typography, useTheme, alpha } from "@mui/material";
 import ContactForm from "../../../components/contact/ContactForm";
-import { VaporwavePink, VaporwaveGreen } from "../../../colors";
 
 /**
  * ContactFormSection Component
@@ -33,6 +32,7 @@ import { VaporwavePink, VaporwaveGreen } from "../../../colors";
  */
 export const ContactFormSection: React.FC = () => {
   const theme = useTheme();
+  const { pink: VaporwavePink, green: VaporwaveGreen } = theme.palette.vaporwave;
 
   return (
     <Box sx={{ mb: 10 }}>

@@ -10,20 +10,22 @@ import {
   Link,
   useTheme,
 } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { alpha, styled } from "@mui/material/styles";
 import { Link as RouterLink } from "react-router-dom";
 import SEO from "../../components/SEO/SEO";
 
 const StyledPaper = styled(Paper)(({ theme }) => ({
   padding: theme.spacing(4),
   marginBottom: theme.spacing(3),
-  background: theme.palette.mode === "dark"
-    ? "rgba(25, 25, 35, 0.9)"
-    : "rgba(255, 255, 255, 0.95)",
+  background: alpha(
+    theme.palette.background.paper,
+    theme.palette.mode === "dark" ? 0.9 : 0.95,
+  ),
   backdropFilter: "blur(10px)",
-  border: `1px solid ${theme.palette.mode === "dark"
-    ? "rgba(139, 69, 255, 0.2)"
-    : "rgba(139, 69, 255, 0.1)"}`,
+  border: `1px solid ${alpha(
+    theme.palette.vaporwave.purple,
+    theme.palette.mode === "dark" ? 0.2 : 0.1,
+  )}`,
   borderRadius: theme.spacing(2),
 }));
 

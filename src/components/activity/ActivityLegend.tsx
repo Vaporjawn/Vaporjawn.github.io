@@ -5,7 +5,7 @@
  */
 
 import React from "react";
-import { Box, Typography, Stack } from "@mui/material";
+import { alpha, Box, Typography, Stack } from "@mui/material";
 
 import { KIND_ITEMS } from "./constants";
 
@@ -24,7 +24,7 @@ export const ActivityLegend: React.FC = () => {
         p: 2,
         borderRadius: 2,
         border: theme => `1px solid ${theme.palette.divider}`,
-  background: theme => theme.palette.mode === "dark" ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.02)",
+  background: theme => alpha(theme.palette.text.primary, 0.03),
       }}
     >
       <Typography id="activity-legend-heading" variant="subtitle2" gutterBottom sx={{

@@ -1,4 +1,9 @@
 .category-button {
+  padding: 0.6em 1.2em;
+  font-family: inherit;
+  font-weight: 500;
+  color: inherit;
+  background-color: transparent;
   border: 1px solid #ced4da;
   border-radius: 25px;
   cursor: pointer;
@@ -6,4 +11,8 @@
   text-align: center;
   text-decoration: none;
   transition: background-color 0.3s;
+}
+.category-button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
 }

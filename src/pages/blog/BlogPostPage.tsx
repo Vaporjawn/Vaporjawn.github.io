@@ -356,7 +356,7 @@ const BlogPostPage: React.FC = () => {
                   fontSize: "0.95em",
                 },
                 "& pre": {
-                  bgcolor: theme.palette.mode === "dark" ? "#1e1e1e" : "#f5f5f5",
+                  bgcolor: alpha(theme.palette.text.primary, 0.06),
                   p: 2,
                   borderRadius: 2,
                   overflow: "auto",

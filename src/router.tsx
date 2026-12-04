@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router-dom";
-import { useState, useEffect, Suspense, lazy } from "react";
+import { useState, useEffect, useMemo, Suspense, lazy } from "react";
 import { createVaporwaveTheme } from "./theme/theme";
 import { PortfolioProvider } from "./contexts/PortfolioContext";
 import { ThemeProvider } from "@mui/material/styles";
@@ -65,15 +65,12 @@ const Router = () => {
     localStorage.setItem(THEME_STORAGE_KEY, darkMode ? "dark" : "light");
   }, [darkMode]);
 
-  const theme = createVaporwaveTheme(darkMode ? "dark" : "light");
-
-  // Add smooth theme transition
-  useEffect(() => {
-    document.documentElement.style.setProperty(
-      "--theme-transition",
-      "background-color 0.3s ease-in-out, color 0.3s ease-in-out"
-    );
-  }, []);
+  // Rebuilding the theme on every render would hand every styled component a new object.
+  // The smooth mode-switch transition lives in the theme's MuiCssBaseline override.
+  const theme = useMemo(
+    () => createVaporwaveTheme(darkMode ? "dark" : "light"),
+    [darkMode],
+  );
 
   return (
     <PortfolioProvider>

@@ -23,13 +23,6 @@ import {
   useTheme,
 } from "@mui/material";
 import { ExpandMore as ExpandMoreIcon } from "@mui/icons-material";
-import {
-  VaporwavePurple,
-  VaporwavePink,
-  VaporwaveBlue,
-  VaporwaveGreen,
-  VaporwaveBlueGreen,
-} from "../../../colors";
 
 import type { FAQ } from "../types";
 
@@ -64,6 +57,7 @@ interface FAQSectionProps {
  */
 export const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
   const theme = useTheme();
+  const { purple: VaporwavePurple, pink: VaporwavePink, blue: VaporwaveBlue, green: VaporwaveGreen, blueGreen: VaporwaveBlueGreen } = theme.palette.vaporwave;
 
   return (
     <Box id="faq" sx={{ mb: 8, scrollMarginTop: "120px" }}>

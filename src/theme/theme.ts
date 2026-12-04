@@ -1,4 +1,6 @@
-import { createTheme, lighten, Theme } from "@mui/material/styles";
+import { createTheme, Theme } from "@mui/material/styles";
+import { createThemeComponents } from "./components/createThemeComponents";
+import { createThemeTypography } from "./createThemeTypography";
 import {
   VaporwavePink,
   VaporwavePurple,
@@ -56,12 +58,35 @@ const createVaporwaveTheme = (mode: "light" | "dark"): Theme => {
         dark: VaporwaveBlue,
         contrastText: "#fff",
       },
-      secondary: {
-        main: VaporwaveBlueGreen,
-        light: VaporwaveGreen,
-        dark: VaporwaveBlue,
-        contrastText: "#fff",
-      },
+      // White on #00b8ff is only 2.26:1 and #00b8ff on the light surfaces is about 2:1. Dark mode
+      // keeps the bright cyan with dark text (8.75:1); light mode uses a deeper blue so both the
+      // button label (5.86:1) and the focus ring against paper (5.86:1) pass.
+      secondary: isDark
+        ? {
+            main: VaporwaveBlueGreen,
+            light: VaporwaveGreen,
+            dark: VaporwaveBlue,
+            contrastText: "#0a0a0f",
+          }
+        : {
+            main: "#0069a8",
+            light: VaporwaveBlueGreen,
+            dark: "#004d7a",
+            contrastText: "#fff",
+          },
+      // Status colours, each main/contrastText pair at 4.5:1 or better (checked in theme.test.ts).
+      error: isDark
+        ? { main: "#ff6b8a", contrastText: "#0a0a0f" }
+        : { main: "#c62828", contrastText: "#fff" },
+      warning: isDark
+        ? { main: "#ffb74d", contrastText: "#0a0a0f" }
+        : { main: "#8f5200", contrastText: "#fff" },
+      success: isDark
+        ? { main: "#4ade80", contrastText: "#0a0a0f" }
+        : { main: "#1b7a43", contrastText: "#fff" },
+      info: isDark
+        ? { main: "#4cc9f0", contrastText: "#0a0a0f" }
+        : { main: "#0b6fa8", contrastText: "#fff" },
       background: {
         default: isDark ? "#0a0a0f" : "#f5f5f5",
         paper: isDark ? "#1a1a2e" : "#fff",
@@ -84,63 +109,7 @@ const createVaporwaveTheme = (mode: "light" | "dark"): Theme => {
         },
       },
     },
-    typography: {
-      fontFamily: "Lato, Roboto, Helvetica, Arial, sans-serif",
-      h1: {
-        fontWeight: 700,
-        fontSize: "clamp(2rem, 5vw + 1rem, 3rem)", // Fluid: 2rem (mobile) → 3rem (desktop)
-        lineHeight: 1.2,
-        letterSpacing: "0.1em",
-        textTransform: "uppercase",
-      },
-      h2: {
-        fontWeight: 700,
-        fontSize: "clamp(1.75rem, 4vw + 0.5rem, 2.5rem)", // Fluid: 1.75rem → 2.5rem
-        lineHeight: 1.3,
-        letterSpacing: "0.1em",
-        textTransform: "uppercase",
-      },
-      h3: {
-        fontWeight: 600,
-        fontSize: "clamp(1.5rem, 3vw + 0.5rem, 2rem)", // Fluid: 1.5rem → 2rem
-        lineHeight: 1.4,
-        letterSpacing: "0.05em",
-      },
-      h4: {
-        fontWeight: 600,
-        fontSize: "clamp(1.25rem, 2vw + 0.5rem, 1.5rem)", // Fluid: 1.25rem → 1.5rem
-        lineHeight: 1.4,
-        letterSpacing: "0.05em",
-      },
-      h5: {
-        fontWeight: 600,
-        fontSize: "clamp(1.125rem, 1.5vw + 0.5rem, 1.25rem)", // Fluid: 1.125rem → 1.25rem
-        lineHeight: 1.5,
-        letterSpacing: "0.02em",
-      },
-      h6: {
-        fontWeight: 600,
-        fontSize: "clamp(1rem, 1vw + 0.5rem, 1.1rem)", // Fluid: 1rem → 1.1rem
-        lineHeight: 1.5,
-        letterSpacing: "0.02em",
-      },
-      body1: {
-        fontSize: "clamp(0.9375rem, 0.5vw + 0.75rem, 1rem)", // Fluid: 0.9375rem → 1rem
-        lineHeight: 1.75,
-        letterSpacing: "0.02em",
-      },
-      body2: {
-        fontSize: "clamp(0.8125rem, 0.5vw + 0.625rem, 0.875rem)", // Fluid: 0.8125rem → 0.875rem
-        lineHeight: 1.6,
-        letterSpacing: "0.01em",
-      },
-      button: {
-        fontWeight: 700,
-        fontSize: "clamp(0.8125rem, 0.5vw + 0.625rem, 0.875rem)", // Fluid button text
-        letterSpacing: "0.1em",
-        textTransform: "uppercase",
-      },
-    },
+    typography: createThemeTypography(),
     shape: {
       borderRadius: 12,
     },
@@ -154,147 +123,7 @@ const createVaporwaveTheme = (mode: "light" | "dark"): Theme => {
         xl: 1280,
       },
     },
-    components: {
-      MuiAppBar: {
-        styleOverrides: {
-          root: {
-            background: isDark
-              ? `linear-gradient(135deg, ${VaporwaveBlue}95, ${VaporwavePurple}95, ${VaporwavePink}95)`
-              : `linear-gradient(135deg, ${VaporwaveBlue}85, ${VaporwavePurple}85, ${VaporwavePink}85)`,
-            backdropFilter: "blur(20px)",
-            borderBottom: `1px solid ${isDark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)"}`,
-            boxShadow: isDark
-              ? `0 8px 32px ${VaporwavePurple}30`
-              : `0 8px 32px ${VaporwaveBlue}20`,
-          },
-        },
-      },
-      MuiButton: {
-        styleOverrides: {
-          root: {
-            borderRadius: 12,
-            padding: "12px 24px",
-            minHeight: 44, // WCAG touch target minimum
-            minWidth: 44,
-            fontSize: "0.875rem",
-            fontWeight: 700,
-            letterSpacing: "0.1em",
-            textTransform: "uppercase",
-            transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
-            // Enhanced focus indicator for accessibility
-            "&:focus-visible": {
-              outline: `3px solid ${VaporwavePink}`,
-              outlineOffset: "3px",
-            },
-            "&:hover": {
-              transform: "translateY(-2px)",
-              boxShadow: `0 8px 25px ${VaporwavePurple}40`,
-            },
-          },
-          text: ({ ownerState }) =>
-            ownerState.color === "primary"
-              ? { color: isDark ? lighten(VaporwavePurple, 0.5) : VaporwavePurple }
-              : {},
-          contained: {
-            background: `linear-gradient(45deg, ${VaporwavePurple}, ${VaporwavePink})`,
-            color: "#fff",
-            "&:hover": {
-              background: `linear-gradient(45deg, ${VaporwaveBlue}, ${VaporwavePurple})`,
-            },
-          },
-          outlined: {
-            borderColor: VaporwavePurple,
-            // #9600FF on the dark surfaces is only about 3.5:1; lighten the label for 4.5:1.
-            color: isDark ? lighten(VaporwavePurple, 0.5) : VaporwavePurple,
-            "&:hover": {
-              borderColor: VaporwavePink,
-              backgroundColor: `${VaporwavePurple}10`,
-            },
-          },
-        },
-      },
-      MuiIconButton: {
-        styleOverrides: {
-          root: {
-            borderRadius: 12,
-            minHeight: 44, // WCAG touch target minimum
-            minWidth: 44,
-            transition: "all 0.3s ease",
-            // Enhanced focus indicator for accessibility
-            "&:focus-visible": {
-              outline: `3px solid ${VaporwavePink}`,
-              outlineOffset: "3px",
-            },
-            "&:hover": {
-              transform: "scale(1.05)",
-              backgroundColor: "rgba(255,255,255,0.1)",
-            },
-          },
-        },
-      },
-      MuiDrawer: {
-        styleOverrides: {
-          paper: {
-            background: isDark
-              ? `linear-gradient(135deg, ${VaporwaveBlue}20, ${VaporwavePurple}20)`
-              : `linear-gradient(135deg, ${VaporwaveBlue}10, ${VaporwavePurple}10)`,
-            backdropFilter: "blur(20px)",
-            borderRight: `1px solid ${isDark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)"}`,
-          },
-        },
-      },
-      MuiTypography: {
-        styleOverrides: {
-          h1: {
-            background: `linear-gradient(45deg, ${VaporwaveGreen}, ${VaporwaveBlueGreen}, ${VaporwavePink})`,
-            backgroundClip: "text",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            textShadow: `0 0 20px ${VaporwaveBlueGreen}50`,
-          },
-          h2: {
-            background: `linear-gradient(45deg, ${VaporwavePink}, ${VaporwavePurple})`,
-            backgroundClip: "text",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            textShadow: `0 0 15px ${VaporwavePurple}40`,
-          },
-        },
-      },
-      MuiCard: {
-        styleOverrides: {
-          root: {
-            borderRadius: 16,
-            background: isDark
-              ? "rgba(26, 26, 46, 0.8)"
-              : "rgba(255, 255, 255, 0.9)",
-            backdropFilter: "blur(10px)",
-            border: `1px solid ${isDark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)"}`,
-            boxShadow: isDark
-              ? `0 8px 32px ${VaporwavePurple}20`
-              : `0 8px 32px ${VaporwaveBlue}15`,
-          },
-        },
-      },
-      MuiTextField: {
-        styleOverrides: {
-          root: {
-            "& .MuiOutlinedInput-root": {
-              borderRadius: 12,
-              "& fieldset": {
-                borderColor: VaporwavePurple,
-              },
-              "&:hover fieldset": {
-                borderColor: VaporwavePink,
-              },
-              "&.Mui-focused fieldset": {
-                borderColor: VaporwaveBlueGreen,
-              },
-            },
-          },
-        },
-      },
-    },
+    components: createThemeComponents(isDark),
   });
 };
 
